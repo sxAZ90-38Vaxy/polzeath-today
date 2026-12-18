@@ -89,12 +89,69 @@
   ],
   "events": [
     {
+      "date": "2026-11-27",
+      "endDate": "2027-01-03",
+      "time": "Daily",
+      "title": "Reindeer trail",
+      "where": "Pentire orchard",
+      "text": "Free family trail.",
+      "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "19:00",
+      "title": "Nick Mears",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set at the Rum Bar.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/nick-mears-9/"
+    },
+    {
       "date": "2026-12-19",
       "time": "10:30–13:00",
       "title": "Christmas crafting at Pentire",
       "where": "Pentire (National Trust)",
       "text": "Decorate a ceramic bauble. £3.50 per decoration, no booking needed, ages 5+ with an adult.",
       "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "17:00",
+      "title": "Callum Flew",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set of Christmas songs only.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/callum-flew/"
+    },
+    {
+      "date": "2026-12-21",
+      "time": "17:00",
+      "title": "Gary McCausland",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic evening set.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/gary-mccausland-9/"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "See listing",
+      "title": "Laura Kate",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/laura-kate-13/"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "See listing",
+      "title": "C Bone",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set of Christmas hits.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/c-bone-2/"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:00",
+      "title": "James Manders: Christmas Eve",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set with mince pies and mulled wine.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/james-manders-7/"
     },
     {
       "date": "2026-12-25",
@@ -105,12 +162,60 @@
       "url": "https://www.outdoorswimmingsociety.com/festive-swims-list/"
     },
     {
+      "date": "2026-12-25",
+      "time": "Lunch, booking needed",
+      "title": "Christmas Day lunch at the Oystercatcher",
+      "where": "The Oystercatcher, Polzeath",
+      "text": "Four-course festive menu, £99 per person; booking recommended (01208 862371).",
+      "url": "https://www.oystercatcherpolzeath.co.uk/campaign/christmas-festive"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "17:00",
+      "title": "House & Spouse: Boxing Day party",
+      "where": "Surfside, Polzeath beach",
+      "text": "Boxing Day DJ party.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/house-spouse-7/"
+    },
+    {
       "date": "2026-12-27",
       "time": "Meet 08:45",
       "title": "Festive Trust10 trail run",
       "where": "Pentire (National Trust)",
       "text": "Free waymarked 10k, with a 6.35km option. Fancy dress encouraged.",
       "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "17:00",
+      "title": "Gary McCausland",
+      "where": "Surfside, Polzeath beach",
+      "text": "Acoustic set.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/gary-mccausland-10/"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:00",
+      "title": "The Payback",
+      "where": "Surfside, Polzeath beach",
+      "text": "Full band set.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/the-payback-3/"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:00",
+      "title": "DJ Caro",
+      "where": "Surfside, Polzeath beach",
+      "text": "DJ set.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/dj-caro-6/"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "See listing",
+      "title": "New Year’s Eve: Budgie Smugglers with Matt Howes",
+      "where": "Surfside, Polzeath beach",
+      "text": "Full band set from Budgie Smugglers, with DJ Matt Howes before and after.",
+      "url": "https://www.surfsidepolzeath.co.uk/events/budgie-smugglers-3/"
     },
     {
       "date": "2027-01-03",
@@ -128,15 +233,6 @@
       "where": "Polzeath beach",
       "text": "Coastal trail races starting from the beach, from 10k up to ultra distance, so expect runners on the coast path.",
       "url": "https://findarace.com/events/endurancelife-north-cornwall"
-    },
-    {
-      "date": "2026-11-27",
-      "endDate": "2027-01-03",
-      "time": "Daily",
-      "title": "Reindeer trail",
-      "where": "Pentire orchard",
-      "text": "Free family trail.",
-      "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
     }
   ],
   "news": [
