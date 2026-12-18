@@ -45,7 +45,7 @@ function scene(){
  const e=292+(level-0.5)/6.8*118;
  $('beach').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 460 L0 460Z`);
  $('wet').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 ${e+16} Q600 ${e+10} 0 ${e+16}Z`);
- $('foam').innerHTML=`<path d="M40 ${e-2} Q300 ${e-9} 600 ${e-6} T1160 ${e-2}"/>`;
+ $('foam').innerHTML=`<path class="f1" d="M40 ${e-2} Q300 ${e-9} 600 ${e-6} T1160 ${e-2}"/><path class="f2" d="M120 ${e+4} Q360 ${e-2} 640 ${e} T1100 ${e+4}"/>`;
  $('tideLbl').textContent=rising===null?'':`Tide ${rising?'rising':'falling'} · about ${level.toFixed(1)} m`;
 }
 (()=>{if(!$('stars'))return;let s='';for(let i=0;i<60;i++)s+=`<circle cx="${(i*197)%1200}" cy="${(i*73)%200+8}" r="${i%3?1:1.6}" fill="#fff"/>`;$('stars').innerHTML=s;

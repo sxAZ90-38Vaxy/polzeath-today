@@ -105,3 +105,11 @@ details.faq p{margin:.6em 0 0}
 footer{padding:28px 0 44px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.quick a{background:rgba(255,255,255,.1);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px}.quick a:hover{background:var(--pink)}
+/* lapping water on the home picture */
+#waves{animation:drift 9s linear infinite}
+#foam .f1{animation:lap 7s ease-in-out infinite}
+#foam .f2{stroke-opacity:.55;stroke-width:2;animation:lap 7s ease-in-out -3.5s infinite}
+#wet{animation:wash 7s ease-in-out infinite}
+@keyframes drift{to{transform:translateX(-60px)}}
+@keyframes lap{0%,100%{transform:translateY(-3px);opacity:1}50%{transform:translateY(9px);opacity:.75}}
+@keyframes wash{0%,100%{opacity:.85}50%{opacity:1}}
