@@ -113,3 +113,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 @keyframes drift{to{transform:translateX(-60px)}}
 @keyframes lap{0%,100%{transform:translateY(-3px);opacity:1}50%{transform:translateY(9px);opacity:.75}}
 @keyframes wash{0%,100%{opacity:.85}50%{opacity:1}}
+#stream .glint{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-72}}
