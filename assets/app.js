@@ -1,0 +1,87 @@
+/* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
+{
+const LAT=50.5737,LON=-4.9178,rad=Math.PI/180,$=id=>document.getElementById(id);
+const D=window.SITE_DATA||{};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ukParts=d=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(x=>o[x.type]=x.value);return o};
+const ukToday=()=>{const o=ukParts(new Date());return o.year+'-'+o.month+'-'+o.day};
+const hm=d=>d?d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}):'–';
+
+function sunAlt(date){
+ const n=date/86400000+2440587.5-2451545;
+ const L=(280.46+0.9856474*n)%360,g=(357.528+0.9856003*n)%360*rad;
+ const lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*rad,eps=(23.439-0.0000004*n)*rad;
+ const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+ const ha=((280.46061837+360.98564736629*n)%360+LON)*rad-ra;
+ return Math.asin(Math.sin(LAT*rad)*Math.sin(dec)+Math.cos(LAT*rad)*Math.cos(dec)*Math.cos(ha))/rad;
+}
+function dayStart(d){const o=ukParts(d);const b=new Date(Date.UTC(+o.year,+o.month-1,+o.day));const p=ukParts(b);return new Date(+b-((+p.hour)*60+(+p.minute))*60000)}
+function riseSet(d){const s=dayStart(d);let rise=null,set=null,prev=sunAlt(s);
+ for(let m=1;m<=1440;m++){const t=new Date(+s+m*60000),a=sunAlt(t);if(prev<-0.833&&a>=-0.833)rise=t;if(prev>=-0.833&&a<-0.833)set=t;prev=a}
+ return {rise,set,start:s}}
+const moonPhase=d=>{const l=29.530588853;let p=((d-Date.UTC(2000,0,6,18,14))/86400000)%l;if(p<0)p+=l;return p/l};
+const phaseName=p=>['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'][Math.round(p*8)%8];
+function tideAt(t,ev,start){
+ const pts=ev.map(e=>{const [h,m]=e.time.split(':').map(Number);return {t:+start+(h*60+m)*60000,h:+e.height}});
+ if(pts.length<2)return null;const per=12.42*3600000/2;
+ const x=[{t:pts[0].t-per,h:pts[1].h},...pts,{t:pts[pts.length-1].t+per,h:pts[pts.length-2].h}];
+ for(let i=0;i<x.length-1;i++){const a=x[i],b=x[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/(b.t-a.t);return {h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*f))/2,rising:b.h>a.h}}}
+ return null}
+const tidesToday=()=>D.tides&&D.tides.date===ukToday()?D.tides:null;
+function dogStatus(t){const o=ukParts(t),mo=+o.month,d=+o.day,h=+o.hour;const season=(mo>5||(mo===5&&d>=15))&&mo<10;
+ return {season,banned:season&&h>=10&&h<18}}
+
+/* hero scene */
+function scene(){
+ if(!$('scene'))return;const t=new Date(),rs=riseSet(t),alt=sunAlt(t),day=alt>-0.833,tw=alt>-8&&!day;
+ const sky=day?(alt<8?['#f2a679','#ffd9a0']:['#79c0db','#e7f1f0']):tw?['#2b3f6b','#d9877a']:['#0a1630','#1d3550'];
+ $('s1').setAttribute('stop-color',sky[0]);$('s2').setAttribute('stop-color',sky[1]);
+ $('stars').setAttribute('opacity',day?0:tw?.3:1);
+ if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);$('sun').setAttribute('cx',120+f*960);$('sun').setAttribute('cy',230-Math.sin(Math.PI*f)*170);$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
+ const mp=moonPhase(t),hr=+ukParts(t).hour,up=Math.abs(mp-.5)<.1||(mp<.5?hr>=12:hr<12);
+ $('moon').setAttribute('opacity',day||!up?0:1);$('moonShade').setAttribute('cx',(mp<.5?1:-1)*44*(1-Math.abs(mp-.5)*2));$('moonShade').setAttribute('fill',sky[0]);
+ $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
+ let level=4,rising=null;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising}}
+ const e=292+(level-0.5)/6.8*118;
+ $('beach').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 460 L0 460Z`);
+ $('wet').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 ${e+16} Q600 ${e+10} 0 ${e+16}Z`);
+ $('foam').innerHTML=`<path d="M40 ${e-2} Q300 ${e-9} 600 ${e-6} T1160 ${e-2}"/>`;
+ $('tideLbl').textContent=rising===null?'':`Tide ${rising?'rising':'falling'} · about ${level.toFixed(1)} m`;
+}
+(()=>{if(!$('stars'))return;let s='';for(let i=0;i<60;i++)s+=`<circle cx="${(i*197)%1200}" cy="${(i*73)%200+8}" r="${i%3?1:1.6}" fill="#fff"/>`;$('stars').innerHTML=s;
+ let w='';for(let r=0;r<6;r++)w+=`<path d="M${-40+r*30} ${262+r*24} q 30 -8 60 0${' t 60 0'.repeat(21)}"/>`;$('waves').innerHTML=w})();
+
+/* live tiles */
+function tiles(){
+ const el=$('live');if(!el)return;const t=new Date(),rs=riseSet(t),dl=rs.rise&&rs.set?Math.round((rs.set-rs.rise)/60000):0;
+ const dg=dogStatus(t),mo=+ukParts(t).month,lg=mo>=5&&mo<=9,mp=moonPhase(t);
+ let tt='Updating',ts='Today’s tides arrive with the morning update';const T=tidesToday();
+ if(T){const nx=T.events.map(e=>{const [h,m]=e.time.split(':').map(Number);return {...e,at:+rs.start+(h*60+m)*60000}}).find(e=>e.at>+t);const r=tideAt(+t,T.events,rs.start);
+  tt=nx?`${nx.type==='high'?'High':'Low'} ${nx.time}`:'No more today';ts=nx?`${(+nx.height).toFixed(1)} m${r?' · tide '+(r.rising?'rising':'falling')+' now':''}`:'See tomorrow’s times'}
+ const fc=(D.forecast&&D.forecast.days||[]).find(x=>x.date===ukToday());
+ const list=[['Sun',`${hm(rs.rise)} – ${hm(rs.set)}`,`${Math.floor(dl/60)}h ${dl%60}m of daylight`],['Next tide',tt,ts],
+  ['Dogs on the beach',dg.banned?'Not now':'Allowed',dg.banned?'Banned 10am–6pm until 30 September':dg.season?'Ban applies 10am–6pm, 15 May–30 September':'No restrictions until 15 May'],
+  ['Lifeguards',lg?'In season':'Off season',lg?'Usually 10am–6pm: swim between the red and yellow flags':'No patrols; extra cover at Easter and October half-term'],
+  ['Today',fc?`${fc.max}° / ${fc.min}°`:'–',fc?fc.summary+(fc.gust?` · gusts ${fc.gust} mph`:''):'Forecast updating'],
+  ['Moon',phaseName(mp),`${Math.round((1-Math.cos(2*Math.PI*mp))/2*100)}% lit`]];
+ el.innerHTML=list.map(([a,b,c])=>`<div class="tile"><small>${a}</small><strong>${esc(b)}</strong><span>${esc(c)}</span></div>`).join('');
+}
+
+/* dog status line on the dogs page */
+function dogLine(){const el=$('dogNow');if(!el)return;const d=dogStatus(new Date());
+ el.textContent=d.banned?'Right now: dogs are NOT allowed on Polzeath beach (10am–6pm ban in force).':'Right now: dogs are allowed on Polzeath beach.'+(d.season?' The ban applies again from 10am.':'')}
+
+/* "now" marker on a pre-rendered tide chart */
+function tideNow(){document.querySelectorAll('svg.tidesvg[data-date]').forEach(svg=>{
+ const old=svg.querySelector('.now');if(old)old.remove();const T=tidesToday();if(!T||svg.dataset.date!==T.date)return;
+ const t=new Date(),s=dayStart(t),m=(t-s)/60000;if(m<0||m>1440)return;const r=tideAt(+t,T.events,s);if(!r)return;
+ const W=+svg.dataset.w,H=+svg.dataset.h,x=m/1440*W,y=H-30-(r.h/7.5)*(H-50);
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','now');
+ g.innerHTML=`<line x1="${x}" x2="${x}" y1="0" y2="${H-24}" stroke="#ef5f7d" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="#ef5f7d"/><text x="${x+(x>W-80?-10:10)}" y="16" fill="currentColor" font-size="13" text-anchor="${x>W-80?'end':'start'}">Now</text>`;svg.appendChild(g)})}
+
+/* hide events that have ended since the page was built */
+function prune(){const td=ukToday();document.querySelectorAll('[data-ends]').forEach(e=>{if(e.dataset.ends<td)e.remove()})}
+
+function run(){scene();tiles();dogLine();tideNow()}
+prune();run();setInterval(run,60000);
+}

@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Build polzeath.today: turns data.json + the content below into static HTML pages.
+Run after every data.json update:  python3 build.py
+"""
+import json, html, datetime, math, os
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://polzeath.today"
+NAME = "Polzeath today"
+UK = ZoneInfo("Europe/London")
+D = json.load(open(os.path.join(ROOT, "data.json")))
+NOW = datetime.datetime.now(UK)
+TODAY = NOW.date().isoformat()
+e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
+
+def day(s): return datetime.date.fromisoformat(s)
+def nice(s, fmt="%A %-d %B"): return day(s).strftime(fmt)
+
+NAV = [("", "Today"), ("weather", "Weather"), ("tides", "Tides"), ("whats-on", "What's on"), ("news", "News"),
+       ("dogs", "Dogs"), ("lifeguards", "Lifeguards & safety"), ("getting-here", "Parking & travel"),
+       ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("community", "Community"), ("history", "History"), ("about", "About")]
+
+# ---------- page shell ----------
+def page(slug, title, desc, body, schema=None, head_title=None):
+    url = f"{SITE}/{slug + '/' if slug else ''}"
+    nav = "".join(f'<a href="/{s + "/" if s else ""}"{" aria-current=page" if s == slug else ""}>{e(l)}</a>' for s, l in NAV)
+    foot = "".join(f'<a href="/{s + "/" if s else ""}">{e(l)}</a>' for s, l in NAV)
+    crumbs = [{"@type": "ListItem", "position": 1, "name": NAME, "item": SITE + "/"}]
+    if slug: crumbs.append({"@type": "ListItem", "position": 2, "name": head_title or title, "item": url})
+    graph = [{"@type": "BreadcrumbList", "itemListElement": crumbs}] + (schema or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
+    upd = datetime.datetime.fromisoformat(D["updated"].replace("Z", "+00:00")).astimezone(UK)
+    full = title if not slug else f"{title} | {NAME}"
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta name="theme-color" content="#0d4a5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a5c'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffd36b'/%3E%3Cpath d='M0 22q8-5 16 0t16 0v10H0z' fill='%23127189'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<nav class="top" aria-label="Main"><div class="w"><a class="brand" href="/">Polzeath today</a><div class="links">{nav}</div></div></nav>
+<main>
+{body}
+</main>
+<footer><div class="w">
+<nav aria-label="All pages">{foot}</nav>
+<p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
+</div></footer>
+<script>window.SITE_DATA={data};</script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+def phead(title, lead, crumb=True):
+    c = f'<div class="crumbs"><a href="/">Polzeath today</a> › {e(title)}</div>' if crumb else ""
+    return f'<header class="phead"><div class="w">{c}<h1>{e(title)}</h1><p class="lead">{lead}</p></div></header>'
+
+def faq(items):
+    """items: list of (question, answer_html, answer_text)"""
+    h = "".join(f'<details class="faq" open><summary>{e(q)}</summary><p>{a}</p></details>' for q, a, _ in items)
+    s = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, _, t in items]}
+    return h, s
+
+# ---------- shared data views ----------
+ICONS = {"sun": '<circle cx="22" cy="22" r="9" fill="#f6b73c"/>',
+ "partcloud": '<circle cx="16" cy="16" r="8" fill="#f6b73c"/><path d="M12 34h20a7 7 0 0 0 0-14 9 9 0 0 0-17 2 6 6 0 0 0-3 12z" fill="#9fb7c4"/>',
+ "cloud": '<path d="M9 32h24a8 8 0 0 0 0-16 10 10 0 0 0-19 3 6.5 6.5 0 0 0-5 13z" fill="#9fb7c4"/>',
+ "rain": '<path d="M9 26h24a8 8 0 0 0 0-16 10 10 0 0 0-19 3 6.5 6.5 0 0 0-5 13z" fill="#7d97a6"/><path d="M14 30l-3 7M22 30l-3 7M30 30l-3 7" stroke="#127189" stroke-width="3" stroke-linecap="round"/>',
+ "showers": '<circle cx="30" cy="12" r="6" fill="#f6b73c"/><path d="M9 26h22a7 7 0 0 0 0-14 9 9 0 0 0-17 2 6 6 0 0 0-5 12z" fill="#9fb7c4"/><path d="M16 30l-2 6M24 30l-2 6" stroke="#127189" stroke-width="3" stroke-linecap="round"/>',
+ "wind": '<path d="M6 16h22a5 5 0 1 0-5-5M6 24h28a5 5 0 1 1-5 5M6 32h16" stroke="#7d97a6" stroke-width="3" fill="none" stroke-linecap="round"/>'}
+
+def week_html():
+    days = [x for x in D["forecast"]["days"] if x["date"] >= TODAY]
+    if not days: return '<p class="mut">The forecast is being refreshed.</p>'
+    out = []
+    for x in days:
+        lbl = "Today" if x["date"] == TODAY else day(x["date"]).strftime("%a %-d")
+        g = f'<br>Gusts {e(x["gust"])} mph {e(x.get("wind", ""))}' if x.get("gust") else ""
+        out.append(f'<div class="day{" today" if x["date"] == TODAY else ""}"><b>{lbl}</b><svg viewBox="0 0 44 44" aria-hidden="true">{ICONS.get(x.get("icon"), ICONS["cloud"])}</svg>'
+                   f'<div class="t">{e(x["max"])}°<i> / {e(x["min"])}°</i></div><p>{e(x["summary"])}{g}</p></div>')
+    return '<div class="week">' + "".join(out) + "</div>"
+
+def tide_model(ev):
+    pts = []
+    for x in ev:
+        h, m = map(int, x["time"].split(":")); pts.append((h * 60 + m, float(x["height"])))
+    if len(pts) < 2: return None
+    per = 12.42 * 60 / 2
+    ext = [(pts[0][0] - per, pts[1][1])] + pts + [(pts[-1][0] + per, pts[-2][1])]
+    def f(t):
+        for (a, ah), (b, bh) in zip(ext, ext[1:]):
+            if a <= t <= b:
+                k = (t - a) / (b - a); return ah + (bh - ah) * (1 - math.cos(math.pi * k)) / 2
+        return None
+    return f
+
+def tide_svg(T, W=720, H=240, light=True):
+    f = tide_model(T["events"])
+    if not f: return ""
+    pts = [(m / 1440 * W, H - 30 - (f(m) / 7.5) * (H - 50)) for m in range(0, 1441, 10) if f(m) is not None]
+    p = " ".join(("L" if i else "M") + f"{x:.1f} {y:.1f}" for i, (x, y) in enumerate(pts))
+    ink = "#a9cbd4" if light else "#4b6470"
+    ax = "".join(f'<line x1="{h/24*W:.0f}" x2="{h/24*W:.0f}" y1="0" y2="{H-24}" stroke="currentColor" stroke-opacity=".15"/>'
+                 f'<text x="{min(max(h/24*W,16),W-16):.0f}" y="{H-6}" text-anchor="middle" fill="{ink}" font-size="13">{h%24:02d}:00</text>' for h in range(0, 25, 6))
+    marks = "".join(f'<circle cx="{(int(x["time"][:2])*60+int(x["time"][3:]))/1440*W:.1f}" cy="{H-30-(float(x["height"])/7.5)*(H-50):.1f}" r="4" fill="currentColor"/>' for x in T["events"])
+    return (f'<svg class="tidesvg" viewBox="0 0 {W} {H}" data-date="{e(T["date"])}" data-w="{W}" data-h="{H}" role="img" aria-label="Tide height through the day at Padstow, {e(nice(T["date"]))}">'
+            f'{ax}<path d="{p} L{W} {H-24} L0 {H-24}Z" fill="#127189" opacity=".55"/><path d="{p}" fill="none" stroke="currentColor" stroke-width="2.5"/>{marks}</svg>')
+
+def tide_list(T):
+    return '<div class="tlist">' + "".join(f'<div><span>{"High water" if x["type"]=="high" else "Low water"}</span><b>{e(x["time"])}</b><span>{float(x["height"]):.2f} m</span></div>' for x in T["events"]) + "</div>"
+
+def events_list(limit=None):
+    ev = sorted([x for x in D["events"] if (x.get("endDate") or x["date"]) >= TODAY], key=lambda x: x["date"])
+    if limit: ev = ev[:limit]
+    if not ev: return '<p class="mut">Nothing listed just now. New events are added each morning as they are announced.</p>', []
+    out, schema = [], []
+    for x in ev:
+        ongoing = x["date"] < TODAY
+        d = day(TODAY if ongoing else x["date"])
+        until = f' · until {nice(x["endDate"], "%-d %b")}' if x.get("endDate") and x["endDate"] != x["date"] else ""
+        more = f' <a href="{e(x["url"])}">Details</a>' if x.get("url") else ""
+        out.append(f'<article data-ends="{e(x.get("endDate") or x["date"])}"><div class="cal"><b>{"Now" if ongoing else d.day}</b><span>{"on" if ongoing else d.strftime("%b")}</span></div>'
+                   f'<div><h3>{e(x["title"])}</h3><div class="small mut">{e(x.get("time",""))} · {e(x.get("where",""))}{until}</div><p>{e(x.get("text",""))}{more}</p></div></article>')
+        s = {"@type": "Event", "name": x["title"], "startDate": x["date"], "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+             "eventStatus": "https://schema.org/EventScheduled", "description": x.get("text", ""),
+             "location": {"@type": "Place", "name": x.get("where", "Polzeath"), "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "addressRegion": "Cornwall", "addressCountry": "GB"}}}
+        if x.get("endDate"): s["endDate"] = x["endDate"]
+        if x.get("url"): s["url"] = x["url"]
+        schema.append(s)
+    return '<div class="ev">' + "".join(out) + "</div>", schema
+
+def news_list(limit=15):
+    n = sorted(D["news"], key=lambda x: x["date"], reverse=True)[:limit]
+    if not n: return '<p class="mut">No news yet.</p>'
+    return '<div class="news">' + "".join(f'<a href="{e(x["url"])}"><time datetime="{e(x["date"])}">{nice(x["date"], "%-d %b %Y")}</time><div><h3>{e(x["title"])}</h3><span>{e(x["source"])}</span></div></a>' for x in n) + "</div>"
+
+# ---------- content ----------
+WALKS = [
+ ("Pentire Point and The Rumps", "About 4 miles round · moderate", "North from New Polzeath on the South West Coast Path to Pentire Point and the Iron Age cliff fort on The Rumps. Look out for seals, and for Newland island off the point. Return across National Trust farmland."),
+ ("Daymer Bay and St Enodoc Church", "About 3 miles round · easy", "South along the coast path past Greenaway to Daymer Bay, then across the golf course to St Enodoc Church, which spent centuries half buried in the dunes. Sir John Betjeman is buried in its churchyard."),
+ ("Lundy Bay and Port Quin", "Longer and hillier", "Beyond Pentire to the sheltered cove of Lundy Bay and on to the tiny hamlet of Port Quin. Come back the same way or by the inland lanes."),
+ ("Over the dunes to Rock, then the ferry", "About 2.5 miles one way · easy", "From Daymer Bay along the estuary shore and over the dunes to Rock, then take the passenger ferry across to Padstow."),
+]
+EAT = [
+ ("Surfside", "On the beach", "Bar and restaurant right on the sand, known for its rum cocktails and sunset views."),
+ ("Beach Box Café", "Seafront", "Coffee and food by the beach."),
+ ("Flo’s Kitchen", "Seafront", "Coffee, cakes and salads among the surf shops."),
+ ("The Atlantic", "Polzeath", "Restaurant with a terrace and live music evenings in summer."),
+ ("The Mowhay", "Trebetherick", "Arts café a short walk away, with a garden for lunch in spring."),
+ ("Village shops", "Seafront", "A convenience store, surf shops for wetsuits, boards and beach kit, and a couple of clothes shops."),
+]
+ORGS = [
+ ("St Minver Highlands Parish Council", "https://stminverhighlands-pc.gov.uk/", "The parish council for Polzeath: meetings, planning applications, and the beach ranger service."),
+ ("St Minver Lowlands Parish Council", "https://www.stminverlowlands-pc.gov.uk/", "Covers Rock and Trebetherick next door."),
+ ("Polzeath Marine Conservation Group", "https://directory.cornishsecrets.co.uk/listing/polzeath-marine-conservation-group/", "Volunteers who run the Marine Centre opposite the beach car park, with rock pool rambles, beach cleans and wildlife recording."),
+ ("Polzeath Surf Life Saving Club", "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1044042/full-print", "Lifesaving training and competition on the beach for ages 8 and over."),
+ ("RNLI lifeguards at Polzeath", "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach", "Seasonal beach lifeguards; Rock RNLI lifeboat station covers the estuary."),
+ ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
+]
+HISTORY = [
+ ("Iron Age", "The Rumps, the twin-headed promontory beyond Pentire Point, was fortified with ramparts that still show in the turf."),
+ ("The name", "Polzeath comes from the Cornish Polsegh, “dry creek”, after the stream that runs across the beach."),
+ ("Until 1934", "The village street crossed the stream by a ford, and the footbridge beside it was sometimes washed away by winter storms."),
+ ("Betjeman's coast", "Sir John Betjeman spent childhood holidays at Trebetherick and wrote about this coast for the rest of his life. He is buried at St Enodoc."),
+ ("1960s onwards", "Polzeath became one of the first places in Britain where surfing took hold, and it remains one of Cornwall’s best-known surf beaches."),
+ ("1995", "The Polzeath Voluntary Marine Conservation Area was set up to protect the shore and its wildlife."),
+ ("2019", "A beach ranger service was set up by Cornwall Council and later handed to St Minver Highlands Parish Council."),
+]
+
+PLACE = {"@type": ["TouristAttraction", "Beach"], "@id": SITE + "/#beach", "name": "Polzeath Beach (Hayle Bay)",
+         "description": "A wide, sandy, west-facing surf beach at the mouth of the Camel Estuary in north Cornwall, lifeguarded by the RNLI in season.",
+         "geo": {"@type": "GeoCoordinates", "latitude": 50.5737, "longitude": -4.9178},
+         "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressRegion": "Cornwall", "addressCountry": "GB"},
+         "isAccessibleForFree": True, "publicAccess": True}
+
+HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illustrated view of Hayle Bay, Polzeath, with Stepper Point to the left and Pentire Point and Newland to the right; the sun, moon and tide line follow the real time">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7fc4dc"/><stop id="s2" offset="1" stop-color="#f6d9a8"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#127189"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient></defs>
+<rect width="1200" height="460" fill="url(#sky)"/><g id="stars" opacity="0"></g>
+<circle id="sun" r="30" fill="#ffd36b" cx="600" cy="120"/>
+<g id="moon" opacity="0" transform="translate(880 90)"><circle r="22" fill="#f4f1e6"/><circle id="moonShade" r="22" cx="10" cy="-4" fill="#0e2a3a"/></g>
+<path d="M0 238 L60 228 L140 214 L190 222 L230 236 L260 246 L0 250Z" fill="#2e5a53"/>
+<text x="70" y="206" fill="#fff" font-size="15" opacity=".9">Stepper Point</text>
+<path d="M760 246 L830 222 L900 196 L980 178 L1060 170 L1130 176 L1200 168 L1200 260 L760 262Z" fill="#3c6b4f"/>
+<path d="M650 244 q16 -14 34 -12 q18 -2 26 12Z" fill="#3c6b4f"/>
+<text x="642" y="226" fill="#fff" font-size="15" opacity=".9">Newland</text>
+<text x="1000" y="160" fill="#fff" font-size="15" opacity=".9">Pentire Point</text>
+<rect x="0" y="244" width="1200" height="216" fill="url(#sea)"/>
+<g id="waves" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"></g>
+<path id="beach" fill="#e9cf9a" d="M0 360 L1200 360 L1200 460 L0 460Z"/><path id="wet" fill="#cdb27c" d=""/>
+<g id="foam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"></g>
+<path d="M0 460 L0 300 Q60 290 120 312 L170 340 L140 460Z" fill="#5b4a3a"/>
+<g id="pinkHouse"><rect x="70" y="262" width="5" height="10" fill="#7a5560"/><path d="M28 276 L54 258 L80 276Z" fill="#4a5560"/>
+<rect x="31" y="276" width="46" height="24" fill="#f2a6b8"/><rect class="win" x="36" y="281" width="7" height="7" fill="#fff6e8"/><rect class="win" x="50" y="281" width="7" height="7" fill="#fff6e8"/><rect class="win" x="64" y="281" width="7" height="7" fill="#fff6e8"/>
+<rect x="51" y="290" width="6" height="10" fill="#7a5560"/></g>
+<path d="M1200 460 L1200 290 Q1140 296 1090 320 L1050 360 L1080 460Z" fill="#5b4a3a"/>
+<text id="tideLbl" x="600" y="440" text-anchor="middle" fill="#3b2f20" font-size="16" font-weight="600"></text>
+</svg>"""
+
+def alerts_html():
+    a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
+    return "".join(f'<div class="tile alert" style="margin-top:14px"><small>Warning today</small><span>{e(x["text"])}</span></div>' for x in a)
+
+# ---------- pages ----------
+pages = {}
+
+# Home
+T = D["tides"]; tides_ok = T["date"] == TODAY
+ev_html, ev_schema = events_list(limit=4)
+cards = [("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The Met Office 7-day forecast for Polzeath."),
+         ("dogs", "Dogs on the beach", "When dogs are allowed, and where to go in summer."), ("lifeguards", "Lifeguards & safety", "Patrol times, flags and rip currents."),
+         ("getting-here", "Parking & travel", "Car parks, the 96 bus and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
+         ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Parish councils, volunteers and clubs.")]
+home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today</h1>
+<p>Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall: today’s tides and weather, whether dogs are allowed on the beach, lifeguards, parking, events and local news. Refreshed every morning.</p>
+<div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
+<div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
+<section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
+<section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
+<p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
+<section><div class="w"><h2>What’s on</h2>{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
+<section class="sandband"><div class="w"><h2>Village news</h2>{news_list(5)}<p><a href="/news/">All news</a></p></div></section>
+<section><div class="w"><h2>Plan your visit</h2><div class="grid">{"".join(f'<a class="card" href="/{s}/"><h3>{t}</h3><p>{d}</p></a>' for s, t, d in cards)}</div></div></section>"""
+site_schema = [{"@type": "WebSite", "@id": SITE + "/#site", "name": NAME, "url": SITE + "/", "inLanguage": "en-GB",
+                "description": "Independent, daily-updated guide to Polzeath, Cornwall: tides, weather, beach rules, events and news.", "about": {"@id": SITE + "/#beach"}}, PLACE]
+pages[""] = page("", "Polzeath today: tides, weather, beach rules and what’s on", "Today in Polzeath, Cornwall: tide times, the Met Office forecast, whether dogs are allowed on the beach, lifeguards, parking, events and village news. Updated every morning.", home, site_schema + ev_schema)
+
+# Weather
+w = phead("Polzeath weather", "The Met Office forecast for Polzeath for the week ahead, refreshed every morning.") + f"""
+<section><div class="w"><div class="answer">{"Today: " + e(next((x["summary"] + f', {x["max"]}° / {x["min"]}°' for x in D["forecast"]["days"] if x["date"] == TODAY), "forecast updating"))}</div>{alerts_html()}{week_html()}
+<p class="small mut">Source: <a href="{e(D["forecast"]["source"])}">Met Office forecast for Polzeath</a>, which also has hour-by-hour detail, UV and beach safety advice.</p>
+<div class="prose"><h2>Weather on this coast</h2><p>Polzeath faces west-north-west across Hayle Bay, so Atlantic weather arrives quickly and the wind direction matters as much as the temperature. Onshore westerlies bring surf and spray; easterly and south-easterly winds blow offshore, which tidies the waves but can carry inflatables and paddleboards out to sea. Lifeguards fly an orange windsock when the wind is offshore.</p></div></div></section>"""
+pages["weather"] = page("weather", "Polzeath weather forecast", "Met Office 7-day weather forecast for Polzeath, Cornwall, with wind gusts and any beach safety warnings. Updated daily.", w)
+
+# Tides
+tq = [("What time is high tide at Polzeath today?", f"High water is at {' and '.join(x['time'] for x in T['events'] if x['type']=='high')} ({nice(T['date'])}), from Padstow predictions." if tides_ok else "Today's times appear here after the morning update.", "See the table on this page; times are Padstow predictions, updated every morning."),
+      ("Does the beach car park flood?", "Yes. On big spring tides the sea reaches the beach car park at the top of the sand, so check the time of high water before parking there.", "On big spring tides the sea reaches the beach car park at the top of the sand, so check high water before parking there."),
+      ("Can I walk round the headlands at low tide?", "Rocks and coves around Pentireglaze and Trebetherick Point can be cut off as the tide rises. Know when low water turns, and leave plenty of time to get back.", "Coves around the headlands can be cut off on a rising tide; know when low water turns and leave time to get back.")]
+fh, fs = faq(tq)
+t = phead("Polzeath tide times", "High and low water for today, with a live chart. Predictions are for Padstow, the nearest standard port, a few minutes from Polzeath.") + f"""
+<section class="band"><div class="w"><h2>{"Today, " if tides_ok else ""}{e(nice(T["date"]))}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
+<p class="small mut">Source: <a href="{e(T["source"])}">tide predictions for Padstow</a>. Heights are above chart datum. Actual tides vary with wind and air pressure.</p></div></section>
+<section><div class="w prose"><h2>Tide questions</h2>{fh}</div></section>"""
+pages["tides"] = page("tides", "Polzeath tide times today", "Polzeath tide times for today: high and low water with heights and a live tide chart, from Padstow predictions. Updated every morning.", t, [fs])
+
+# What's on
+eh, es = events_list()
+pages["whats-on"] = page("whats-on", "What’s on in Polzeath", "Events in and around Polzeath, Cornwall: National Trust Pentire, beach cleans, rock pool rambles, festive swims and more. Updated daily.",
+    phead("What’s on in Polzeath", "Upcoming events in Polzeath and close by. Past events drop off automatically; follow each link for full details and booking.") + f'<section><div class="w">{eh}</div></section>', es)
+
+# News
+pages["news"] = page("news", "Polzeath news", "Recent news about Polzeath, Cornwall from the parish councils, RNLI, National Trust, Met Office and local press, with links to each source.",
+    phead("Polzeath news", "Recent news about the village, each linked to its source.") + f'<section><div class="w">{news_list()}</div></section>')
+
+# Dogs
+dq = [("Are dogs allowed on Polzeath beach?", "Yes, except between 10am and 6pm from 15 May to 30 September. Outside those hours, and all through autumn, winter and spring, dogs are welcome.", "Yes, except between 10am and 6pm from 15 May to 30 September. Outside those hours, and the rest of the year, dogs are welcome."),
+      ("Is the dog ban enforced?", "Yes. Civil enforcement officers have issued fines to dog walkers on the beach during ban hours.", "Yes. Civil enforcement officers have fined dog walkers on the beach during ban hours."),
+      ("Where can I walk my dog in summer?", "Daymer Bay, a short walk along the coast path, allows dogs all year. The clifftop paths towards Pentire Point and The Rumps are open to dogs year round; keep them on a lead near livestock and cliff edges.", "Daymer Bay allows dogs all year, and the clifftop paths towards Pentire Point are open to dogs year round."),
+      ("What about Pentireglaze Haven (Baby Bay)?", "The National Trust says Pentireglaze Haven, like Polzeath beach, welcomes dogs outside the main season.", "Pentireglaze Haven welcomes dogs outside the main season.")]
+fh, fs = faq(dq)
+pages["dogs"] = page("dogs", "Dogs on Polzeath beach: rules and times", "Can you take a dog on Polzeath beach? Dogs are banned 10am–6pm from 15 May to 30 September and welcome at all other times. Live status and dog-friendly alternatives.",
+    phead("Dogs on Polzeath beach", "When dogs are allowed, what the rules are, and where to go when the ban is on.") +
+    f'<section><div class="w prose"><div class="answer"><strong>Dogs are banned from Polzeath beach between 10am and 6pm, 15 May to 30 September.</strong> At all other times, including all winter, dogs are welcome.<br><span id="dogNow" class="small mut"></span></div>{fh}'
+    f'<p class="small mut">Sources: <a href="https://www.cornwall.gov.uk/council-news/environment-culture-and-planning/dog-owners-urged-to-check-rules-as-restrictions-come-into-force-on-some-cornish-beaches/">Cornwall Council</a>, <a href="https://www.nationaltrust.org.uk/visit/cornwall/pentire/visiting-pentire-with-your-dog">National Trust: visiting Pentire with your dog</a>.</p></div></section>', [fs])
+
+# Lifeguards
+lq = [("When are lifeguards on Polzeath beach?", "RNLI lifeguards patrol from 10am to 6pm through the main summer season, with extra cover in the Easter holidays and October half-term. Exact season dates change each year, so check the RNLI page.", "RNLI lifeguards patrol 10am to 6pm through the summer season, with extra cover at Easter and October half-term."),
+      ("How do I know if lifeguards are on duty?", "Look for the flags. If there are no flags on the beach, nobody is on patrol.", "If there are no flags on the beach, nobody is on patrol."),
+      ("What should I do if I'm caught in a rip current?", "Don’t try to swim against it. Swim parallel to the shore until you are free, or float and raise a hand and shout for help.", "Don't swim against it; swim parallel to the shore, or float and raise a hand."),
+      ("Who do I call in an emergency?", "Call 999 and ask for the Coastguard.", "Call 999 and ask for the Coastguard.")]
+fh, fs = faq(lq)
+flags = [("linear-gradient(#e33 50%,#fd0 50%)", "Red and yellow: lifeguarded area. Swim and bodyboard between these flags."),
+         ("repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/12px 12px", "Black and white chequered: zone for surfboards, kayaks and other craft. Never swim here."),
+         ("#e33", "Red: danger. Never go in the water."), ("#f80", "Orange windsock: offshore wind. Don’t use inflatables.")]
+pages["lifeguards"] = page("lifeguards", "Polzeath lifeguards and beach safety", "Polzeath beach lifeguard times, what the beach flags mean, rip currents and who to call in an emergency.",
+    phead("Lifeguards and beach safety", "Polzeath is a lively surf beach. Here’s how to stay safe on it.") +
+    f'<section><div class="w"><div class="cols"><div><h2>Lifeguards</h2>{fh}</div><div><h2>Read the flags</h2><div class="flags">' +
+    "".join(f'<div class="flag"><i style="background:{b}"></i><span>{t}</span></div>' for b, t in flags) +
+    '</div></div><div><h2>Out of hours</h2><p>Community lifesavers in Polzeath, working with the RNLI, keep lifesaving equipment available for trained volunteers to use outside lifeguard hours.</p><p>The beach rangers look after the beach day to day. In an emergency always call <strong>999</strong> and ask for the Coastguard.</p>'
+    '<p class="small mut">Sources: <a href="https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach">RNLI: Polzeath Beach</a>, <a href="https://rnli.org/news-and-media/2018/june/14/rnli-lifeguards-and-polzeath-community-work-together-to-save-lives-at-sea">RNLI community lifesaving project</a>.</p></div></div></div></section>', [fs])
+
+# Getting here
+gq = [("Where can I park in Polzeath?", "The beach car park (pay and display, off Dunders Hill) is right on the sand at the top of the beach; it can flood on big spring tides. New Polzeath car park at the north end of the village is often quieter. Please don’t park on verges or in passing places.", "The pay-and-display beach car park off Dunders Hill, or New Polzeath car park at the north end, which is often quieter."),
+      ("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs between Wadebridge and Camelford via Rock, Polzeath and Port Isaac, stopping opposite the beach.", "Go Cornwall Bus service 96 runs Wadebridge–Camelford via Rock, Polzeath and Port Isaac."),
+      ("How do I get to Padstow from Polzeath?", "Walk or drive to Rock and take the Black Tor passenger ferry across the Camel Estuary.", "Go to Rock and take the passenger ferry across the estuary."),
+      ("What is the nearest railway station?", "Bodmin Parkway, on the main line from London Paddington, about 17 miles away.", "Bodmin Parkway, about 17 miles away.")]
+fh, fs = faq(gq)
+pages["getting-here"] = page("getting-here", "Parking in Polzeath, buses and the ferry", "How to get to Polzeath, Cornwall: car parks and tide warnings, the 96 bus from Wadebridge, the Rock–Padstow ferry and the nearest station.",
+    phead("Parking and getting here", "Polzeath is about 7 miles from Wadebridge, reached through St Minver on narrow lanes.") +
+    f'<section><div class="w prose">{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs])
+
+# Walks
+pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
+    phead("Walks from Polzeath", "The South West Coast Path runs right through the village, with headlands one way and the Camel Estuary the other.") +
+    '<section class="band"><div class="w"><div class="grid">' + "".join(f'<article class="card"><h3>{e(a)}</h3><p><strong>{e(b)}</strong></p><p>{e(c)}</p></article>' for a, b, c in WALKS) +
+    '</div><p class="small mut" style="margin-top:16px">Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
+
+# Eat & drink
+pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
+    phead("Eat and drink", "A starting list of places in and around the village. Many close or cut their hours in winter, so check before you go.") +
+    '<section><div class="w"><div class="cols">' + "".join(f'<div><h3>{e(a)}</h3><p class="small mut">{e(b)}</p><p>{e(c)}</p></div>' for a, b, c in EAT) + '</div></div></section>')
+
+# Community
+pages["community"] = page("community", "Polzeath community groups and councils", "Who’s who in Polzeath: parish councils, beach rangers, the Marine Conservation Group, Surf Life Saving Club, RNLI and National Trust.",
+    phead("The community", "The councils, volunteers and organisations that look after Polzeath.") +
+    '<section><div class="w"><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in ORGS) + '</div>'
+    '<div class="prose"><h2>Beach rangers</h2><p>Polzeath has its own beach ranger service, set up by Cornwall Council in 2019 and since handed to St Minver Highlands Parish Council. The rangers help keep the beach clean and safe and explain the rules to visitors.</p>'
+    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The Marine Conservation Group, set up by local volunteers in 2012, runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
+
+# History
+pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
+    phead("A short history of Polzeath", "From an Iron Age cliff fort to one of Britain’s first surf beaches.") +
+    '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div></div></section>')
+
+# About
+pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
+    phead("About this site", "An independent guide to Polzeath, made by people who love the village.") +
+    '<section><div class="w prose"><h2>What it is</h2><p>Polzeath today brings together the practical things people ask about the village in one place: tides, weather, beach rules, safety, parking, events and news. It is independent and not run by any council, business or tourism body.</p>'
+    '<h2>How it stays current</h2><p>Every morning the site collects the Met Office forecast and any warnings for Polzeath, the day’s tide predictions for Padstow, and new events and news from public sources such as the parish councils, the National Trust, the RNLI and local groups. Each item links to where it came from. Sunrise, sunset, the moon and whether dogs are allowed right now are worked out live in your browser.</p>'
+    '<h2>Accuracy</h2><p>Information is checked against its source, but things change: always follow lifeguards’ advice and official signs on the beach, and check opening times and event details with the organiser.</p></div></section>')
+
+# ---------- write ----------
+for slug, htm in pages.items():
+    d = os.path.join(ROOT, slug) if slug else ROOT
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(htm)
+lm = TODAY
+open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f'  <url><loc>{SITE}/{s + "/" if s else ""}</loc><lastmod>{lm}</lastmod></url>\n' for s in pages) + "</urlset>\n")
+open(os.path.join(ROOT, "404.html"), "w").write(page("404", "Page not found", "This page doesn’t exist.", phead("Page not found", 'Try the <a href="/">home page</a> for today’s tides, weather and beach rules.', crumb=False)))
+print(f"Built {len(pages)} pages + 404 + sitemap for {TODAY}")
