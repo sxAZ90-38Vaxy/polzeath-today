@@ -161,6 +161,9 @@ EAT = [
  ("Flo’s Kitchen", "Seafront", "Coffee, cakes and salads among the surf shops."),
  ("The Atlantic", "Polzeath", "Restaurant with a terrace and live music evenings in summer."),
  ("The Oystercatcher", "Polzeath", "St Austell Brewery pub with rooms, known for Sunday roasts and midweek supper offers (the offers pause over Christmas and New Year)."),
+ ("The Waterfront", "Polzeath", "Bar, grill and restaurant overlooking the beach, open daily, family and dog friendly, with a weekly Thai night and takeaway."),
+ ("The Cracking Crab", "Polzeath", "Seafood restaurant and café with views over the surf: coffee, cakes and ice cream by day, fish and steaks for lunch and dinner."),
+ ("Tubestation", "Polzeath", "Church in a converted chapel with a café and co-working space on Tuesdays (10am–3pm, cakes and barista coffee) and monthly creative gatherings."),
  ("The Mowhay", "Trebetherick", "Arts café a short walk away, with a garden for lunch in spring."),
  ("Village shops", "Seafront", "A convenience store, surf shops for wetsuits, boards and beach kit, and a couple of clothes shops."),
 ]
@@ -169,6 +172,8 @@ ORGS = [
  ("St Minver Lowlands Parish Council", "https://www.stminverlowlands-pc.gov.uk/", "Covers Rock and Trebetherick next door."),
  ("Polzeath Marine Conservation Group", "https://directory.cornishsecrets.co.uk/listing/polzeath-marine-conservation-group/", "Volunteers who run the Marine Centre opposite the beach car park, with rock pool rambles, beach cleans and wildlife recording."),
  ("Polzeath Surf Life Saving Club", "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1044042/full-print", "Lifesaving training and competition on the beach for ages 8 and over."),
+ ("Polzeath Village CIC", "https://www.polzeathvillage.co.uk/", "Community interest company set up to safeguard the future of the beach and surrounding natural spaces, working alongside the Polzeath Beach Management Group."),
+ ("St Minver Link", "https://www.stminverlink.org/", "Volunteer-run community magazine for the parishes east of the Camel Estuary, with local news and events; £2 in local shops."),
  ("RNLI lifeguards at Polzeath", "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach", "Seasonal beach lifeguards; Rock RNLI lifeboat station covers the estuary."),
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
 ]
