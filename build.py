@@ -351,7 +351,7 @@ pages["community"] = page("community", "Polzeath community groups and councils",
     phead("The community", "The councils, volunteers and organisations that look after Polzeath.") +
     '<section><div class="w"><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in ORGS) + '</div>'
     '<div class="prose"><h2>Beach rangers</h2><p>Polzeath has its own beach ranger service, set up by Cornwall Council in 2019 and since handed to St Minver Highlands Parish Council. The rangers help keep the beach clean and safe and explain the rules to visitors.</p>'
-    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The volunteer-run Marine Conservation Group runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
+    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The Marine Conservation Group, set up by local volunteers in 2012, runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
 
 # History
 pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
