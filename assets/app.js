@@ -260,4 +260,27 @@ carpark();setInterval(carpark,5*60000);
  }
  addEventListener('surfok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);
 })();
+
+/* ---------- a dog pottering about on the sand, only when dogs are allowed on the beach ---------- */
+(()=>{const dog=$('dog'),body=$('dogBody');if(!dog)return;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+ let x=Math.random()<.5?rnd(260,460):rnd(740,980),tx=x,dir=1,pause=0,last=0,running=false;
+ function yFor(){const edge=window.SEA_EDGE||330,lo=Math.min(442,edge+28),hi=446;return lo+(hi-lo)*0.55}
+ function draw(){dog.setAttribute('transform',`translate(${x.toFixed(1)} ${yFor().toFixed(1)})`);body.setAttribute('transform',`scale(${dir} 1)`)}
+ function frame(ts){
+  if(!running)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  if(pause>0){pause-=dt;dog.classList.remove('walk')}
+  else if(Math.abs(tx-x)<2){pause=rnd(1.5,5);const left=x<600,cross=Math.random()<.15;tx=(left!==cross)?rnd(240,470):rnd(730,1010)} /* keeps mostly clear of the tide label in the middle */
+  else{const d=Math.sign(tx-x);dir=d;x+=d*rnd(30,48)*dt;dog.classList.add('walk')}
+  draw();requestAnimationFrame(frame);
+ }
+ function update(){
+  const t=new Date(),rs=riseSet(t),day=rs.rise&&rs.set&&t>rs.rise&&t<rs.set,ok=day&&!dogStatus(t).banned;
+  dog.setAttribute('opacity',ok?1:0);
+  if(ok&&!still&&!running&&!document.hidden){running=true;last=0;requestAnimationFrame(frame)}
+  if((!ok||document.hidden)&&running)running=false;
+  if(ok)draw();
+ }
+ document.addEventListener('visibilitychange',update);update();setInterval(update,60000);
+})();
 }
