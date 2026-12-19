@@ -187,7 +187,7 @@ HISTORY = [
  ("1580s–1856", "Lead and silver were mined at Pentire and Pentireglaze, with ore loaded onto sailing barges straight off the beach at high tide. Rising pumping costs and falling prices closed the mines in 1856; their old adits can still be seen."),
  ("The name", "Polzeath comes from the Cornish Polsegh, “dry creek”, after the stream that runs across the beach."),
  ("1796", "A whale some 65 feet long washed up on Polzeath beach."),
- ("1830", "Polzeath House, the pink house on the rocks at the south-west end of the beach, was built by the captain of the local mines as a place to entertain, and was first called The Pleasure House. The Rayner family have owned it since 1946."),
+ ("1830", "Polzeath House, the pink house on the rocks at the south-west end of the beach, was built by the captain of the local mines as a place to entertain, and was first called The Pleasure House."),
  ("1914", "Laurence Binyon wrote “For the Fallen”, with its lines read at Remembrance services ever since, on the cliffs at Pentire. A plaque marks the spot."),
  ("1923", "The psychiatrist Carl Jung spent the summer in Polzeath, holding a series of seminars."),
  ("1920s onwards", "Bellyboarding on wooden boards was under way in Polzeath by the 1920s; stand-up surfing took hold from the 1960s, making it one of the first surf beaches in Britain."),
