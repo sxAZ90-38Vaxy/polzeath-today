@@ -179,13 +179,22 @@ ORGS = [
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
 ]
 HISTORY = [
- ("Iron Age", "The Rumps, the twin-headed promontory beyond Pentire Point, was fortified with ramparts that still show in the turf."),
+ ("About 10,000 years ago", "As the last ice age ended, rising seas flooded the valley of the River Camel and formed today’s estuary. A forest that later grew at Daymer Bay was drowned and buried in sand; its stumps still appear after big storms."),
+ ("Bronze Age", "People raised burial mounds on the hills above the village, including Tinners Hill."),
+ ("Iron Age", "The Rumps, the twin-headed promontory beyond Pentire Point, was fortified as a cliff castle, probably around 100 BC. Its ramparts still show in the turf."),
+ ("Roman times", "A hoard of Roman bronze coins found in New Polzeath in 2025 suggests this side of the estuary was part of a busy trading route."),
+ ("1337", "The Duchy of Cornwall granted the right to run the Black Tor ferry between Padstow and Rock, the same crossing that runs today."),
+ ("1580s–1856", "Lead and silver were mined at Pentire and Pentireglaze, with ore loaded onto sailing barges straight off the beach at high tide. Rising pumping costs and falling prices closed the mines in 1856; their old adits can still be seen."),
  ("The name", "Polzeath comes from the Cornish Polsegh, “dry creek”, after the stream that runs across the beach."),
- ("Until 1934", "The village street crossed the stream by a ford, and the footbridge beside it was sometimes washed away by winter storms."),
+ ("1796", "A whale some 65 feet long washed up on Polzeath beach."),
  ("1830", "Polzeath House, the pink house on the rocks at the south-west end of the beach, was built by the captain of the local mines as a place to entertain, and was first called The Pleasure House. The Rayner family have owned it since 1946."),
- ("Betjeman's coast", "Sir John Betjeman spent childhood holidays at Trebetherick and wrote about this coast for the rest of his life. He is buried at St Enodoc."),
- ("1960s onwards", "Polzeath became one of the first places in Britain where surfing took hold, and it remains one of Cornwall’s best-known surf beaches."),
- ("1995", "The Polzeath Voluntary Marine Conservation Area was set up to protect the shore and its wildlife."),
+ ("1914", "Laurence Binyon wrote “For the Fallen”, with its lines read at Remembrance services ever since, on the cliffs at Pentire. A plaque marks the spot."),
+ ("1923", "The psychiatrist Carl Jung spent the summer in Polzeath, holding a series of seminars."),
+ ("1920s onwards", "Bellyboarding on wooden boards was under way in Polzeath by the 1920s; stand-up surfing took hold from the 1960s, making it one of the first surf beaches in Britain."),
+ ("1934", "A road bridge replaced the old ford and footbridge across the stream."),
+ ("1935", "After a public appeal, the National Trust bought Pentire Point and The Rumps."),
+ ("Betjeman's coast", "Sir John Betjeman spent childhood holidays at Trebetherick and wrote about this coast for the rest of his life. He was buried at St Enodoc in 1984."),
+ ("1995", "The Polzeath Voluntary Marine Conservation Area was set up to protect the shore and its wildlife, and Polzeath’s first surf school opened."),
  ("2019", "A beach ranger service was set up by Cornwall Council and later handed to St Minver Highlands Parish Council."),
 ]
 
@@ -330,7 +339,7 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath, buses and the
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
     phead("Walks from Polzeath", "The South West Coast Path runs right through the village, with headlands one way and the Camel Estuary the other.") +
     '<section class="band"><div class="w"><div class="grid">' + "".join(f'<article class="card"><h3>{e(a)}</h3><p><strong>{e(b)}</strong></p><p>{e(c)}</p></article>' for a, b, c in WALKS) +
-    '</div><p class="small mut" style="margin-top:16px">Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
+    '</div><h2 style="margin-top:32px">Guided walks with a local</h2><p style="max-width:70ch">Local guide and beach artist Bill Bartlett leads themed walks from Polzeath: short “Famous Footsteps” strolls about the village’s famous visitors, and longer heritage walks on sandlarking, mining history, deep-time geology, sunsets and Betjeman’s Cornwall, including a gentle 3.7-mile circuit to Daymer Bay and St Enodoc. Book by phone or WhatsApp on 07486 461998; see <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks">his walks page</a> for current prices.</p><p class="small mut" style="margin-top:16px">Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
 
 # Eat & drink
 pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
@@ -342,12 +351,13 @@ pages["community"] = page("community", "Polzeath community groups and councils",
     phead("The community", "The councils, volunteers and organisations that look after Polzeath.") +
     '<section><div class="w"><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in ORGS) + '</div>'
     '<div class="prose"><h2>Beach rangers</h2><p>Polzeath has its own beach ranger service, set up by Cornwall Council in 2019 and since handed to St Minver Highlands Parish Council. The rangers help keep the beach clean and safe and explain the rules to visitors.</p>'
-    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The Marine Conservation Group, set up by local volunteers in 2012, runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
+    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The volunteer-run Marine Conservation Group runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
 
 # History
 pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
-    phead("A short history of Polzeath", "From an Iron Age cliff fort to one of Britain’s first surf beaches.") +
-    '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div></div></section>')
+    phead("A short history of Polzeath", "From a drowned forest and an Iron Age cliff fort to silver mines, Carl Jung and one of Britain’s first surf beaches.") +
+    '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div>'
+    '<p class="small mut" style="margin-top:12px">Much more detail, year by year, is in local guide Bill Bartlett’s <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks/the-archive/polzeath-timeline">Polzeath Timeline</a>, which also welcomes your own memories and old photos.</p></div></section>')
 
 # About
 pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
