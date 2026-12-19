@@ -41,8 +41,9 @@ function scene(){
  const mp=moonPhase(t),hr=+ukParts(t).hour,up=Math.abs(mp-.5)<.1||(mp<.5?hr>=12:hr<12);
  $('moon').setAttribute('opacity',day||!up?0:1);$('moonShade').setAttribute('cx',(mp<.5?1:-1)*44*(1-Math.abs(mp-.5)*2));$('moonShade').setAttribute('fill',sky[0]);
  $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
- let level=4,rising=null;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising}}
- const e=292+(level-0.5)/6.8*118;
+ let level=4,rising=null,f=.5;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising;
+  const hs=T.events.map(x=>+x.height),lo=Math.min(...hs),hi=Math.max(...hs);f=hi>lo?Math.min(1,Math.max(0,(level-lo)/(hi-lo))):.5}}
+ const e=252+f*184; /* scaled to the day's own range: low water puts the sand out past the rocks, high water leaves a sliver of beach */
  $('beach').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 460 L0 460Z`);
  $('wet').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 ${e+16} Q600 ${e+10} 0 ${e+16}Z`);
  $('foam').innerHTML=`<path class="f1" d="M40 ${e-2} Q300 ${e-9} 600 ${e-6} T1160 ${e-2}"/><path class="f2" d="M120 ${e+4} Q360 ${e-2} 640 ${e} T1100 ${e+4}"/>`;
