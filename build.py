@@ -201,6 +201,7 @@ HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illu
 <rect width="1200" height="460" fill="url(#sky)"/><g id="stars" opacity="0"></g>
 <circle id="sun" r="30" fill="#ffd36b" cx="600" cy="120"/>
 <g id="moon" opacity="0" transform="translate(880 90)"><circle r="22" fill="#f4f1e6"/><circle id="moonShade" r="22" cx="10" cy="-4" fill="#0e2a3a"/></g>
+<g id="birds"></g>
 <path d="M0 238 L60 228 L140 214 L190 222 L230 236 L260 246 L0 250Z" fill="#2e5a53"/>
 <text x="70" y="206" fill="#fff" font-size="15" opacity=".9">Stepper Point</text>
 <path d="M760 246 L830 222 L900 196 L980 178 L1060 170 L1130 176 L1200 168 L1200 260 L760 262Z" fill="#3c6b4f"/>

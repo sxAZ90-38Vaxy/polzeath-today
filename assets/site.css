@@ -126,3 +126,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 .arrow{display:inline-block;width:16px;height:16px;flex:none}
 .off{color:#0a7d4f}.cross{color:#b7791f}.on{color:#c0392b}
 @media(max-width:520px){.srow{grid-template-columns:44px minmax(0,1fr) 70px;}.srow .wind{grid-column:2/-1}}
+/* birds over the bay */
+#birds .wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap var(--f,.45s) ease-in-out infinite alternate}
+#birds .gull .wing{animation:glide 3.2s ease-in-out infinite}
+@keyframes flap{to{transform:scaleY(-.55)}}
+@keyframes glide{0%,55%,100%{transform:scaleY(.55)}65%{transform:scaleY(-.5)}75%{transform:scaleY(.8)}85%{transform:scaleY(-.5)}}

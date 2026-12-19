@@ -119,4 +119,34 @@ async function surf(){
  }catch(e){now.innerHTML='<p class="mut">The surf forecast could not be loaded just now. Try again shortly.</p>'}
 }
 surf();setInterval(surf,30*60000);
+
+/* birds: a gull or crow now and then by day, and the rooks and jackdaws heading out from their valley roost just after sunrise */
+(()=>{const box=$('birds');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const NS='http://www.w3.org/2000/svg',rnd=(a,b)=>a+Math.random()*(b-a);
+ function bird(kind,y,dir,dur,scale,delay){
+  const g=document.createElementNS(NS,'g'),inner=document.createElementNS(NS,'g');
+  g.setAttribute('class',kind);
+  const gull=kind==='gull';
+  inner.innerHTML=gull?`<path class="wing" d="M-12 0 Q-6 -6 0 0 Q6 -6 12 0" fill="none" stroke="#fdfdfb" stroke-width="2.4" stroke-linecap="round"/><path d="M-12 0 Q-10 -1.5 -9 -1" stroke="#7d8790" stroke-width="2" fill="none"/>`
+   :`<path class="wing" d="M-7 0 Q-3.5 -4.5 0 0 Q3.5 -4.5 7 0" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" style="--f:${rnd(.18,.3).toFixed(2)}s;animation-delay:-${rnd(0,.3).toFixed(2)}s"/>`;
+  inner.setAttribute('transform',`scale(${scale})`);g.appendChild(inner);box.appendChild(g);
+  const x0=dir>0?-40:1240,x1=dir>0?1240:-40,y1=y+rnd(-25,25);
+  const an=g.animate([{transform:`translate(${x0}px,${y}px)`},{transform:`translate(${(x0+x1)/2}px,${(y+y1)/2+rnd(-12,12)}px)`},{transform:`translate(${x1}px,${y1}px)`}],{duration:dur,delay,easing:'linear',fill:'both'});
+  an.onfinish=()=>g.remove();
+ }
+ function tick(){
+  const t=new Date(),rs=riseSet(t);if(!rs.rise||!rs.set)return;
+  const sinceRise=(t-rs.rise)/60000,day=t>rs.rise&&t<rs.set;
+  if(document.hidden)return;
+  /* morning commute: from just before sunrise to about 45 minutes after, flocks cross from the valley out to the fields */
+  if(sinceRise>-10&&sinceRise<45){const n=Math.round(rnd(4,14)),y=rnd(70,170),dur=rnd(14000,20000);
+   for(let k=0;k<n;k++)bird('crow',y+rnd(-30,30),-1,dur*rnd(.9,1.1),rnd(1,1.5),k*rnd(150,700));return}
+  if(!day)return;
+  const r=Math.random();
+  if(r<.45)bird('gull',rnd(60,200),Math.random()<.5?1:-1,rnd(26000,40000),rnd(.8,1.3),0);
+  else if(r<.6){const n=Math.random()<.5?1:2;for(let k=0;k<n;k++)bird('crow',rnd(80,190),Math.random()<.5?1:-1,rnd(12000,17000),rnd(1.1,1.5),k*900)}
+ }
+ tick();
+ (function loop(){const t=new Date(),rs=riseSet(t),m=rs.rise?(t-rs.rise)/60000:999;setTimeout(()=>{tick();loop()},m>-10&&m<45?rnd(8000,16000):rnd(25000,55000))})();
+})();
 }
