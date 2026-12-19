@@ -442,5 +442,12 @@ a.card:hover .go,a.card:focus-visible .go{{background:#d94a68}}
 <script>window.SITE_DATA={pdata};</script><script src="/assets/panel.js?v={hashlib.md5(open(os.path.join(ROOT, 'assets', 'panel.js'), 'rb').read()).hexdigest()[:8]}" defer></script>
 </body></html>
 """)
+
+# Daily picture of the panel, for sites that strip iframes (e.g. SmugMug)
+try:
+    import panel_image
+    panel_image.draw(D, NOW.date(), UK, os.path.join(ROOT, "panel.png"))
+except Exception as ex:
+    print("panel.png not updated:", ex)
 open(os.path.join(ROOT, "404.html"), "w").write(page("404", "Page not found", "This page doesn’t exist.", phead("Page not found", 'Try the <a href="/">home page</a> for today’s tides, weather and beach rules.', crumb=False)))
 print(f"Built {len(pages)} pages + 404 + sitemap for {TODAY}")
