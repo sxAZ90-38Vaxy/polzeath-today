@@ -37,7 +37,11 @@ function scene(){
  const sky=day?(alt<8?['#f2a679','#ffd9a0']:['#79c0db','#e7f1f0']):tw?['#2b3f6b','#d9877a']:['#0a1630','#1d3550'];
  $('s1').setAttribute('stop-color',sky[0]);$('s2').setAttribute('stop-color',sky[1]);
  $('stars').setAttribute('opacity',day?0:tw?.3:1);
- if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);$('sun').setAttribute('cx',120+f*960);$('sun').setAttribute('cy',230-Math.sin(Math.PI*f)*170);$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
+ if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);
+  /* the sun rises behind the viewer (enters from the right) and sets over the sea: behind Stepper Point in midwinter, just touching Newland at midsummer */
+  const doy=(t-new Date(t.getFullYear(),0,0))/864e5,dec=23.44*Math.sin(2*Math.PI*(284+doy)/365),setX=150+(dec+23.44)/46.88*(690-150);
+  const x=1180+f*(setX-1180),y=(200+f*40)-Math.sin(Math.PI*f)*150;
+  $('sun').setAttribute('cx',x.toFixed(1));$('sun').setAttribute('cy',y.toFixed(1));$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
  const mp=moonPhase(t),hr=+ukParts(t).hour,up=Math.abs(mp-.5)<.1||(mp<.5?hr>=12:hr<12);
  $('moon').setAttribute('opacity',day||!up?0:1);$('moonShade').setAttribute('cx',(mp<.5?1:-1)*44*(1-Math.abs(mp-.5)*2));$('moonShade').setAttribute('fill',sky[0]);
  $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
