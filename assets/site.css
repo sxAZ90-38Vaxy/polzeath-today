@@ -114,3 +114,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 @keyframes lap{0%,100%{transform:translateY(-3px);opacity:1}50%{transform:translateY(9px);opacity:.75}}
 @keyframes wash{0%,100%{opacity:.85}50%{opacity:1}}
 #stream .glint{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-72}}
+/* surf */
+.surfnow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.surfnow .tile{background:var(--card);border:1px solid var(--line)}.surfnow .tile small,.surfnow .tile span{color:var(--mut)}
+.surfnow .verdict{grid-column:1/-1;background:var(--sea);color:#fff;border:0}.surfnow .verdict span,.surfnow .verdict small{color:#d4e7ec}
+@media(max-width:720px){.surfnow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sday{margin-bottom:22px}.sday h3{margin:0 0 8px}
+.srow{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 120px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.srow .bar{height:14px;border-radius:7px;background:var(--sea2);min-width:4px}
+.srow .wind{display:flex;align-items:center;gap:6px}
+.arrow{display:inline-block;width:16px;height:16px;flex:none}
+.off{color:#0a7d4f}.cross{color:#b7791f}.on{color:#c0392b}
+@media(max-width:520px){.srow{grid-template-columns:44px minmax(0,1fr) 70px;}.srow .wind{grid-column:2/-1}}

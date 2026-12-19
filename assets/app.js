@@ -84,4 +84,38 @@ function prune(){const td=ukToday();document.querySelectorAll('[data-ends]').for
 
 function run(){scene();tiles();dogLine();tideNow()}
 prune();run();setInterval(run,60000);
+
+/* surf: live from Open-Meteo (marine + wind), fetched in the visitor's browser */
+const OFFSHORE=110; /* wind FROM ~110° blows offshore at Hayle Bay (beach faces ~290°) */
+const cmp=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((d%360)+360)%360/22.5)%16];
+const ft=m=>Math.round(m*3.28);
+function windKind(dir){const diff=Math.abs(((dir-OFFSHORE+540)%360)-180);return diff<=45?['Offshore','off']:diff<=90?['Cross-offshore','off']:diff<=135?['Cross-onshore','cross']:['Onshore','on']}
+function sizeWord(h){return h<0.4?'Flat':h<0.9?'Small, good for beginners':h<1.8?'Fun-sized':h<2.8?'Big, for confident surfers':'Very big, experienced surfers only'}
+const arrow=(dir,cls)=>`<svg class="arrow ${cls}" viewBox="0 0 16 16" style="transform:rotate(${dir+180}deg)" aria-hidden="true"><path d="M8 1 L13 13 L8 10 L3 13Z" fill="currentColor"/></svg>`;
+async function surf(){
+ const now=$('surfNow');if(!now)return;
+ try{
+  const [m,w]=await Promise.all([
+   fetch('https://marine-api.open-meteo.com/v1/marine?latitude=50.60&longitude=-4.98&hourly=wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature&timezone=Europe%2FLondon&forecast_days=3').then(r=>r.json()),
+   fetch('https://api.open-meteo.com/v1/forecast?latitude=50.574&longitude=-4.918&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=Europe%2FLondon&forecast_days=3').then(r=>r.json())]);
+  const H=m.hourly,W=w.hourly,o=ukParts(new Date()),key=`${o.year}-${o.month}-${o.day}T${o.hour}:00`;
+  let i=Math.max(0,H.time.indexOf(key));const wi=Math.max(0,W.time.indexOf(key));
+  const sw=H.swell_wave_height[i]??H.wave_height[i],per=H.swell_wave_period[i],sd=H.swell_wave_direction[i],ws=W.wind_speed_10m[wi],wd=W.wind_direction_10m[wi],g=W.wind_gusts_10m[wi],sst=H.sea_surface_temperature[i];
+  const [wk,wc]=windKind(wd);
+  now.innerHTML=`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
+   [['Swell',`${sw.toFixed(1)} m · ${Math.round(per)} s`,`${ft(sw)} ft from ${cmp(sd)} (${Math.round(sd)}°)`],
+    ['Wind',`${Math.round(ws)} mph ${cmp(wd)}`,`<span class="${wc}">${wk}</span>, gusts ${Math.round(g)} mph`],
+    ['Sea temperature',sst!=null?`${sst.toFixed(1)}°C`:'–',sst<12?'5/4 mm wetsuit, boots and gloves':sst<15?'4/3 or 5/4 mm wetsuit':'3/2 or 4/3 mm wetsuit'],
+    ['Tide',(()=>{const T=tidesToday();if(!T)return '–';const r=tideAt(Date.now(),T.events,dayStart(new Date()));return r?(r.rising?'Rising':'Falling'):'–'})(),'<a href="/tides/">Today’s tide times</a>']]
+   .map(([a,b,c])=>`<div class="tile"><small>${a}</small><strong>${esc(b)}</strong><span>${c}</span></div>`).join('');
+  const days=$('surfDays');if(days){
+   const max=Math.max(...H.wave_height.filter(x=>x!=null),1);let out='',cur='';
+   H.time.forEach((t,k)=>{const hr=+t.slice(11,13);if(t<key.slice(0,13)||![6,9,12,15,18].includes(hr))return;
+    const d=t.slice(0,10);if(d!==cur){if(cur)out+='</div>';cur=d;out+=`<div class="sday"><h3>${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h3>`}
+    const wj=W.time.indexOf(t),[k2,c2]=windKind(W.wind_direction_10m[wj]);
+    out+=`<div class="srow"><b>${t.slice(11,16)}</b><div><div class="bar" style="width:${(H.wave_height[k]/max*100).toFixed(0)}%"></div></div><span>${H.wave_height[k].toFixed(1)} m · ${Math.round(H.swell_wave_period[k])} s</span><span class="wind">${arrow(W.wind_direction_10m[wj],c2)}${Math.round(W.wind_speed_10m[wj])} mph <span class="${c2}">${k2.replace('Cross-','X-')}</span></span></div>`});
+   days.innerHTML=out+'</div>'}
+ }catch(e){now.innerHTML='<p class="mut">The surf forecast could not be loaded just now. Try again shortly.</p>'}
+}
+surf();setInterval(surf,30*60000);
 }

@@ -17,7 +17,7 @@ e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 def day(s): return datetime.date.fromisoformat(s)
 def nice(s, fmt="%A %-d %B"): return day(s).strftime(fmt)
 
-NAV = [("", "Today"), ("weather", "Weather"), ("tides", "Tides"), ("whats-on", "What's on"), ("news", "News"),
+NAV = [("", "Today"), ("surf", "Surf"), ("weather", "Weather"), ("tides", "Tides"), ("whats-on", "What's on"), ("news", "News"),
        ("dogs", "Dogs"), ("lifeguards", "Lifeguards & safety"), ("getting-here", "Parking & travel"),
        ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("community", "Community"), ("history", "History"), ("about", "About")]
 
@@ -181,6 +181,7 @@ HISTORY = [
  ("Iron Age", "The Rumps, the twin-headed promontory beyond Pentire Point, was fortified with ramparts that still show in the turf."),
  ("The name", "Polzeath comes from the Cornish Polsegh, “dry creek”, after the stream that runs across the beach."),
  ("Until 1934", "The village street crossed the stream by a ford, and the footbridge beside it was sometimes washed away by winter storms."),
+ ("1830", "Polzeath House, the pink house on the rocks at the south-west end of the beach, was built by the captain of the local mines as a place to entertain, and was first called The Pleasure House. The Rayner family have owned it since 1946."),
  ("Betjeman's coast", "Sir John Betjeman spent childhood holidays at Trebetherick and wrote about this coast for the rest of his life. He is buried at St Enodoc."),
  ("1960s onwards", "Polzeath became one of the first places in Britain where surfing took hold, and it remains one of Cornwall’s best-known surf beaches."),
  ("1995", "The Polzeath Voluntary Marine Conservation Area was set up to protect the shore and its wildlife."),
@@ -226,7 +227,7 @@ pages = {}
 # Home
 T = D["tides"]; tides_ok = T["date"] == TODAY
 ev_html, ev_schema = events_list(limit=4)
-cards = [("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The Met Office 7-day forecast for Polzeath."),
+cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hourly."), ("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The Met Office 7-day forecast for Polzeath."),
          ("dogs", "Dogs on the beach", "When dogs are allowed, and where to go in summer."), ("lifeguards", "Lifeguards & safety", "Patrol times, flags and rip currents."),
          ("getting-here", "Parking & travel", "Car parks, the 96 bus and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Parish councils, volunteers and clubs.")]
@@ -235,6 +236,7 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 <div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
 <div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
+<section class="sandband"><div class="w"><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
 <section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
 <section><div class="w"><h2>What’s on</h2>{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
@@ -243,6 +245,20 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 site_schema = [{"@type": "WebSite", "@id": SITE + "/#site", "name": NAME, "url": SITE + "/", "inLanguage": "en-GB",
                 "description": "Independent, daily-updated guide to Polzeath, Cornwall: tides, weather, beach rules, events and news.", "about": {"@id": SITE + "/#beach"}}, PLACE]
 pages[""] = page("", "Polzeath today: tides, weather, beach rules and what’s on", "Today in Polzeath, Cornwall: tide times, the Met Office forecast, whether dogs are allowed on the beach, lifeguards, parking, events and village news. Updated every morning.", home, site_schema + ev_schema)
+
+# Surf
+sq = [("Which way does Polzeath face?", "Hayle Bay faces west-north-west into the Atlantic, so it picks up most westerly and north-westerly swells.", "West-north-west, so it picks up most westerly and north-westerly swells."),
+      ("What wind is offshore at Polzeath?", "Winds from the east and south-east blow offshore here and tidy the waves up. Westerly winds blow onshore and make the surf choppy. Offshore wind also carries inflatables and boards out to sea, so take care.", "East and south-east winds are offshore; westerlies are onshore."),
+      ("Where should I surf?", "In season, surf in the zone between the black and white chequered flags, away from swimmers. Out of season there are no lifeguards, so never surf alone and stay out of the water when there is a beach safety warning.", "Between the black and white chequered flags in season; never alone out of season."),
+      ("Where can I learn?", "Polzeath has several surf schools, including Surf’s Up Surf School and George’s Surf School for private coaching, plus surf shops for hire.", "Surf schools include Surf’s Up and George’s Surf School.")]
+fh, fs = faq(sq)
+pages["surf"] = page("surf", "Polzeath surf forecast", "Polzeath surf forecast: swell height, period and direction, wind and whether it is offshore, and sea temperature for the next three days, updated hourly.",
+    phead("Polzeath surf forecast", "Swell, wind and sea temperature for Hayle Bay, updated every hour from open marine forecast data.") +
+    '<section class="sandband"><div class="w"><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div></div></section>'
+    '<section><div class="w"><h2>Next three days</h2><div id="surfDays"><p class="mut">Loading…</p></div>'
+    '<p class="small mut">Wave and swell figures are modelled for open water just off Polzeath; waves on the beach are often smaller, and the tide changes how the bay breaks. '
+    'Forecast data: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), based on national weather service models. Always check conditions and lifeguard advice before going in.</p></div></section>'
+    f'<section class="sandband"><div class="w prose"><h2>Surfing at Polzeath</h2>{fh}</div></section>', [fs])
 
 # Weather
 w = phead("Polzeath weather", "The Met Office forecast for Polzeath for the week ahead, refreshed every morning.") + f"""
