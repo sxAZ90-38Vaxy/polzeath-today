@@ -155,5 +155,5 @@ surf();setInterval(surf,30*60000);
 })();
 
 /* webcam: load YouTube only when the visitor asks for it */
-document.querySelectorAll('.camplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title='Polzeath beach live webcam';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)}));
+document.querySelectorAll('.camplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title='Polzeath beach live webcam';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f)}));
 }
