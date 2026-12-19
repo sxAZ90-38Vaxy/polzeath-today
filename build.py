@@ -227,6 +227,9 @@ HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illu
 <path d="M1200 460 L1200 290 Q1140 296 1090 320 L1050 360 L1080 460Z" fill="#5b4a3a"/>
 <text id="tideLbl" x="600" y="450" text-anchor="middle" fill="#3b2f20" stroke="#e9cf9a" stroke-width="4" paint-order="stroke" font-size="16" font-weight="600"></text>
 </svg>"""
+CAM = ('<div class="cam" id="cam"><button type="button" class="camplay" data-src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCiizs91Obdveqoce7kSmImA&autoplay=1&mute=1&playsinline=1">'
+       '<span class="dot"></span><b>Watch the beach live</b><span>Tap to start the Polzeath community webcam</span></button></div>'
+       '<p class="small mut">Live from the south-west end of the beach. If it doesn’t start, <a href="https://www.youtube.com/@polzeathhouse/live">watch on YouTube</a>. Community webcam hosted by Polzeath House.</p>')
 
 def alerts_html():
     a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
@@ -247,6 +250,7 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 <div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
 <div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
+<section><div class="w"><h2>Beach webcam</h2>{CAM}</div></section>
 <section class="sandband"><div class="w"><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
 <section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
@@ -265,6 +269,7 @@ sq = [("Which way does Polzeath face?", "Hayle Bay faces west-north-west into th
 fh, fs = faq(sq)
 pages["surf"] = page("surf", "Polzeath surf forecast", "Polzeath surf forecast: swell height, period and direction, wind and whether it is offshore, and sea temperature for the next three days, updated hourly.",
     phead("Polzeath surf forecast", "Swell, wind and sea temperature for Hayle Bay, updated every hour from open marine forecast data.") +
+    '<section><div class="w"><h2>Live beach webcam</h2>' + CAM + '</div></section>'
     '<section class="sandband"><div class="w"><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div></div></section>'
     '<section><div class="w"><h2>Next three days</h2><div id="surfDays"><p class="mut">Loading…</p></div>'
     '<p class="small mut">Wave and swell figures are modelled for open water just off Polzeath; waves on the beach are often smaller, and the tide changes how the bay breaks. '
