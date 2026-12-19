@@ -222,21 +222,12 @@ HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illu
 <g id="birds"></g>
 <path d="M0 238 L60 228 L140 214 L190 222 L230 236 L260 246 L0 250Z" fill="#2e5a53"/>
 <text x="70" y="206" fill="#fff" font-size="15" opacity=".9">Stepper Point</text>
-<g id="pentire" transform="translate(0 -10)">
-<path d="M700 251 L703 232 L708 222 L1200 214 L1200 252Z" fill="#3a3833"/>
-<path d="M706 226 L712 204 L720 196 L730 194 L740 199 L748 205 L800 202 L870 198 L940 195 L1010 192 L1080 189 L1140 186 L1200 184 L1200 222 L1100 225 L1000 228 L900 230 L800 231 L730 231Z" fill="#6fa64a"/>
-<path d="M1060 188 L1140 186 L1200 184 L1200 172 L1150 174 L1100 181Z" fill="#7cb354"/>
-<path d="M1150 174 L1200 172 L1200 183 L1162 184Z" fill="#8a6a48"/>
-<g stroke="#4f8437" stroke-width="1.4" fill="none" opacity=".85"><path d="M748 205 L760 230"/><path d="M820 201 L834 230"/><path d="M900 197 L908 229"/><path d="M980 193 L984 228"/><path d="M760 214 L1060 205"/><path d="M1100 182 L1130 188 L1200 180"/></g>
-<path d="M960 252 Q1030 222 1110 212 Q1160 206 1200 204 L1200 252Z" fill="#5d963f"/>
-<path d="M960 252 Q1030 236 1110 234 L1200 232 L1200 252Z" fill="#3a3833"/>
-<g fill="#d9c13a" opacity=".9"><circle cx="1150" cy="214" r="3"/><circle cx="1166" cy="211" r="2.6"/><circle cx="1182" cy="216" r="3.2"/><circle cx="1130" cy="219" r="2.2"/><circle cx="1194" cy="209" r="2.4"/></g>
-<g stroke="#2c2a26" stroke-width="1.1" opacity=".55"><path d="M716 233 L714 248"/><path d="M790 232 L788 249"/><path d="M870 231 L868 249"/><path d="M940 230 L939 249"/></g>
+<path id="pentire" d="M720 247 L750 244 L753 236 L755 226 L758 218 L766 213 L790 209 L822 204 L850 199 L866 194 L874 188 L880 182 L888 179 L900 179 L912 182 L930 184 L962 185 L1000 185 L1041 184 L1080 184 L1116 183 L1160 182 L1200 181 L1200 252 L720 252Z" fill="#3c6b4f"/>
 </g>
 </g>
-<path d="M598 246 q3 -12 13 -16 q7 -9 15 -6 q9 3 15 12 q6 5 9 10Z" fill="#3a3833"/><path d="M612 230 q7 -8 14 -6 q5 2 8 6 q-11 -2 -22 0Z" fill="#5b5850"/>
-<text x="592" y="216" fill="#fff" font-size="15" opacity=".9">Newland</text>
-<text x="780" y="174" fill="#fff" font-size="15" opacity=".9">Pentire Point</text>
+<path d="M596 245 L601 240 L607 237 L612 236 L620 232 L622 227 L627 226 L633 228 L638 232 L644 232 L648 234 L652 237 L656 242 L659 245Z" fill="#3c6b4f"/>
+<text x="598" y="218" fill="#fff" font-size="15" opacity=".9">Newland</text>
+<text x="930" y="174" fill="#fff" font-size="15" opacity=".9">Pentire Point</text>
 <rect x="0" y="244" width="1200" height="216" fill="url(#sea)"/>
 <g id="waves" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"></g>
 <path id="beach" fill="#e9cf9a" d="M0 360 L1200 360 L1200 460 L0 460Z"/><path id="wet" fill="#cdb27c" d=""/>
