@@ -205,4 +205,15 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ib)i
 if(ib)ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.hidden=true});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&$('iosTip'))$('iosTip').hidden=false;
+
+/* ---------- live beach car park status (a count from a camera, published as a tiny JSON file) ---------- */
+async function carpark(){
+ const els=document.querySelectorAll('.cpLive');if(!els.length||!window.CARPARK_URL)return;
+ try{const d=await fetch(window.CARPARK_URL+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.json());
+  const age=(Date.now()-Date.parse(d.updated))/60000,ok=['quiet','filling','busy','full'].includes(d.status)&&age<25;
+  els.forEach(el=>{el.hidden=!ok;if(ok){const t=new Date(d.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+   el.innerHTML=`<span class="cp ${esc(d.status)}">Beach car park: <b>${esc(d.label)}</b></span> <span class="small mut">live count, updated ${t}</span>`}})
+ }catch(e){els.forEach(el=>el.hidden=true)}
+}
+carpark();setInterval(carpark,5*60000);
 }

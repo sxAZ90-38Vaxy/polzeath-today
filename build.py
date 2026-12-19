@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://polzeath.today"
+# Raw URL of the public car park status file (set once the camera counter is running); empty keeps it hidden
+CARPARK_URL = ""
 NAME = "Polzeath today"
 UK = ZoneInfo("Europe/London")
 D = json.load(open(os.path.join(ROOT, "data.json")))
@@ -64,7 +66,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE_DATA={data};</script>
+<script>window.SITE_DATA={data};window.CARPARK_URL={json.dumps(CARPARK_URL)};</script>
 <script src="/assets/app.js?v={VER['app.js']}" defer></script>
 </body>
 </html>
@@ -257,7 +259,7 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 <div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
 <section><div class="w"><h2>Beach webcam</h2>{CAM}</div></section>
-<section class="sandband"><div class="w"><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
+<section class="sandband"><div class="w"><p class="cpLive" hidden></p><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
 <section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
 <section><div class="w"><h2>What’s on</h2>{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
@@ -346,7 +348,7 @@ other = ('Winter (1 November to 31 March): 9am to 4pm, from £1.30 an hour; free
 highs = [x for x in T["events"] if x["type"] == "high"] if tides_ok else []
 tide_line = ("High water today: " + ", ".join(f'{x["time"]} ({float(x["height"]):.1f} m)' for x in highs) + ". ") if highs else ""
 parks = f"""<div class="parks">
-<article class="park"><h3>Polzeath Beach car park</h3><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>
+<article class="park"><h3>Polzeath Beach car park</h3><p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>
 <p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. {e(tide_line)}On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
 {tariff}<p class="small mut">{other}</p>
 <p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>

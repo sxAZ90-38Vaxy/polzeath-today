@@ -147,3 +147,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 .parks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.park{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--sea2);border-radius:14px;padding:18px}.park h3{margin-bottom:2px}@media(max-width:900px){.parks{grid-template-columns:minmax(0,1fr)}}
+.cpLive{margin:6px 0 12px}.cp{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:600;color:#fff;background:#0a7d4f}.cp.filling{background:#b7791f}.cp.busy{background:#c2571a}.cp.full{background:#c0392b}
