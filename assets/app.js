@@ -40,7 +40,7 @@ function scene(){
  if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);$('sun').setAttribute('cx',120+f*960);$('sun').setAttribute('cy',230-Math.sin(Math.PI*f)*170);$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
  const mp=moonPhase(t),hr=+ukParts(t).hour,up=Math.abs(mp-.5)<.1||(mp<.5?hr>=12:hr<12);
  $('moon').setAttribute('opacity',day||!up?0:1);$('moonShade').setAttribute('cx',(mp<.5?1:-1)*44*(1-Math.abs(mp-.5)*2));$('moonShade').setAttribute('fill',sky[0]);
- $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#33465a':'#ffd36b'));
+ $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
  let level=4,rising=null;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising}}
  const e=292+(level-0.5)/6.8*118;
  $('beach').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 460 L0 460Z`);
