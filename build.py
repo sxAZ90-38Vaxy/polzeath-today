@@ -2,7 +2,7 @@
 """Build polzeath.today: turns data.json + the content below into static HTML pages.
 Run after every data.json update:  python3 build.py
 """
-import json, html, datetime, math, os
+import json, html, datetime, math, os, hashlib
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +11,7 @@ NAME = "Polzeath today"
 UK = ZoneInfo("Europe/London")
 D = json.load(open(os.path.join(ROOT, "data.json")))
 NOW = datetime.datetime.now(UK)
+VER = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("site.css", "app.js")}
 TODAY = NOW.date().isoformat()
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
@@ -47,7 +48,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a5c'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffd36b'/%3E%3Cpath d='M0 22q8-5 16 0t16 0v10H0z' fill='%23127189'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VER['site.css']}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -60,7 +61,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
 </div></footer>
 <script>window.SITE_DATA={data};</script>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={VER['app.js']}" defer></script>
 </body>
 </html>
 """
