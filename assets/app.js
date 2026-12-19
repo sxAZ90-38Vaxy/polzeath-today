@@ -47,7 +47,7 @@ function scene(){
  $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
  let level=4,rising=null,f=.5;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising;
   const hs=T.events.map(x=>+x.height),lo=Math.min(...hs),hi=Math.max(...hs);f=hi>lo?Math.min(1,Math.max(0,(level-lo)/(hi-lo))):.5}}
- const e=252+f*184; /* scaled to the day's own range: low water puts the sand out past the rocks, high water leaves a sliver of beach */
+ const e=252+f*184;window.SEA_EDGE=e; /* scaled to the day's own range: low water puts the sand out past the rocks, high water leaves a sliver of beach */
  $('beach').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 460 L0 460Z`);
  $('wet').setAttribute('d',`M0 ${e} Q300 ${e-6} 600 ${e-4} T1200 ${e} L1200 ${e+16} Q600 ${e+10} 0 ${e+16}Z`);
  $('foam').innerHTML=`<path class="f1" d="M40 ${e-2} Q300 ${e-9} 600 ${e-6} T1160 ${e-2}"/><path class="f2" d="M120 ${e+4} Q360 ${e-2} 640 ${e} T1100 ${e+4}"/>`;
@@ -107,6 +107,7 @@ async function surf(){
   let i=Math.max(0,H.time.indexOf(key));const wi=Math.max(0,W.time.indexOf(key));
   const sw=H.swell_wave_height[i]??H.wave_height[i],per=H.swell_wave_period[i],sd=H.swell_wave_direction[i],ws=W.wind_speed_10m[wi],wd=W.wind_direction_10m[wi],g=W.wind_gusts_10m[wi],sst=H.sea_surface_temperature[i];
   const [wk,wc]=windKind(wd);
+  { const wh=H.wave_height[i]; window.SURF_OK = wh>=0.8 && wh<=3.3 && !(wk==='Onshore' && ws>14); window.dispatchEvent(new Event('surfok')); }
   now.innerHTML=`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
    [['Swell',`${sw.toFixed(1)} m · ${Math.round(per)} s`,`${ft(sw)} ft from ${cmp(sd)} (${Math.round(sd)}°)`],
     ['Wind',`${Math.round(ws)} mph ${cmp(wd)}`,`<span class="${wc}">${wk}</span>, gusts ${Math.round(g)} mph`],
@@ -216,4 +217,47 @@ async function carpark(){
  }catch(e){els.forEach(el=>el.hidden=true)}
 }
 carpark();setInterval(carpark,5*60000);
+
+/* ---------- surfers on the hero picture, only when the surf is moderate to great ---------- */
+(()=>{const box=$('surfers');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const NS='http://www.w3.org/2000/svg',rnd=(a,b)=>a+Math.random()*(b-a);
+ const suits=['#141414','#1c2b3a','#2b1d2e'],boards=['#f4f1e6','#ef5f7d','#ffd36b','#9fd8e6'];
+ let riders=[],running=false,last=0;
+ function make(){
+  const dir=Math.random()<.5?1:-1,g=document.createElementNS(NS,'g'),inner=document.createElementNS(NS,'g'),s=suits[riders.length%3],b=boards[Math.floor(rnd(0,4))];
+  inner.innerHTML=`<path d="M-13 1 q-7 -2 -12 -9 M-13 2 q-9 0 -16 -5" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="12" ry="2.4" fill="${b}"/><path d="M-4 -1 L-2 -7 L2 -7 L4 -1" stroke="${s}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M0 -7 L1 -14" stroke="${s}" stroke-width="3" stroke-linecap="round"/><path d="M-5 -11 L1 -12 L7 -10" stroke="${s}" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="1.5" cy="-16.5" r="2.4" fill="${s}"/>`;
+  g.appendChild(inner);box.appendChild(g);
+  return {g,inner,dir,x:dir>0?rnd(-60,-20):rnd(1220,1260),speed:rnd(38,60),phase:rnd(0,6),lane:rnd(14,34),trick:0,trickT:0,nextTrick:rnd(2,5)};
+ }
+ function frame(ts){
+  if(!running)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  const edge=window.SEA_EDGE||330;
+  riders.forEach((r,k)=>{
+   r.x+=r.dir*r.speed*dt;r.phase+=dt*1.6;r.nextTrick-=dt;
+   let y=edge-r.lane+Math.sin(r.phase)*6,rot=Math.cos(r.phase)*14*r.dir,lift=0,spin=0;
+   if(r.trick===0&&r.nextTrick<=0){r.trick=Math.random()<.35?2:1;r.trickT=0}
+   if(r.trick){r.trickT+=dt;const T=r.trick===2?1.1:1.4,p=Math.min(1,r.trickT/T);
+    if(r.trick===2){lift=Math.sin(Math.PI*p)*18;spin=360*p*r.dir}      /* aerial with a full spin */
+    else{rot+=Math.sin(Math.PI*2*p)*35*r.dir;y-=Math.sin(Math.PI*p)*8}  /* big carve up the face and back */
+    if(p>=1){r.trick=0;r.nextTrick=rnd(3,7)}}
+   r.g.setAttribute('transform',`translate(${r.x.toFixed(1)} ${(y-lift).toFixed(1)})`);
+   r.inner.setAttribute('transform',`scale(${r.dir} 1) rotate(${(rot+spin)*r.dir})`);
+   if(r.x<-80||r.x>1280){r.g.remove();riders[k]=null}
+  });
+  riders=riders.filter(Boolean);
+  requestAnimationFrame(frame);
+ }
+ function spawn(){
+  if(!running)return;
+  if(riders.length<2)riders.push(make());
+  setTimeout(spawn,rnd(5000,14000));
+ }
+ function update(){
+  const rs=riseSet(new Date()),now=new Date(),day=rs.rise&&rs.set&&now>rs.rise&&now<rs.set;
+  const want=!!window.SURF_OK&&day&&!document.hidden;
+  if(want&&!running){running=true;last=0;riders.push(make());requestAnimationFrame(frame);setTimeout(spawn,rnd(3000,8000))}
+  if(!want&&running){running=false;riders.forEach(r=>r.g.remove());riders=[]}
+ }
+ addEventListener('surfok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);
+})();
 }
