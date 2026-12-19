@@ -1,5 +1,11 @@
 /* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
 {
+/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, walker, birds) */
+const DEMO=/[?&]demo\b/.test(location.search);
+if(DEMO){const _D=Date,o=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new _D()).reduce((m,p)=>(m[p.type]=p.value,m),{});
+ const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,12,0),shift=noonUTC-_D.now();
+ window.Date=class extends _D{constructor(...a){super(...(a.length?a:[_D.now()+shift]))}static now(){return _D.now()+shift}};
+ window.SURF_DEMO=true}
 const LAT=50.5737,LON=-4.9178,rad=Math.PI/180,$=id=>document.getElementById(id);
 const D=window.SITE_DATA||{};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,11 +278,11 @@ carpark();setInterval(carpark,5*60000);
  }
  function update(){
   const rs=riseSet(new Date()),now=new Date(),day=rs.rise&&rs.set&&now>rs.rise&&now<rs.set;
-  const want=!!window.SURF_OK&&day&&!document.hidden;
+  const want=!!(window.SURF_OK||window.SURF_DEMO)&&day&&!document.hidden;
   if(want&&!running){running=true;last=0;riders.push(make());requestAnimationFrame(frame);setTimeout(spawn,rnd(3000,8000))}
   if(!want&&running){running=false;riders.forEach(r=>r.g.remove());riders=[]}
  }
- addEventListener('surfok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);
+ addEventListener('surfok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);if(window.SURF_DEMO)setTimeout(update,500);
 })();
 
 /* ---------- a dog pottering about on the sand, only when dogs are allowed on the beach ---------- */
@@ -312,7 +318,7 @@ carpark();setInterval(carpark,5*60000);
  function start(){const t=new Date(),rs=riseSet(t);if(!(rs.rise&&rs.set&&t>rs.rise&&t<rs.set)||document.hidden){schedule();return}
   dir=Math.random()<.5?1:-1;x=dir>0?160:1050;on=true;last=0;w.setAttribute('opacity',1);w.classList.add('walk');requestAnimationFrame(frame)}
  function stop(){on=false;w.setAttribute('opacity',0);w.classList.remove('walk')}
- function schedule(){clearTimeout(timer);timer=setTimeout(start,rnd(60000,150000))}
- timer=setTimeout(start,rnd(4000,10000));
+ function schedule(){clearTimeout(timer);timer=setTimeout(start,window.SURF_DEMO?rnd(4000,8000):rnd(60000,150000))}
+ timer=setTimeout(start,window.SURF_DEMO?1500:rnd(4000,10000));
 })();
 }
