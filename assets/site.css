@@ -155,3 +155,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 #dog .tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag .4s ease-in-out infinite alternate}
 @keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+/* someone walking along the sand with flowers */
+#walker .wlegs path{transform-box:fill-box;transform-origin:50% 0}
+#walker.walk .w1{animation:wleg .55s ease-in-out infinite alternate}
+#walker.walk .w2{animation:wleg .55s ease-in-out infinite alternate-reverse}
+#walker.walk .warm{transform-box:fill-box;transform-origin:50% 0;animation:wleg .55s ease-in-out infinite alternate-reverse}
+@keyframes wleg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}

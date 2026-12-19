@@ -301,4 +301,18 @@ carpark();setInterval(carpark,5*60000);
  }
  document.addEventListener('visibilitychange',update);update();setInterval(update,60000);
 })();
+
+/* ---------- someone strolling along the beach with a bunch of flowers, now and then in daylight ---------- */
+(()=>{const w=$('walker'),body=$('walkerBody');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const rnd=(a,b)=>a+Math.random()*(b-a);let x=0,dir=1,on=false,last=0,timer=null;
+ const yFor=()=>{const edge=window.SEA_EDGE||330,lo=Math.min(448,edge+34);return Math.min(452,lo+(456-lo)*0.6)};
+ function frame(ts){if(!on)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;x+=dir*26*dt;
+  w.setAttribute('transform',`translate(${x.toFixed(1)} ${yFor().toFixed(1)})`);body.setAttribute('transform',`scale(${dir} 1)`);
+  if(x<150||x>1060){stop();schedule();return}requestAnimationFrame(frame)}
+ function start(){const t=new Date(),rs=riseSet(t);if(!(rs.rise&&rs.set&&t>rs.rise&&t<rs.set)||document.hidden){schedule();return}
+  dir=Math.random()<.5?1:-1;x=dir>0?160:1050;on=true;last=0;w.setAttribute('opacity',1);w.classList.add('walk');requestAnimationFrame(frame)}
+ function stop(){on=false;w.setAttribute('opacity',0);w.classList.remove('walk')}
+ function schedule(){clearTimeout(timer);timer=setTimeout(start,rnd(60000,150000))}
+ timer=setTimeout(start,rnd(4000,10000));
+})();
 }
