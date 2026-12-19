@@ -156,4 +156,53 @@ surf();setInterval(surf,30*60000);
 
 /* webcam: load YouTube only when the visitor asks for it */
 document.querySelectorAll('.camplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title='Polzeath beach live webcam';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f)}));
+
+/* ---------- sharing ---------- */
+const toast=m=>{const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+async function shareLink(title,url){
+ const data={title,text:title+' — Polzeath today',url:url||location.href.split('#')[0].split('?')[0]};
+ try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(data.url);toast('Link copied – paste it anywhere')}catch(e){toast(data.url)}
+}
+document.querySelectorAll('button.share').forEach(b=>b.addEventListener('click',()=>shareLink(b.dataset.title,b.dataset.url)));
+
+/* ---------- today's card: a 1080x1920 story image built in the browser ---------- */
+async function makeCard(){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ try{await document.fonts.ready}catch(e){}
+ const t=new Date(),rs=riseSet(t),T=tidesToday(),fc=(D.forecast&&D.forecast.days||[]).find(x=>x.date===ukToday());
+ const sky=g.createLinearGradient(0,0,0,1100);sky.addColorStop(0,'#f2a679');sky.addColorStop(1,'#ffd9a0');g.fillStyle=sky;g.fillRect(0,0,W,1100);
+ g.fillStyle='#ffd36b';g.beginPath();g.arc(300,640,110,0,7);g.fill();
+ g.fillStyle='#2e5a53';g.beginPath();g.moveTo(0,760);g.lineTo(140,700);g.lineTo(300,740);g.lineTo(360,780);g.lineTo(0,790);g.fill();
+ g.fillStyle='#3c6b4f';g.beginPath();g.moveTo(620,790);g.lineTo(780,700);g.lineTo(1000,660);g.lineTo(W,670);g.lineTo(W,800);g.fill();
+ g.fillStyle='#127189';g.fillRect(0,780,W,320);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=4;
+ for(let r=0;r<4;r++){g.beginPath();for(let x=-60;x<W+60;x+=120){g.moveTo(x,840+r*60);g.quadraticCurveTo(x+30,825+r*60,x+60,840+r*60);g.quadraticCurveTo(x+90,855+r*60,x+120,840+r*60)}g.stroke()}
+ g.fillStyle='#f2a6b8';g.fillRect(70,700,90,50);g.fillStyle='#4a5560';g.beginPath();g.moveTo(62,700);g.lineTo(115,665);g.lineTo(168,700);g.fill();
+ g.fillStyle='#0d4a5c';g.fillRect(0,1100,W,H-1100);
+ g.fillStyle='#fff';g.font='800 96px Archivo, sans-serif';g.fillText('Polzeath today',70,190);
+ g.font='600 44px "Source Sans 3", sans-serif';g.fillStyle='#0d4a5c';g.fillText(t.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}),74,260);
+ const rows=[];
+ if(T){const nx=T.events.map(e=>{const [h,m]=e.time.split(':').map(Number);return {...e,at:+rs.start+(h*60+m)*60000}}).filter(e=>e.at>+t);rows.push(['Tides',(nx.length?nx:T.events).slice(0,2).map(e=>(e.type==='high'?'High ':'Low ')+e.time).join('   ·   ')])}
+ const sv=document.querySelector('#surfNow .verdict strong');if(sv)rows.push(['Surf',sv.textContent]);
+ if(fc)rows.push(['Weather',`${fc.summary}, ${fc.max}°`]);
+ if(rs.set)rows.push(['Sunset',hm(rs.set)]);
+ const dg=dogStatus(t);rows.push(['Dogs on the beach',dg.banned?'Not right now (10am–6pm ban)':'Allowed']);
+ let y=1220;rows.forEach(([k,v])=>{g.fillStyle='#ef5f7d';g.font='600 40px "Source Sans 3", sans-serif';g.fillText(k,74,y);
+  g.fillStyle='#fff';g.font='800 56px Archivo, sans-serif';let line=v;while(g.measureText(line).width>W-150&&line.length>4)line=line.slice(0,-2);if(line!==v)line=line.trim()+'…';g.fillText(line,74,y+66);y+=150});
+ g.fillStyle='#ffd36b';g.font='800 52px Archivo, sans-serif';g.fillText('polzeath.today',74,H-90);
+ return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+const cardBtn=$('cardBtn');if(cardBtn)cardBtn.addEventListener('click',async()=>{
+ cardBtn.disabled=true;try{const blob=await makeCard(),file=new File([blob],'polzeath-today.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Polzeath today'})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='polzeath-today.png';document.body.appendChild(a);a.click();a.remove();toast('Card saved – post it to your story')}}
+ finally{cardBtn.disabled=false}});
+
+/* ---------- add to home screen ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+let deferred=null;const ib=$('installBtn');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ib)ib.hidden=false});
+if(ib)ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.hidden=true});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&$('iosTip'))$('iosTip').hidden=false;
 }

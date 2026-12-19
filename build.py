@@ -45,6 +45,9 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="#0d4a5c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Polzeath"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a5c'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffd36b'/%3E%3Cpath d='M0 22q8-5 16 0t16 0v10H0z' fill='%23127189'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -60,6 +63,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <nav aria-label="All pages">{foot}</nav>
 <p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
 </div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>window.SITE_DATA={data};</script>
 <script src="/assets/app.js?v={VER['app.js']}" defer></script>
 </body>
@@ -68,7 +72,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 
 def phead(title, lead, crumb=True):
     c = f'<div class="crumbs"><a href="/">Polzeath today</a> › {e(title)}</div>' if crumb else ""
-    return f'<header class="phead"><div class="w">{c}<h1>{e(title)}</h1><p class="lead">{lead}</p></div></header>'
+    return f'<header class="phead"><div class="w">{c}<h1>{e(title)}</h1><p class="lead">{lead}</p><div class="acts"><button type="button" class="btn share" data-title="{e(title)}">Share</button></div></div></header>'
 
 def faq(items):
     """items: list of (question, answer_html, answer_text)"""
@@ -133,7 +137,7 @@ def events_list(limit=None):
         ongoing = x["date"] < TODAY
         d = day(TODAY if ongoing else x["date"])
         until = f' · until {nice(x["endDate"], "%-d %b")}' if x.get("endDate") and x["endDate"] != x["date"] else ""
-        more = f' <a href="{e(x["url"])}">Details</a>' if x.get("url") else ""
+        more = (f' <a href="{e(x["url"])}">Details</a>' if x.get("url") else "") + f' <button type="button" class="linkbtn share" data-title="{e(x["title"])} · {e(nice(x["date"], "%a %-d %b"))}{(" " + e(x["time"])) if x.get("time") and x["time"][0].isdigit() else ""}" data-url="{SITE}/whats-on/">Share</button>'
         out.append(f'<article data-ends="{e(x.get("endDate") or x["date"])}"><div class="cal"><b>{"Now" if ongoing else d.day}</b><span>{"on" if ongoing else d.strftime("%b")}</span></div>'
                    f'<div><h3>{e(x["title"])}</h3><div class="small mut">{e(x.get("time",""))} · {e(x.get("where",""))}{until}</div><p>{e(x.get("text",""))}{more}</p></div></article>')
         s = {"@type": "Event", "name": x["title"], "startDate": x["date"], "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -247,6 +251,8 @@ cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hou
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Parish councils, volunteers and clubs.")]
 home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today</h1>
 <p>Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall: today’s tides and weather, whether dogs are allowed on the beach, lifeguards, parking, events and local news. Refreshed every morning.</p>
+<div class="acts"><button type="button" class="btn" id="cardBtn">Share today’s card</button><button type="button" class="btn share" data-title="Polzeath today">Share</button><button type="button" class="btn" id="installBtn" hidden>Add to Home Screen</button></div>
+<p class="small" id="iosTip" hidden style="color:#cfe4ea;margin-top:8px">To add Polzeath today to your phone: tap the Share icon in Safari, then “Add to Home Screen”.</p>
 <div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
 <div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
