@@ -414,5 +414,33 @@ for slug, htm in pages.items():
 lm = TODAY
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f'  <url><loc>{SITE}/{s + "/" if s else ""}</loc><lastmod>{lm}</lastmod></url>\n' for s in pages) + "</urlset>\n")
+
+# Embeddable live panel for other websites (iframe). Not in the sitemap, not indexed.
+os.makedirs(os.path.join(ROOT, "panel"), exist_ok=True)
+pdata = json.dumps({"tides": D["tides"], "forecast": D["forecast"]}, ensure_ascii=False).replace("</", "<\\/")
+open(os.path.join(ROOT, "panel", "index.html"), "w").write(f"""<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polzeath today: live panel</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box;min-width:0}}html,body{{margin:0;background:transparent}}
+a.card{{display:block;max-width:440px;background:#0d4a5c;color:#fff;border-radius:18px;overflow:hidden;text-decoration:none;font:15px/1.4 "Source Sans 3",system-ui,sans-serif}}
+.top{{position:relative;height:74px;background:linear-gradient(#79c0db,#f6d9a8)}}
+.top svg{{position:absolute;inset:0;width:100%;height:100%}}
+.top h1{{position:absolute;left:16px;bottom:8px;margin:0;font:800 24px/1 Archivo,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}}
+.body{{padding:12px 16px 14px}}#date{{color:#a9cbd4;font-size:13px;margin-bottom:6px}}
+#rows div{{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid rgba(255,255,255,.12)}}
+#rows span{{color:#a9cbd4}}#rows b{{font-weight:600;text-align:right}}
+.go{{margin-top:10px;display:inline-block;background:#ef5f7d;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}}
+a.card:hover .go,a.card:focus-visible .go{{background:#d94a68}}
+</style></head><body>
+<a class="card" href="{SITE}/?source=panel" target="_blank" rel="noopener">
+<div class="top"><svg viewBox="0 0 440 74" preserveAspectRatio="none" aria-hidden="true"><circle cx="360" cy="30" r="14" fill="#ffd36b"/><path d="M0 30 L30 27 L62 34 L80 46 L80 50 L0 50Z" fill="#5b4a3a"/><path d="M300 50 L340 40 L400 34 L440 36 L440 52 L300 52Z" fill="#3c6b4f"/><rect y="48" width="440" height="26" fill="#127189"/><rect x="12" y="19" width="16" height="9" fill="#f2a6b8"/><path d="M10 19 L20 13 L30 19Z" fill="#4a5560"/></svg><h1>Polzeath today</h1></div>
+<div class="body"><div id="date"></div><div id="rows"></div><span class="go">Tides, surf, webcam &amp; what’s on →</span></div>
+</a>
+<script>window.SITE_DATA={pdata};</script><script src="/assets/panel.js?v={hashlib.md5(open(os.path.join(ROOT, 'assets', 'panel.js'), 'rb').read()).hexdigest()[:8]}" defer></script>
+</body></html>
+""")
 open(os.path.join(ROOT, "404.html"), "w").write(page("404", "Page not found", "This page doesn’t exist.", phead("Page not found", 'Try the <a href="/">home page</a> for today’s tides, weather and beach rules.', crumb=False)))
 print(f"Built {len(pages)} pages + 404 + sitemap for {TODAY}")
