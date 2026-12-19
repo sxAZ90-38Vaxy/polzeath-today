@@ -7,8 +7,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://polzeath.today"
-# Raw URL of the public car park status file (set once the camera counter is running); empty keeps it hidden
-CARPARK_URL = ""
+# Live beach car park count, read straight from the camera's MQTT broker (EMQX Cloud).
+# Fill in once the camera is publishing; an empty url keeps the badge hidden.
+# The login here must be the broker's READ-ONLY (subscribe-only) account: it is visible to anyone.
+CARPARK = {"url": "", "user": "", "pass": "", "topic": "polzeath/carpark/count", "status_topic": "polzeath/carpark/connection",
+           "capacity": 120, "bands": [0.35, 0.65, 0.85]}
 NAME = "Polzeath today"
 UK = ZoneInfo("Europe/London")
 D = json.load(open(os.path.join(ROOT, "data.json")))
@@ -66,7 +69,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE_DATA={data};window.CARPARK_URL={json.dumps(CARPARK_URL)};</script>
+<script>window.SITE_DATA={data};window.CARPARK={json.dumps(CARPARK)};</script>
 <script src="/assets/app.js?v={VER['app.js']}" defer></script>
 </body>
 </html>

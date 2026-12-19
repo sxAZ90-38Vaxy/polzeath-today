@@ -207,13 +207,31 @@ if(ib)ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt(
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&$('iosTip'))$('iosTip').hidden=false;
 
-/* ---------- live beach car park status (a count from a camera, published as a tiny JSON file) ---------- */
+/* ---------- live beach car park status: the camera counts cars on board and publishes the number over MQTT ---------- */
+function vehiclesFrom(o){ /* AXIS Object Analytics occupancy events carry per-class counts, e.g. {"car":"12","truck":"1","human":"3","total":"16"} */
+ if(o&&typeof o==='object'){const keys=Object.keys(o),veh=keys.filter(k=>/^(car|truck|bus|vehicle|othervehicle|van|motorcycle)/i.test(k)&&typeof o[k]!=='object');
+  if(veh.length)return veh.reduce((n,k)=>n+(parseInt(o[k],10)||0),0);
+  for(const k of keys){const r=vehiclesFrom(o[k]);if(r!=null)return r}}
+ return null}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function carpark(){
- const els=document.querySelectorAll('.cpLive');if(!els.length||!window.CARPARK_URL)return;
- try{const d=await fetch(window.CARPARK_URL+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.json());
-  const age=(Date.now()-Date.parse(d.updated))/60000,ok=['quiet','filling','busy','full'].includes(d.status)&&age<25;
-  els.forEach(el=>{el.hidden=!ok;if(ok){const t=new Date(d.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
-   el.innerHTML=`<span class="cp ${esc(d.status)}">Beach car park: <b>${esc(d.label)}</b></span> <span class="small mut">live count, updated ${t}</span>`}})
+ const els=document.querySelectorAll('.cpLive'),C=window.CARPARK;if(!els.length||!C||!C.url)return;
+ const t=new Date(),rs=riseSet(t);if(!(rs.rise&&rs.set&&t>rs.rise&&t<rs.set)){els.forEach(el=>el.hidden=true);return}
+ try{
+  if(!window.mqtt)await loadScript('https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js');
+  const got=await new Promise(res=>{let count=null,conn=null,when=null;
+   const cl=mqtt.connect(C.url,{username:C.user,password:C.pass,clean:true,connectTimeout:8000,reconnectPeriod:0,clientId:'pt-'+Math.random().toString(16).slice(2,10)});
+   const done=()=>{try{cl.end(true)}catch(e){}res({count,conn,when})};const timer=setTimeout(done,6000);
+   cl.on('connect',()=>cl.subscribe([C.topic,C.status_topic]));
+   cl.on('message',(topic,msg)=>{const txt=msg.toString();
+    if(topic===C.status_topic){conn=/^connected/i.test(txt.trim())}
+    else{try{const j=JSON.parse(txt);count=vehiclesFrom(j);when=j.timestamp||null}catch(e){}}
+    if(count!=null&&conn!=null){clearTimeout(timer);done()}});
+   cl.on('error',()=>{clearTimeout(timer);done()})});
+  const ok=got.count!=null&&got.conn!==false;
+  const pct=ok?got.count/C.capacity:0,b=C.bands,st=!ok?null:pct<b[0]?['quiet','Quiet']:pct<b[1]?['filling','Filling up']:pct<b[2]?['busy','Busy']:['full','Full or nearly full'];
+  const debug=/carpark=debug/.test(location.search);
+  els.forEach(el=>{el.hidden=!st;if(st)el.innerHTML=`<span class="cp ${st[0]}">Beach car park: <b>${st[1]}</b></span> <span class="small mut">live count from a camera${debug?` · ${got.count} cars of ${C.capacity}`:''}</span>`});
  }catch(e){els.forEach(el=>el.hidden=true)}
 }
 carpark();setInterval(carpark,5*60000);
