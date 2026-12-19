@@ -337,14 +337,35 @@ pages["lifeguards"] = page("lifeguards", "Polzeath lifeguards and beach safety",
     '<p class="small mut">Sources: <a href="https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach">RNLI: Polzeath Beach</a>, <a href="https://rnli.org/news-and-media/2018/june/14/rnli-lifeguards-and-polzeath-community-work-together-to-save-lives-at-sea">RNLI community lifesaving project</a>.</p></div></div></div></section>', [fs])
 
 # Getting here
-gq = [("Where can I park in Polzeath?", "The beach car park (pay and display, off Dunders Hill) is right on the sand at the top of the beach; it can flood on big spring tides. New Polzeath car park at the north end of the village is often quieter. Please don’t park on verges or in passing places.", "The pay-and-display beach car park off Dunders Hill, or New Polzeath car park at the north end, which is often quieter."),
-      ("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs between Wadebridge and Camelford via Rock, Polzeath and Port Isaac, stopping opposite the beach.", "Go Cornwall Bus service 96 runs Wadebridge–Camelford via Rock, Polzeath and Port Isaac."),
+summer = 4 <= NOW.month <= 10
+tariff = ('<p><strong>1 April to 31 October</strong>, 9am to 6pm: up to 1 hour £2.50, up to 2 hours £5.10, up to 4 hours £7.50, 24 hours £11.50, a week £29. Evenings (6pm to midnight) £2.30. Free from midnight to 9am.</p>'
+          if summer else
+          '<p><strong>1 November to 31 March</strong>, 9am to 4pm: up to 1 hour £1.30, up to 2 hours £2.50, up to 4 hours £5.50, 24 hours £7, a week £17.40. Free from 4pm to 9am.</p>')
+other = ('Winter (1 November to 31 March): 9am to 4pm, from £1.30 an hour; free 4pm to 9am.' if summer else
+         'Summer (1 April to 31 October): 9am to 6pm, from £2.50 an hour; evenings £2.30; free midnight to 9am.')
+highs = [x for x in T["events"] if x["type"] == "high"] if tides_ok else []
+tide_line = ("High water today: " + ", ".join(f'{x["time"]} ({float(x["height"]):.1f} m)' for x in highs) + ". ") if highs else ""
+parks = f"""<div class="parks">
+<article class="park"><h3>Polzeath Beach car park</h3><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>
+<p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. {e(tide_line)}On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
+{tariff}<p class="small mut">{other}</p>
+<p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
+<p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>
+<article class="park"><h3>Tristram car park</h3><p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park</p>
+<p>A privately run car park with ANPR number-plate cameras: <strong>pay at the machine when you arrive</strong>, or use the JustPark app. Away from the tide, with a short walk down to the beach.</p>
+<p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
+<article class="park"><h3>New Polzeath car park</h3><p class="small mut">At the north end of the village</p>
+<p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
+</div>"""
+gq = [("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs between Wadebridge and Camelford via Rock, Polzeath and Port Isaac, stopping opposite the beach.", "Go Cornwall Bus service 96 runs Wadebridge–Camelford via Rock, Polzeath and Port Isaac."),
       ("How do I get to Padstow from Polzeath?", "Walk or drive to Rock and take the Black Tor passenger ferry across the Camel Estuary.", "Go to Rock and take the passenger ferry across the estuary."),
       ("What is the nearest railway station?", "Bodmin Parkway, on the main line from London Paddington, about 17 miles away.", "Bodmin Parkway, about 17 miles away.")]
 fh, fs = faq(gq)
-pages["getting-here"] = page("getting-here", "Parking in Polzeath, buses and the ferry", "How to get to Polzeath, Cornwall: car parks and tide warnings, the 96 bus from Wadebridge, the Rock–Padstow ferry and the nearest station.",
-    phead("Parking and getting here", "Polzeath is about 7 miles from Wadebridge, reached through St Minver on narrow lanes.") +
-    f'<section><div class="w prose">{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs])
+park_schema = [{"@type": "ParkingFacility", "name": "Polzeath Beach car park", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressCountry": "GB"}, "openingHours": "Mo-Su 00:00-23:59", "url": "https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/"}]
+pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Where to park in Polzeath: the beach car park (prices, JustPark code 8231 and tide warning), Tristram car park and New Polzeath car park, plus the 96 bus and the Padstow ferry.",
+    phead("Parking and getting here", "Three car parks, a bus and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
+    f'<section><div class="w"><h2>Where to park</h2>{parks}<p class="small mut" style="margin-top:14px">To see how busy the beach is before you set off, check the <a href="/#cam">live beach webcam</a>. Please don’t park on verges or in passing places.</p></div></section>'
+    f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
