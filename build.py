@@ -15,6 +15,10 @@ CARPARK = {"url": "", "user": "", "pass": "", "topic": "polzeath/carpark/count",
 NAME = "Polzeath today"
 UK = ZoneInfo("Europe/London")
 D = json.load(open(os.path.join(ROOT, "data.json")))
+try:
+    JOBS = json.load(open(os.path.join(ROOT, "jobs.json")))  # edited by hand; expired jobs drop off automatically
+except Exception:
+    JOBS = []
 NOW = datetime.datetime.now(UK)
 VER = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("site.css", "app.js")}
 TODAY = NOW.date().isoformat()
@@ -25,7 +29,7 @@ def nice(s, fmt="%A %-d %B"): return day(s).strftime(fmt)
 
 NAV = [("", "Today"), ("surf", "Surf"), ("weather", "Weather"), ("tides", "Tides"), ("whats-on", "What's on"), ("news", "News"),
        ("dogs", "Dogs"), ("lifeguards", "Lifeguards & safety"), ("getting-here", "Parking & travel"),
-       ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("community", "Community"), ("history", "History"), ("have-your-say", "Have your say"), ("about", "About")]
+       ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("jobs", "Jobs"), ("community", "Community"), ("history", "History"), ("have-your-say", "Have your say"), ("about", "About")]
 
 # ---------- page shell ----------
 def page(slug, title, desc, body, schema=None, head_title=None):
@@ -563,7 +567,7 @@ pages["have-your-say"] = page("have-your-say", "Have your say", "Tell Polzeath t
     f'<p class="small mut">Form not working? <a href="{GFORM["public"]}">Use the Google Form instead</a>.</p>'
     '</form><div id="sayDone" class="answer" hidden><strong>Thanks, got it!</strong> We read every message. <a href="/have-your-say/">Send another</a> or <a href="/">back to today’s Polzeath</a>.</div></div></section>'
     '<script>(function(){var G=' + json.dumps(GFORM) + ',f=document.getElementById("say"),E=f.elements,err=document.getElementById("sayErr");'
-    'var k=new URLSearchParams(location.search).get("about");if(k){var r=f.querySelector("[data-key=\\""+k+"\\"]");if(r)r.checked=true;}'
+    'var k=new URLSearchParams(location.search).get("about");if(k){var r=f.querySelector("[data-key=\\""+k+"\\"]");if(r)r.checked=true;}var PH={job:"Job title, business, where, dates, hours, pay, age or experience needed, how to apply, and closing date",event:"What, where, date and time, price, and a link if there is one",taxi:"Name, phone number, website, and the areas they cover",correction:"Which page, what’s wrong, and what it should say"},ta=E.text;function ph(){var c=f.querySelector("input[name=about]:checked");ta.placeholder=(c&&PH[c.dataset.key])||"Dates, times, places, links… the more detail the better"}ph();f.addEventListener("change",ph);'
     'f.addEventListener("submit",function(ev){ev.preventDefault();err.hidden=true;'
     'if(E.website.value){return;}var a=f.querySelector("input[name=about]:checked"),t=E.text.value.trim();'
     'if(!a||!t){err.textContent=!a?"Please choose what it’s about.":"Please tell us a little more.";err.hidden=false;return;}'
@@ -572,6 +576,37 @@ pages["have-your-say"] = page("have-your-say", "Have your say", "Tell Polzeath t
     'var b=f.querySelector("button");b.disabled=true;b.textContent="Sending…";'
     'fetch(G.action,{method:"POST",mode:"no-cors",body:d}).then(function(){f.hidden=true;document.getElementById("sayDone").hidden=false;window.scrollTo(0,0);})'
     '.catch(function(){b.disabled=false;b.textContent="Send";err.innerHTML="Sorry, that didn’t send. Check your connection, or <a href=\\""+G.public+"\\">use the Google Form</a>.";err.hidden=false;});});})();</script>')
+
+# Seasonal jobs. Listings live in jobs.json: {title, business, where, dates, hours, pay, about, apply, url, closes (YYYY-MM-DD), posted (YYYY-MM-DD), type}
+live_jobs = sorted([j for j in JOBS if j.get("closes", "9999") >= TODAY], key=lambda j: j.get("closes", "9999"))
+def job_card(j):
+    rows = "".join(f"<p><strong>{lab}:</strong> {e(j[k])}</p>" for lab, k in (("Where", "where"), ("Dates", "dates"), ("Hours", "hours"), ("Pay", "pay")) if j.get(k))
+    apply = e(j.get("apply", "")) + (f' <a href="{e(j["url"])}">Details and how to apply</a>' if j.get("url") else "")
+    return (f'<article class="park"><h3>{e(j["title"])}</h3><p class="small mut">{e(j.get("business", ""))}</p>{rows}'
+            + (f'<p>{e(j["about"])}</p>' if j.get("about") else "") + f'<p><strong>Apply:</strong> {apply}</p>'
+            + f'<p class="small mut">Closes {nice(j["closes"], "%-d %B %Y")}</p></article>')
+job_schema = [{"@type": "JobPosting", "title": j["title"], "description": j.get("about") or j["title"], "datePosted": j.get("posted", TODAY), "validThrough": j["closes"] + "T23:59",
+               "employmentType": j.get("type", "TEMPORARY"), "hiringOrganization": {"@type": "Organization", "name": j.get("business", "")},
+               "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "addressRegion": "Cornwall", "addressCountry": "GB"}},
+               **({"url": j["url"]} if j.get("url") else {})} for j in live_jobs]
+jobs_list = ('<div class="parks">' + "".join(job_card(j) for j in live_jobs) + "</div>") if live_jobs else (
+    '<div class="answer"><strong>No jobs listed right now.</strong> Most cafés, bars, surf schools and shops around Polzeath start hiring between February and April for Easter and the summer, so check back then.</div>')
+jq = [("When do places start hiring?", "Most local businesses recruit from February to April for Easter and the summer holidays, with a few late-season jobs in July and August as things get busy.", "From February to April, with a few more in July and August."),
+      ("What kind of jobs are there?", "Cafés, restaurants and bars, surf schools and hire shops, beach shops, holiday lets (cleaning and changeovers), campsites and kitchens. RNLI lifeguarding is another option if you hold a beach lifeguard qualification.", "Cafés, bars, surf schools, shops, holiday lets, campsites, kitchens and RNLI lifeguarding."),
+      ("I’m under 18. Can I work?", "Yes, many seasonal jobs take 16 and 17 year olds, but there are legal limits on young people’s hours and breaks, and some jobs (like serving alcohol) have age rules. Check with the employer, and see GOV.UK for the rules on young workers.", "Yes, with limits on hours; check GOV.UK."),
+      ("How do I get there without a car?", "The 96 bus runs through Polzeath to Rock and Wadebridge during the day, but the last bus is early in the evening. See Parking & travel for times and local taxis.", "The 96 bus, but the last one is early evening.")]
+jfh, jfs = faq(jq)
+pages["jobs"] = page("jobs", "Seasonal jobs in Polzeath", "Seasonal and summer jobs in Polzeath, Rock and nearby: cafés, bars, surf schools, shops and holiday lets. Employers can list a job free.",
+    phead("Seasonal jobs", "Summer and seasonal work in Polzeath and nearby, for locals and anyone here for the season.") +
+    f'<section><div class="w"><h2>Jobs going</h2>{jobs_list}</div></section>'
+    '<section class="sandband"><div class="w prose"><h2>Hiring? List your job free</h2>'
+    '<p>Run a café, bar, surf school, shop, campsite or holiday let in or near Polzeath? Send us your vacancy and we’ll list it here, free. Jobs stay up until the closing date, then drop off automatically.</p>'
+    '<p><strong>Please include:</strong> the job title and your business name, where it is, dates (start, and end if seasonal), hours, pay, any age or experience needed, how to apply, and a closing date.</p>'
+    '<p><a class="btn cta" href="/have-your-say/?about=job">Send us a job</a></p>'
+    '<p class="small mut">We check each listing before it goes up and may edit it for length. Listing a job here doesn’t mean we endorse the employer: applicants should check details with them directly. Employers must pay at least the <a href="https://www.gov.uk/national-minimum-wage-rates">National Minimum Wage</a>.</p></div></section>'
+    f'<section><div class="w prose"><h2>Looking for work</h2>{jfh}'
+    '<p class="small mut">More: <a href="https://www.gov.uk/national-minimum-wage-rates">minimum wage rates</a> · <a href="https://www.gov.uk/child-employment">rules for young workers</a> · <a href="https://rnli.org/what-we-do/lifeguards-and-beaches/become-a-lifeguard">become an RNLI lifeguard</a> · <a href="/getting-here/">buses and taxis</a>.</p></div></section>',
+    [jfs] + job_schema)
 
 # About
 pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
