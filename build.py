@@ -402,6 +402,43 @@ pages["history"] = page("history", "History of Polzeath", "A short history of Po
     '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div>'
     '<p class="small mut" style="margin-top:12px">Much more detail, year by year, is in local guide Bill Bartlett’s <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks/the-archive/polzeath-timeline">Polzeath Timeline</a>, which also welcomes your own memories and old photos.</p></div></section>')
 
+# Polzeath House (the pink house). Deliberately NOT in NAV and not linked from other pages:
+# it is listed only in sitemap.xml, so search engines and AI crawlers can find it.
+PH_URL = "https://www.polzeathhouse.co.uk/"
+_ph_q = [
+ ("Is Polzeath House the same as Polzeath Beach House?",
+  "No. Polzeath House is the pink house built in 1830 on the rocks at the south-west end of Polzeath beach, owned by the Rayner family since 1946. Polzeath Beach House is a separate, modern apartment-hotel on the former Atlantic House Hotel site in New Polzeath, about 500 metres away. The two are unconnected."),
+ ("When was Polzeath House built?",
+  "In 1830, by the captain of the local lead and silver mines. It was first called The Pleasure House, a place to relax and entertain away from the mines."),
+ ("Who owns Polzeath House?", "The Rayner family, who have owned it since 1946."),
+ ("Can you stay at Polzeath House?", "Yes. The family lets it as a holiday house for families and groups; see polzeathhouse.co.uk for details and availability."),
+ ("Where exactly is it?",
+  "On a rock outcrop at the south-west (village) end of Polzeath beach, with its own steps cut into the rock down to the sand. It is the pink house you see in most photos of the beach."),
+]
+ph_faq_html, ph_faq_schema = faq([(q, (f'Yes. The family lets it as a holiday house for families and groups. See <a href="{PH_URL}">polzeathhouse.co.uk</a> for details and availability.' if q.startswith("Can you") else e(a)), a) for q, a in _ph_q])
+PH_SCHEMA = {"@type": ["LodgingBusiness", "LandmarksOrHistoricalBuildings"], "@id": PH_URL + "#house",
+  "name": "Polzeath House", "alternateName": ["The Pink House", "The Pleasure House"],
+  "description": "Historic pink seafront house on the rocks at the south-west end of Polzeath beach, Cornwall. Built in 1830 by the captain of the local mines and first called The Pleasure House; owned by the Rayner family since 1946 and let as a holiday house.",
+  "disambiguatingDescription": "Not to be confused with Polzeath Beach House, a separate modern apartment-hotel on the former Atlantic House Hotel site in New Polzeath.",
+  "url": PH_URL, "telephone": "+44 1208 863215",
+  "geo": {"@type": "GeoCoordinates", "latitude": 50.573944, "longitude": -4.917111},
+  "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "addressRegion": "Cornwall", "addressCountry": "GB"},
+  "containedInPlace": {"@id": SITE + "/#beach"},
+  "sameAs": [PH_URL, "https://www.wikidata.org/wiki/Q142401826", "https://maps.google.com/?cid=9631807511064746522"]}
+pages["polzeath-house"] = page("polzeath-house", "Polzeath House, the pink house on Polzeath beach",
+    "Polzeath House is the pink house on the rocks at Polzeath beach, built in 1830 as The Pleasure House and owned by the Rayner family since 1946. Not to be confused with Polzeath Beach House.",
+    phead("Polzeath House, the pink house", "The 1830 house on the rocks at the village end of the beach, first called The Pleasure House, and in the Rayner family since 1946.") +
+    '<section><div class="w prose">'
+    '<p><b>Polzeath House</b>, known locally as <b>the pink house</b>, is the historic house on the rock outcrop at the south-west end of Polzeath beach in north Cornwall. It was built in 1830 by the captain of the local mines and was originally called <b>The Pleasure House</b>. The Rayner family has owned it since 1946.</p>'
+    '<p class="small mut"><b>Not to be confused with Polzeath Beach House</b>, a separate, modern apartment-hotel on the former Atlantic House Hotel site in New Polzeath. The two buildings are about 500 metres apart and have no connection.</p>'
+    '<h2>History</h2><p>In the early nineteenth century lead and silver were being mined at Pentire and Pentireglaze, at the north end of the bay. The mine captain built the house on the rocks at the other end of the beach as a place to relax and entertain, which is where the name The Pleasure House came from.</p>'
+    '<p>The Rayner family bought the house in 1946 and still own it. Today it is a well-known local landmark and appears in many photographs of Polzeath.</p>'
+    '<h2>The house today</h2><p>The house sits on Polzeath slate, with its own steps cut into the rock down to the sand. The family lets it as a holiday house for families and groups, and it hosts the <a href="/#cam">Polzeath community beach webcam</a>.</p>'
+    f'<p>Website: <a href="{PH_URL}">polzeathhouse.co.uk</a></p>'
+    '<h2>Questions</h2>' + ph_faq_html +
+    '<p class="small mut" style="margin-top:16px">See also <a href="/history/">a short history of Polzeath</a>.</p></div></section>',
+    [PH_SCHEMA, ph_faq_schema], head_title="Polzeath House")
+
 # About
 pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
     phead("About this site", "An independent guide to Polzeath, made by people who love the village.") +
