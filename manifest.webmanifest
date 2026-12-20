@@ -1,15 +1,80 @@
 {
+  "id": "/",
   "name": "Polzeath today",
   "short_name": "Polzeath",
-  "description": "Tides, surf, weather, the beach webcam and what's on in Polzeath, Cornwall. Updated every day.",
+  "description": "Tides, surf, weather, safety, travel, jobs and what's on in Polzeath, Cornwall. Updated every day.",
   "start_url": "/?source=homescreen",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0d4a5c",
   "theme_color": "#0d4a5c",
+  "lang": "en-GB",
+  "categories": [
+    "travel",
+    "weather",
+    "lifestyle"
+  ],
   "icons": [
-    {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Surf",
+      "url": "/surf/",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tides",
+      "url": "/tides/",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "What's on",
+      "url": "/whats-on/",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Lifeguards & safety",
+      "url": "/lifeguards/",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

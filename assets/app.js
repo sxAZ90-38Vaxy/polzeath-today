@@ -234,6 +234,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ib)i
 if(ib)ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.hidden=true});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&$('iosTip'))$('iosTip').hidden=false;
+{const ob=$('offline');if(ob){const f=()=>{ob.hidden=navigator.onLine};f();addEventListener('online',f);addEventListener('offline',f)}}
 
 /* ---------- live beach car park status: the camera counts cars on board and publishes the number over MQTT ---------- */
 function vehiclesFrom(o){ /* AXIS Object Analytics occupancy events carry per-class counts, e.g. {"car":"12","truck":"1","human":"3","total":"16"} */

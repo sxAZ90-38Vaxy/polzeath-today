@@ -177,3 +177,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 .sos{background:#b3203d;color:#fff;border-radius:16px;padding:18px 22px}.sos h2{color:#fff;margin-top:0}.sos a{color:#fff}.sos p{margin:10px 0}.sos .btn.sosloc{background:#fff;color:#b3203d;border-color:#fff;padding:6px 14px;font-size:15px;margin-left:4px}.sos .sosout{display:block;margin-top:6px}.tbl{border-collapse:collapse;width:100%;margin:6px 0 8px}.tbl td{padding:6px 8px;border-bottom:1px solid var(--line)}.tbl td:first-child{font-weight:600}
 .btn.cta{display:inline-flex;align-items:center;background:var(--pink);border-color:var(--pink);color:#fff;text-decoration:none;padding:12px 26px}
 .btn.cta:hover,.btn.cta:focus-visible{filter:brightness(.92)}
+.offline{background:#f6d9a8;color:#0e2a3a;font:600 15px/1.4 "Source Sans 3",system-ui,sans-serif;padding:10px 20px;text-align:center}
+.offline[hidden]{display:none}
