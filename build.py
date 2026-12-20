@@ -25,7 +25,7 @@ def nice(s, fmt="%A %-d %B"): return day(s).strftime(fmt)
 
 NAV = [("", "Today"), ("surf", "Surf"), ("weather", "Weather"), ("tides", "Tides"), ("whats-on", "What's on"), ("news", "News"),
        ("dogs", "Dogs"), ("lifeguards", "Lifeguards & safety"), ("getting-here", "Parking & travel"),
-       ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("community", "Community"), ("history", "History"), ("about", "About")]
+       ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("community", "Community"), ("history", "History"), ("have-your-say", "Have your say"), ("about", "About")]
 
 # ---------- page shell ----------
 def page(slug, title, desc, body, schema=None, head_title=None):
@@ -395,7 +395,7 @@ taxi_html = ('<div class="parks">' + "".join(
     f'<article class="park"><h3>{e(n)}</h3><p class="small mut">Based in {e(b)}</p><p><a href="tel:{e(ph.replace(" ", ""))}"><strong>{e(ph)}</strong></a></p><p>{e(nt)}</p><p class="small mut">Listed in: <a href="{e(u)}">{e(sl)}</a></p></article>'
     for n, b, ph, nt, sl, u in TAXIS) + '</div>'
     '<p style="margin-top:14px"><strong>Book ahead,</strong> especially for late nights, Fridays and Saturdays, and all of summer. Cars usually come from Wadebridge, Padstow or further away, so book your ride home before you go out.</p>'
-    '<p class="small mut">Taxis are listed here for convenience; Polzeath today isn’t connected with any of them. Details checked December 2026. Run a taxi firm that covers Polzeath, or spotted a wrong number? Let us know.</p>')
+    '<p class="small mut">Taxis are listed here for convenience; Polzeath today isn’t connected with any of them. Details checked December 2026. Run a taxi firm that covers Polzeath, or spotted a wrong number? <a href="/have-your-say/?about=taxi">Let us know</a>.</p>')
 gq = [("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs between Wadebridge and Camelford via Rock, Polzeath and Port Isaac, stopping opposite the beach.", "Go Cornwall Bus service 96 runs Wadebridge–Camelford via Rock, Polzeath and Port Isaac."),
       ("What time is the last bus from Polzeath?", f"In winter (from 9 December 2026), the last 96 bus leaves Polzeath beach for Rock and Wadebridge at {BUS96['to_wadebridge'][-1]}, Monday to Saturday. There are no buses on Sundays in winter, and times change in spring.", f"Winter: {BUS96['to_wadebridge'][-1]} Monday to Saturday; no Sunday buses."),
       ("How do I get to Padstow from Polzeath?", "Walk or drive to Rock and take the Black Tor passenger ferry across the Camel Estuary. It runs in the daytime only, and the last crossing is earlier in winter. In past summers an evening water taxi has run between Rock and Padstow after the ferry stops; check locally before relying on it.", "Go to Rock and take the passenger ferry across the estuary."),
@@ -469,6 +469,37 @@ pages["polzeath-house"] = page("polzeath-house", "Polzeath House, the pink house
     '<h2>Questions</h2>' + ph_faq_html +
     '<p class="small mut" style="margin-top:16px">See also <a href="/history/">a short history of Polzeath</a>.</p></div></section>',
     [PH_SCHEMA, ph_faq_schema], head_title="Polzeath House")
+
+# Have your say: suggestions form. Posts straight to Rup's Google Form; answers land in his Google Sheet.
+GFORM = {"action": "https://docs.google.com/forms/d/e/1FAIpQLSecmaaCx3H7NorEXGXL-w9UZie_bFXDNGXuLnelBjPq_Wwq7A/formResponse",
+         "public": "https://forms.gle/XZY1xsLARSoh9d6M9",
+         "about": "entry.1772327422", "text": "entry.754720742", "name": "entry.602579909", "email": "entry.954048097"}
+GF_CHOICES = [("event", "An event"), ("correction", "A correction"), ("idea", "An idea for the site"), ("job", "A job vacancy"), ("taxi", "A taxi or local business to add")]
+gf_radios = "".join(f'<label class="opt"><input type="radio" name="about" value="{e(v)}" data-key="{k}" required> {e(v)}</label>' for k, v in GF_CHOICES)
+gf_email = ('<label class="fld"><span>Email, if you’d like a reply <em>(optional)</em></span><input type="email" name="email" autocomplete="email"></label>' if GFORM["email"] else "")
+pages["have-your-say"] = page("have-your-say", "Have your say", "Tell Polzeath today about an event or gig, a job going, something we’ve got wrong, a taxi or business to add, or anything you’d like the site to cover.",
+    phead("Have your say", "Know about a gig, a job going or something we’ve got wrong? Want the site to cover something? Tell us. We read everything.") +
+    '<section><div class="w"><form id="say" class="sayform" novalidate>'
+    f'<fieldset><legend>What’s it about?</legend>{gf_radios}</fieldset>'
+    '<label class="fld"><span>Tell us</span><textarea name="text" rows="6" required maxlength="4000" placeholder="Dates, times, places, links… the more detail the better"></textarea></label>'
+    '<label class="fld"><span>Your name <em>(optional)</em></span><input type="text" name="name" autocomplete="name" maxlength="120"></label>'
+    + gf_email +
+    '<label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
+    '<p class="err" id="sayErr" role="alert" hidden></p>'
+    '<button type="submit" class="btn sub">Send</button>'
+    '<p class="small mut">Name and email are optional; leave an email only if you’d like a reply. What you send goes privately to the person who runs this site and isn’t published automatically.</p>'
+    f'<p class="small mut">Form not working? <a href="{GFORM["public"]}">Use the Google Form instead</a>.</p>'
+    '</form><div id="sayDone" class="answer" hidden><strong>Thanks, got it!</strong> We read every message. <a href="/have-your-say/">Send another</a> or <a href="/">back to today’s Polzeath</a>.</div></div></section>'
+    '<script>(function(){var G=' + json.dumps(GFORM) + ',f=document.getElementById("say"),E=f.elements,err=document.getElementById("sayErr");'
+    'var k=new URLSearchParams(location.search).get("about");if(k){var r=f.querySelector("[data-key=\\""+k+"\\"]");if(r)r.checked=true;}'
+    'f.addEventListener("submit",function(ev){ev.preventDefault();err.hidden=true;'
+    'if(E.website.value){return;}var a=f.querySelector("input[name=about]:checked"),t=E.text.value.trim();'
+    'if(!a||!t){err.textContent=!a?"Please choose what it’s about.":"Please tell us a little more.";err.hidden=false;return;}'
+    'var d=new URLSearchParams();d.append(G.about,a.value);d.append(G.text,t);var n=E.namedItem("name");if(n&&n.value.trim())d.append(G.name,n.value.trim());'
+    'if(G.email&&E.email&&E.email.value.trim())d.append(G.email,E.email.value.trim());'
+    'var b=f.querySelector("button");b.disabled=true;b.textContent="Sending…";'
+    'fetch(G.action,{method:"POST",mode:"no-cors",body:d}).then(function(){f.hidden=true;document.getElementById("sayDone").hidden=false;window.scrollTo(0,0);})'
+    '.catch(function(){b.disabled=false;b.textContent="Send";err.innerHTML="Sorry, that didn’t send. Check your connection, or <a href=\\""+G.public+"\\">use the Google Form</a>.";err.hidden=false;});});})();</script>')
 
 # About
 pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
