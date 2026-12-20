@@ -238,6 +238,7 @@ HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illu
 <path d="M0 460 L0 300 Q60 290 120 312 L170 340 L140 460Z" fill="#5b4a3a"/>
 <g id="pinkHouse" aria-label="Polzeath House"><rect x="70" y="262" width="5" height="10" fill="#7a5560"/><path d="M28 276 L54 258 L80 276Z" fill="#4a5560"/><rect x="31" y="276" width="46" height="24" fill="#f2a6b8"/><rect class="win" x="36" y="281" width="7" height="7" fill="#fff6e8"/><rect class="win" x="50" y="281" width="7" height="7" fill="#fff6e8"/><rect class="win" x="64" y="281" width="7" height="7" fill="#fff6e8"/><rect x="51" y="290" width="6" height="10" fill="#7a5560"/></g>
 <path d="M1200 460 L1200 290 Q1140 296 1090 320 L1050 360 L1080 460Z" fill="#5b4a3a"/>
+<g id="notes"></g>
 <text id="tideLbl" x="600" y="450" text-anchor="middle" fill="#3b2f20" stroke="#e9cf9a" stroke-width="4" paint-order="stroke" font-size="16" font-weight="600"></text>
 </svg>"""
 CAM = ('<div class="cam" id="cam"><button type="button" class="camplay" data-src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCiizs91Obdveqoce7kSmImA&autoplay=1&mute=1&playsinline=1">'
