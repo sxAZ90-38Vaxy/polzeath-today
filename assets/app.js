@@ -102,6 +102,19 @@ const cmp=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W'
 const ft=m=>Math.round(m*3.28);
 function windKind(dir){const diff=Math.abs(((dir-OFFSHORE+540)%360)-180);return diff<=45?['Offshore','off']:diff<=90?['Cross-offshore','off']:diff<=135?['Cross-onshore','cross']:['Onshore','on']}
 function sizeWord(h){return h<0.4?'Flat':h<0.9?'Small, good for beginners':h<1.8?'Fun-sized':h<2.8?'Big, for confident surfers':'Very big, experienced surfers only'}
+/* "Worth going in?" A rough forecast-based score for Polzeath: size, wind and swell period. */
+function rateSurf(h,per,ws,g,dir){
+ const [wk]=windKind(dir);
+ if(h==null)return null;
+ if(h>3.3||g>45)return {s:-1,v:'Stay out',c:'no',why:'Very big and powerful. Experienced surfers only, and never on your own.'};
+ if(h<0.4)return {s:0,v:'Not really',c:'no',why:'Basically flat. Fine for a paddle or bodyboarding in the shallows.'};
+ let s=(h<0.7?1:h<=2.2?3:2)+(wk==='Offshore'?3:wk==='Cross-offshore'?2:wk==='Cross-onshore'?1:0)+(ws<8?1:0)+(per>=11?2:per>=8?1:0);
+ if(ws>20&&wk!=='Offshore')s-=2;
+ const size=h<0.7?'small':h<=2.2?'a good size':'big',wind=ws<8?'light winds':wk==='Offshore'||wk==='Cross-offshore'?'offshore winds tidying it up':'onshore wind making it choppy',
+  lines=per>=11?'clean, long-period swell':per>=8?'OK swell':'short, bumpy swell';
+ const why=`Waves ${size}, ${wind}, ${lines}.`;
+ return s>=7?{s,v:'Yes, get in!',c:'yes',why}:s>=5?{s,v:'Worth a go',c:'ok',why}:s>=3?{s,v:'Maybe. A bit messy',c:'meh',why}:{s,v:'Probably not',c:'no',why};
+}
 const arrow=(dir,cls)=>`<svg class="arrow ${cls}" viewBox="0 0 16 16" style="transform:rotate(${dir+180}deg)" aria-hidden="true"><path d="M8 1 L13 13 L8 10 L3 13Z" fill="currentColor"/></svg>`;
 async function surf(){
  const now=$('surfNow');if(!now)return;
@@ -114,7 +127,16 @@ async function surf(){
   const sw=H.swell_wave_height[i]??H.wave_height[i],per=H.swell_wave_period[i],sd=H.swell_wave_direction[i],ws=W.wind_speed_10m[wi],wd=W.wind_direction_10m[wi],g=W.wind_gusts_10m[wi],sst=H.sea_surface_temperature[i];
   const [wk,wc]=windKind(wd);
   { const wh=H.wave_height[i]; window.SURF_OK = wh>=0.8 && wh<=3.3 && !(wk==='Onshore' && ws>14); window.dispatchEvent(new Event('surfok')); }
-  now.innerHTML=`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
+  const R=rateSurf(H.wave_height[i],per,ws,g,wd);
+  /* best daylight hour in the next two days */
+  const off=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour)-Math.floor(Date.now()/3600000)*3600000;
+  let best=null;H.time.forEach((t,k)=>{if(t<=key)return;const at=new Date(Date.parse(t+':00Z')-off);if(at-Date.now()>48*3600000||sunAlt(new Date(+at+1800000))<3)return;
+   const wj=W.time.indexOf(t);if(wj<0)return;const r=rateSurf(H.wave_height[k],H.swell_wave_period[k],W.wind_speed_10m[wj],W.wind_gusts_10m[wj],W.wind_direction_10m[wj]);
+   if(r&&r.s>=0&&(!best||r.s>best.r.s))best={t,at,r}});
+  const dark=sunAlt(new Date())<0;
+  const bestTxt=best?`Best in the next two days: <b>${best.t.slice(0,10)===key.slice(0,10)?'today':best.t.slice(0,10)===new Date(Date.parse(key.slice(0,10)+'T12:00Z')+86400000).toISOString().slice(0,10)?'tomorrow':best.at.toLocaleDateString('en-GB',{weekday:'long',timeZone:'Europe/London'})} at ${best.t.slice(11,16)}</b> (${esc(best.r.v.replace('. A bit messy',''))}).`:'';
+  const worth=R?`<div class="tile worth ${R.c}"><small>Worth going in?${dark?' (it’s dark now)':''}</small><strong>${esc(R.v)}</strong><span>${esc(R.why)} ${bestTxt}</span><span class="fine">A rough guide from the forecast, not a safety check. ${(+o.month>=5&&+o.month<=9)?'Surf between the black-and-white flags.':'No lifeguards out of season: never surf alone.'}</span></div>`:'';
+  now.innerHTML=worth+`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
    [['Swell',`${sw.toFixed(1)} m · ${Math.round(per)} s`,`${ft(sw)} ft from ${cmp(sd)} (${Math.round(sd)}°)`],
     ['Wind',`${Math.round(ws)} mph ${cmp(wd)}`,`<span class="${wc}">${wk}</span>, gusts ${Math.round(g)} mph`],
     ['Sea temperature',sst!=null?`${sst.toFixed(1)}°C`:'–',sst<12?'5/4 mm wetsuit, boots and gloves':sst<15?'4/3 or 5/4 mm wetsuit':'3/2 or 4/3 mm wetsuit'],
