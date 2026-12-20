@@ -479,7 +479,7 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, pr
     '<li><strong>Water refill</strong>: the “Dolphin” refill station in New Polzeath.</li></ul>'
     '<p class="small mut">Opening times vary, and the toilets may be closed in winter. Know the current times? <a href="/have-your-say/?about=correction">Tell us</a>.</p>'
     '<p><strong>Lost child, lost property or first aid?</strong> Find the Beach Ranger, or <a href="/lifeguards/">the lifeguards</a> in season.</p></div></section>'
-    f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
+    f'<section><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
