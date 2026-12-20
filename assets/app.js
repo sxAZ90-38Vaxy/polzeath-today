@@ -1,6 +1,6 @@
 /* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
 {
-/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, walker, birds) */
+/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, beach cleaners, family, birds) */
 const DEMO=/[?&]demo\b/.test(location.search);
 if(DEMO){const _D=Date,o=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new _D()).reduce((m,p)=>(m[p.type]=p.value,m),{});
  const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,12,0),shift=noonUTC-_D.now();
@@ -330,17 +330,52 @@ carpark();setInterval(carpark,5*60000);
  document.addEventListener('visibilitychange',update);update();setInterval(update,60000);
 })();
 
-/* ---------- someone strolling along the beach with a bunch of flowers, now and then in daylight ---------- */
-(()=>{const w=$('walker'),body=$('walkerBody');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const rnd=(a,b)=>a+Math.random()*(b-a);let x=0,dir=1,on=false,last=0,timer=null;
- const yFor=()=>{const edge=window.SEA_EDGE||330,lo=Math.min(448,edge+34);return Math.min(452,lo+(456-lo)*0.6)};
- function frame(ts){if(!on)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;x+=dir*26*dt;
-  w.setAttribute('transform',`translate(${x.toFixed(1)} ${yFor().toFixed(1)})`);body.setAttribute('transform',`scale(${dir} 1)`);
-  if(x<150||x>1060){stop();schedule();return}requestAnimationFrame(frame)}
- function start(){const t=new Date(),rs=riseSet(t);if(!(rs.rise&&rs.set&&t>rs.rise&&t<rs.set)||document.hidden){schedule();return}
-  dir=Math.random()<.5?1:-1;x=dir>0?160:1050;on=true;last=0;w.setAttribute('opacity',1);w.classList.add('walk');requestAnimationFrame(frame)}
- function stop(){on=false;w.setAttribute('opacity',0);w.classList.remove('walk')}
- function schedule(){clearTimeout(timer);timer=setTimeout(start,window.SURF_DEMO?rnd(4000,8000):rnd(60000,150000))}
- timer=setTimeout(start,window.SURF_DEMO?1500:rnd(4000,10000));
+/* ---------- beach cleaners in hi-vis with litter pickers, while a listed beach clean is on ---------- */
+(()=>{const box=$('cleaners');if(!box)return;
+ const NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+ const skins=['#efd2b6','#c98e62','#8a5a3b','#f1d7c2'],hats=['#1c2b3a','#ef5f7d','#3c6b4f','#7a5560'];
+ let crew=[],running=false,last=0;
+ function cleanOn(){if(window.SURF_DEMO)return true;const now=new Date(),o=ukParts(now),today=o.year+'-'+o.month+'-'+o.day,mins=(+o.hour)*60+(+o.minute);
+  return (D.events||[]).some(x=>x.date===today&&/beach clean/i.test(x.title||'')&&(()=>{const m=/^(\d\d):(\d\d)/.exec(x.time||'');if(!m)return false;const st=(+m[1])*60+(+m[2]);return mins>=st-10&&mins<=st+120})())}
+ function person(k){const g=document.createElementNS(NS,'g'),b=document.createElementNS(NS,'g');g.setAttribute('class','cln');
+  const sk=skins[k%4],h=hats[k%4];
+  b.innerHTML=`<g class="legs" stroke="#2b2f3a" stroke-width="2.6" stroke-linecap="round"><path class="l1" d="M-1 -14 L-3 0"/><path class="l2" d="M1 -14 L3 0"/></g>`+
+   `<path d="M-2 -29 L-5 -21" stroke="#2b2f3a" stroke-width="2.2" stroke-linecap="round"/><path d="M-8.5 -21 L-2.5 -21 L-3 -12 L-8 -12Z" fill="#dfe7ea" opacity=".9"/>`+
+   `<path d="M-6 -14 L-4 -31 L4 -31 L6 -14Z" fill="#d9f23a"/><path d="M-5.4 -20 L5.4 -20 M-4.9 -24.5 L4.9 -24.5" stroke="#c9d0d4" stroke-width="1.5"/>`+
+   `<circle cx="0" cy="-35.5" r="3.4" fill="${sk}"/><path d="M-3.6 -36 Q-3 -40.5 0 -40.3 Q3.4 -40 3.6 -36Z" fill="${h}"/>`+
+   `<g class="parm" style="transform-origin:2px -29px"><path d="M2 -29 L7 -22" stroke="#2b2f3a" stroke-width="2.2" stroke-linecap="round"/><path d="M7 -22 L15 -1" stroke="#8a8f94" stroke-width="1.3" stroke-linecap="round"/><path d="M14 -2 l2.5 2 M15 -1 l-1 2.6" stroke="#8a8f94" stroke-width="1.1" stroke-linecap="round"/></g>`;
+  g.appendChild(b);box.appendChild(g);return {g,b,x:0,tx:0,dir:1,pause:rnd(0,2),picking:0}}
+ const yFor=k=>{const edge=window.SEA_EDGE||330,lo=Math.min(440,edge+26);return Math.min(452,lo+(456-lo)*(0.45+k*0.12))};
+ function place(){const base=rnd(230,420);crew.forEach((c,k)=>{c.x=base+k*rnd(22,34);c.tx=c.x})}
+ function draw(c,k){c.g.setAttribute('transform',`translate(${c.x.toFixed(1)} ${yFor(k).toFixed(1)})`);c.b.setAttribute('transform',`scale(${c.dir} 1)`)}
+ function frame(ts){if(!running)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  crew.forEach((c,k)=>{
+   if(c.pause>0){c.pause-=dt;c.g.classList.remove('walk')}
+   else if(Math.abs(c.tx-c.x)<1.5){c.g.classList.remove('walk');c.g.classList.remove('pick');void c.g.getBBox();c.g.classList.add('pick');c.pause=rnd(2.4,5);c.tx=Math.max(180,Math.min(540,c.x+rnd(-45,55)))}
+   else{const d=Math.sign(c.tx-c.x);c.dir=d;c.x+=d*16*dt;c.g.classList.add('walk')}
+   draw(c,k)});
+  requestAnimationFrame(frame)}
+ function update(){const t=new Date(),rs=riseSet(t),day=rs.rise&&rs.set&&t>rs.rise&&t<rs.set,want=day&&cleanOn()&&!document.hidden;
+  if(want&&!crew.length){crew=[0,1,2].map(person);place();crew.forEach(draw);if(!still){running=true;last=0;requestAnimationFrame(frame)}}
+  if(!want&&crew.length){running=false;crew.forEach(c=>c.g.remove());crew=[]}}
+ document.addEventListener('visibilitychange',update);setInterval(update,60000);setTimeout(update,window.SURF_DEMO?800:0);
 })();
+
+/* ---------- a family with buckets and spades, on sunny days ---------- */
+(()=>{const f=$('family');if(!f)return;
+ f.innerHTML=`<g transform="translate(-34 0)"><path d="M0 0 L0 -26 M14 0 L14 -26 M28 0 L28 -26" stroke="#7a5a3a" stroke-width="1.4"/><path d="M0 -24 L14 -25 L14 -8 L0 -7Z" fill="#ef5f7d"/><path d="M14 -25 L28 -24 L28 -7 L14 -8Z" fill="#f4f1e6"/></g>`+
+  `<path d="M-20 -1 L14 -1 L12 3 L-22 3Z" fill="#127189"/><path d="M-14 -1 L-15 3 M-6 -1 L-7 3 M2 -1 L1 3" stroke="#ffd36b" stroke-width="1.4"/>`+
+  `<g transform="translate(-6 -1)"><path d="M0 -2 L14 -2" stroke="#e9c9ae" stroke-width="2.6" stroke-linecap="round"/><path d="M-3 -2 L-1 -16 L4 -16 L5 -2Z" fill="#3c6b4f"/><circle cx="1.5" cy="-20" r="3.3" fill="#efd2b6"/><path d="M-2.5 -20.5 Q-2 -25 1.5 -24.5 Q5 -24 5.2 -20.5Z" fill="#5a3a22"/><path d="M-2 -21.5 L6 -21.5" stroke="#f4f1e6" stroke-width="1.6"/></g>`+
+  `<g transform="translate(30 0)"><g class="bob"><path d="M-1 -9 L-2 0 M1 -9 L2 0" stroke="#efd2b6" stroke-width="2" stroke-linecap="round"/><path d="M-3.5 -9 L-2.5 -19 L2.5 -19 L3.5 -9Z" fill="#ffd36b"/><circle cx="0" cy="-22" r="2.8" fill="#efd2b6"/><path d="M-2.8 -22.5 Q0 -26.5 2.8 -22.5Z" fill="#c98e62"/><path d="M2 -17 L6 -12" stroke="#efd2b6" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 -12 L9 -12 L8.2 -6 L5.3 -6Z" fill="#ef5f7d"/><path d="M4.6 -12 Q6.8 -15.5 8.9 -12" stroke="#ef5f7d" stroke-width=".8" fill="none"/></g></g>`+
+  `<g transform="translate(46 0)"><path d="M-4 -1 L-3 -5 L3 -5 L4 -1Z M-2 -5 L-1.5 -8 L1.5 -8 L2 -5Z" fill="#d9b77a"/><path d="M0 -8 L0 -12.5" stroke="#5a4a3a" stroke-width=".8"/><path d="M0 -12.5 L3 -11.5 L0 -10.5Z" fill="#ef5f7d"/></g>`+
+  `<g transform="translate(58 0)"><path d="M-3 -1 L-5 -6 L1 -6 L2 -1Z" fill="#9fd8e6"/><path d="M0 -6 L-2 -14 L3 -14 L4 -6Z" fill="#ef5f7d"/><circle cx="0.5" cy="-16.8" r="2.6" fill="#c98e62"/><path d="M-2 -17.5 Q0.5 -20.5 3 -17.5Z" fill="#2b1d2e"/>`+
+  `<g class="dig" style="transform-origin:-1px -12px"><path d="M-1 -12 L-7 -6" stroke="#c98e62" stroke-width="1.6" stroke-linecap="round"/><path d="M-7 -6 L-11 -1" stroke="#ffd36b" stroke-width="1.3"/><path d="M-12.6 -1.6 L-10.2 0.6 L-12 1.6 L-13.6 0.4Z" fill="#ffd36b"/></g></g>`;
+ const yFor=()=>{const edge=window.SEA_EDGE||330,lo=Math.min(440,edge+30);return Math.min(452,lo+(456-lo)*0.8)};
+ function sunny(){if(window.SURF_DEMO)return true;const days=(D.forecast&&D.forecast.days)||[],d=days.find(x=>x.date===ukToday());if(!d)return false;
+  return (d.icon==='sun'&&d.max>=14)||(d.icon==='partcloud'&&d.max>=18)}
+ function update(){const t=new Date(),rs=riseSet(t),h=+ukParts(t).hour,on=sunny()&&rs.rise&&rs.set&&t>+rs.rise+3600000&&t<+rs.set-3600000&&h>=9;
+  f.setAttribute('opacity',on?1:0);if(on)f.setAttribute('transform',`translate(860 ${yFor().toFixed(1)})`)}
+ setInterval(update,60000);setTimeout(update,window.SURF_DEMO?600:0);
+})();
+
 }
