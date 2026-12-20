@@ -274,7 +274,7 @@ def nights_html(days=14):
     else:
         top = '<div class="tonight quiet"><small>Tonight</small><p>Nothing listed for tonight.' + (f' Next up: <b>{e(later[0]["title"])}</b>, {e(nice(later[0]["date"], "%A"))}.' if later else "") + "</p></div>"
     rest = ("<h3>Coming up</h3><ul class=\"nights\">" + "".join(line(x) for x in later) + "</ul>") if later else ""
-    return top + rest + '<p class="small mut">Playing a gig, running a quiz or throwing a beach party? <a href="/have-your-say/?about=event">Tell us</a> and we’ll list it.</p>'
+    return top + rest + '<p class="small mut">Playing a gig, running a quiz or putting on a night? <a href="/have-your-say/?about=event">Tell us</a> and we’ll list it.</p>'
 
 # ---------- pages ----------
 pages = {}
