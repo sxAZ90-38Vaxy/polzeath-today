@@ -358,21 +358,59 @@ pages["dogs"] = page("dogs", "Dogs on Polzeath beach: rules and times", "Can you
     f'<section><div class="w prose"><div class="answer"><strong>Dogs are banned from Polzeath beach between 10am and 6pm, 15 May to 30 September.</strong> At all other times, including all winter, dogs are welcome.<br><span id="dogNow" class="small mut"></span></div>{fh}'
     f'<p class="small mut">Sources: <a href="https://www.cornwall.gov.uk/council-news/environment-culture-and-planning/dog-owners-urged-to-check-rules-as-restrictions-come-into-force-on-some-cornish-beaches/">Cornwall Council</a>, <a href="https://www.nationaltrust.org.uk/visit/cornwall/pentire/visiting-pentire-with-your-dog">National Trust: visiting Pentire with your dog</a>.</p></div></section>', [fs])
 
-# Lifeguards
-lq = [("When are lifeguards on Polzeath beach?", "RNLI lifeguards patrol from 10am to 6pm through the main summer season, with extra cover in the Easter holidays and October half-term. Exact season dates change each year, so check the RNLI page.", "RNLI lifeguards patrol 10am to 6pm through the summer season, with extra cover at Easter and October half-term."),
-      ("How do I know if lifeguards are on duty?", "Look for the flags. If there are no flags on the beach, nobody is on patrol.", "If there are no flags on the beach, nobody is on patrol."),
-      ("What should I do if I'm caught in a rip current?", "Don’t try to swim against it. Swim parallel to the shore until you are free, or float and raise a hand and shout for help.", "Don't swim against it; swim parallel to the shore, or float and raise a hand."),
-      ("Who do I call in an emergency?", "Call 999 and ask for the Coastguard.", "Call 999 and ask for the Coastguard.")]
+# Lifeguards and beach safety
+RNLI_SEASON = {"year": 2026, "rows": [("Easter holidays", "3–19 April"), ("Weekends", "25–26 April"), ("Every day", "2 May – 27 September"),
+               ("Weekends", "3–18 October"), ("October half-term", "19 October – 1 November")], "hours": "10am to 6pm"}
+DEFIBS = [("Polzeath", ["Fusion (the village shop and Post Office): on the side wall", "Tristram car park", "Southwinds campsite"]),
+          ("Daymer Bay", ["Entrance to the car park"]),
+          ("Pityme and St Minver", ["Pityme Inn", "The Point golf club", "Old Forge Garage, St Minver", "Gunvena holiday park"]),
+          ("Rock", ["Rock Social Club (behind Clock Garage)", "St Enodoc Hotel", "Rock Ski School", "St Enodoc Golf Club (clubhouse, and toilets at the 10th and 11th tees)"])]
+lq = [("When are lifeguards on Polzeath beach?", f"RNLI lifeguards patrol from {RNLI_SEASON['hours']} through the season, which usually runs from the Easter holidays to the end of October half-term, every day from May to late September. Dates change each year and can change at short notice, so check the RNLI page.", "RNLI lifeguards patrol 10am to 6pm from Easter to October half-term, daily from May to late September."),
+      ("How do I know if lifeguards are on duty?", "Look for the flags. No flags means no lifeguards.", "No flags means no lifeguards."),
+      ("What should I do if I'm caught in a rip current?", "Don’t try to swim against it. Float, raise a hand and shout for help. If you can, swim parallel to the shore until you’re free of the pull, then head for the beach.", "Don't swim against it. Float and raise a hand, or swim parallel to the shore until free."),
+      ("What if I see someone in trouble in the water?", "Don’t go in after them. Tell a lifeguard, or if none is on duty call 999 or 112 and ask for the Coastguard. Shout to them to float on their back, and throw them anything that floats.", "Don't go in after them. Call 999 or 112 and ask for the Coastguard, tell them to float, and throw something that floats."),
+      ("Who do I call in an emergency?", "Call 999 or 112. Ask for the Coastguard for anyone in the sea, cut off by the tide or stuck on cliffs; ask for an ambulance for injuries on the beach.", "999 or 112: Coastguard for the sea, tides and cliffs; ambulance for injuries."),
+      ("Where is the nearest defibrillator?", "On the side wall of Fusion, the village shop and Post Office, with others at Tristram car park and Southwinds campsite. If someone collapses, call 999 first: they will tell you the nearest one and give you the code to open it.", "On the side of Fusion, the village Post Office; 999 will give you the cabinet code.")]
 fh, fs = faq(lq)
 flags = [("linear-gradient(#e33 50%,#fd0 50%)", "Red and yellow: lifeguarded area. Swim and bodyboard between these flags."),
          ("repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/12px 12px", "Black and white chequered: zone for surfboards, kayaks and other craft. Never swim here."),
          ("#e33", "Red: danger. Never go in the water."), ("#f80", "Orange windsock: offshore wind. Don’t use inflatables.")]
-pages["lifeguards"] = page("lifeguards", "Polzeath lifeguards and beach safety", "Polzeath beach lifeguard times, what the beach flags mean, rip currents and who to call in an emergency.",
-    phead("Lifeguards and beach safety", "Polzeath is a lively surf beach. Here’s how to stay safe on it.") +
-    f'<section><div class="w"><div class="cols"><div><h2>Lifeguards</h2>{fh}</div><div><h2>Read the flags</h2><div class="flags">' +
-    "".join(f'<div class="flag"><i style="background:{b}"></i><span>{t}</span></div>' for b, t in flags) +
-    '</div></div><div><h2>Out of hours</h2><p>Community lifesavers in Polzeath, working with the RNLI, keep lifesaving equipment available for trained volunteers to use outside lifeguard hours.</p><p>The beach rangers look after the beach day to day. In an emergency always call <strong>999</strong> and ask for the Coastguard.</p>'
-    '<p class="small mut">Sources: <a href="https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach">RNLI: Polzeath Beach</a>, <a href="https://rnli.org/news-and-media/2018/june/14/rnli-lifeguards-and-polzeath-community-work-together-to-save-lives-at-sea">RNLI community lifesaving project</a>.</p></div></div></div></section>', [fs])
+season_rows = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in RNLI_SEASON["rows"])
+defib_html = "".join(f"<p><strong>{e(pl)}:</strong> " + "; ".join(e(x) for x in xs) + "</p>" for pl, xs in DEFIBS)
+pages["lifeguards"] = page("lifeguards", "Polzeath beach safety, lifeguards and emergencies", "Polzeath beach safety: what to do in an emergency, lifeguard dates, beach flags, rip currents, Float to Live, tides and cliffs, weever fish, defibrillators and the nearest minor injuries unit and A&E.",
+    phead("Beach safety", "What to do in an emergency, and how to stay safe in the sea, on the rocks and on the cliffs.") +
+    '<section><div class="w"><div class="sos"><h2>In an emergency, call 999 or 112</h2>'
+    '<p><strong>Ask for the Coastguard</strong> if someone is in trouble in the sea, cut off by the tide or stuck on the cliffs. <strong>Ask for an ambulance</strong> for injuries or someone collapsed on the beach.</p>'
+    '<p><strong>Tell them where you are:</strong> Polzeath beach, near Wadebridge, Cornwall. The beach is at 50.5739, -4.9151. <button type="button" class="btn sosloc" id="sosLoc">Show my exact location</button> <span id="sosOut" class="sosout"></span></p>'
+    '<p><strong>Don’t go in after someone.</strong> Call for help, shout to them to float on their back, and throw them anything that floats.</p>'
+    '<p><strong>If someone collapses and isn’t breathing:</strong> call 999, start CPR, and send someone for the nearest defibrillator. The call handler gives you the code to open it.</p>'
+    '<p class="small">Can’t speak on the phone? Register for emergency SMS by texting “register” to 999 before you need it.</p></div></div></section>'
+    f'<section class="sandband"><div class="w"><div class="cols"><div><h2>Lifeguards</h2>{fh}</div>'
+    f'<div><h2>Lifeguard season</h2><p>RNLI lifeguards patrol from {RNLI_SEASON["hours"]}. Last season ({RNLI_SEASON["year"]}):</p><table class="tbl">{season_rows}</table>'
+    '<p class="small mut">Dates for the coming season are published by the RNLI in spring and can change at short notice. <strong>No flags means no lifeguards.</strong></p>'
+    '<h2>Read the flags</h2><div class="flags">' + "".join(f'<div class="flag"><i style="background:{b}"></i><span>{t}</span></div>' for b, t in flags) + '</div></div></div></div></section>'
+    '<section><div class="w"><div class="cols">'
+    '<div><h2>In the water</h2><p><strong>Float to Live.</strong> The sea here is cold enough to cause cold water shock all year round, even in summer. If you fall in or get into trouble, fight the urge to swim hard. Lean back, ears in the water, and float, using your hands to stay up, until your breathing calms down (it takes about a minute). Then call for help or swim to safety.</p>'
+    '<p><strong>Rip currents</strong> are strong channels of water flowing out to sea. They often form near rocks and where the waves aren’t breaking, and the water can look darker or calmer there. If you’re caught, don’t fight it: float, raise a hand and shout, or swim parallel to the shore.</p>'
+    '<p><strong>Offshore wind</strong> (from the east, shown by the orange windsock) blows inflatables, paddleboards and bodyboards out to sea fast. Leave inflatables at home on those days.</p>'
+    '<p><strong>Never swim alone</strong>, and don’t go in after drinking.</p></div>'
+    '<div><h2>Tides, rocks and cliffs</h2><p>Polzeath has a big tidal range, and the tide comes in quickly over the flat sand. People are regularly <strong>cut off by the tide</strong> on the rocks at either end of the beach and at Greenaway towards Daymer Bay, and the Coastguard is regularly called to rescue people from the cliffs. Check <a href="/tides/">today’s tide times</a> before exploring rock pools or caves, and head back while the tide is still going out.</p>'
+    '<p>On the <strong>coast path</strong> to Pentire Point and The Rumps, stay back from the edge, keep dogs on a lead, and keep to the path in wind and after rain. If you’re stuck, stay where you are and call 999 for the Coastguard rather than trying to climb.</p>'
+    '<p>Carry a charged phone. The beach is crowded at high tide, when there’s less sand.</p></div>'
+    '<div><h2>Stings</h2><p><strong>Weever fish</strong> bury themselves in the sand at low tide in summer, and stepping on one is very painful. Wear wetsuit boots or beach shoes and shuffle your feet in the shallows. If stung, put the foot in water as hot as you can comfortably bear (test it first) and see a lifeguard.</p>'
+    '<p><strong>Jellyfish:</strong> rinse the sting with seawater, not fresh water, and don’t rub it. Get medical help for a large sting or any difficulty breathing.</p></div>'
+    '</div></div></section>'
+    '<section class="sandband"><div class="w"><div class="cols">'
+    f'<div><h2>Defibrillators</h2>{defib_html}<p class="small mut">If someone collapses, call 999 first. They’ll tell you the nearest working defibrillator and give you the code. You don’t need training: it talks you through every step.</p></div>'
+    '<div><h2>Getting medical help</h2><p><strong>NHS 111</strong> (call or <a href="https://111.nhs.uk/">111.nhs.uk</a>) for urgent advice that isn’t an emergency.</p>'
+    '<p><strong>Minor injuries:</strong> <a href="https://www.cornwallft.nhs.uk/miu-waiting-times">Bodmin Minor Injury Unit</a>, Bodmin Hospital, Boundary Road, PL31 2QT. Usually open every day, 8am to 10pm; walk in, no appointment. Check live waiting times before you go. Newquay’s unit is temporarily closed.</p>'
+    '<p><strong>A&amp;E:</strong> Royal Cornwall Hospital (Treliske), Truro, open 24 hours. About 50 minutes by car.</p></div>'
+    '<div><h2>Who keeps the beach safe</h2><p><strong>RNLI lifeguards</strong> patrol in season. <strong>Rock RNLI</strong> is the nearest lifeboat station, and the <strong>Polzeath Coastguard Rescue Team</strong> handles cliff and tide rescues. Out of hours, Polzeath’s <strong>community lifesavers</strong> keep rescue equipment ready for trained volunteers, and the <strong>beach rangers</strong> look after the beach day to day. <strong>Polzeath Surf Life Saving Club</strong> trains young lifesavers.</p></div>'
+    '</div><p class="small mut">Sources: <a href="https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach">RNLI: Polzeath Beach</a>, <a href="https://rnli.org/safety/float">RNLI: Float to Live</a>, <a href="https://rnli.org/safety/know-the-risks">RNLI: know the risks</a>, <a href="https://www.stminverlowlands-pc.gov.uk/?p=1796">St Minver Lowlands Parish Council: defibrillators</a>, <a href="https://www.nhs.uk/services/service-directory/minor-injuries-unit-bodmin/N10507639">NHS: Bodmin Minor Injuries Unit</a>, <a href="https://www.cornwallft.nhs.uk/newquay-community">Cornwall Partnership NHS: Newquay</a>, <a href="https://hmcoastguard.uk/news/video-rope-teams-rescue-boys-cut-cliff">HM Coastguard</a>.</p></div></section>'
+    '<script>(function(){var b=document.getElementById("sosLoc"),o=document.getElementById("sosOut");if(!b)return;if(!navigator.geolocation){b.hidden=true;return}'
+    'b.addEventListener("click",function(){o.textContent="Finding you…";navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);'
+    'o.innerHTML="<strong>"+la+", "+lo+"</strong> (accurate to about "+Math.round(p.coords.accuracy)+" m). Read these numbers to the operator.";},function(){o.textContent="Couldn’t get your location. Describe what you can see, e.g. which end of the beach.";},{enableHighAccuracy:true,timeout:15000,maximumAge:0})})})();</script>',
+    [fs])
 
 # Getting here
 summer = 4 <= NOW.month <= 10
