@@ -473,6 +473,12 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, pr
     f'<section><div class="w"><h2>Where to park</h2>{parks}<p class="small mut" style="margin-top:14px">To see how busy the beach is before you set off, check the <a href="/#cam">live beach webcam</a>. Please don’t park on verges or in passing places.</p></div></section>'
     f'<section class="sandband"><div class="w"><h2>Buses</h2>{bus_html}</div></section>'
     f'<section><div class="w"><h2>Taxis</h2>{taxi_html}</div></section>'
+    '<section class="sandband"><div class="w prose"><h2>Toilets, showers and water</h2><ul>'
+    '<li><strong>Coronation Gardens</strong>, at the head of the beach: public toilets, with outdoor showers for rinsing off sand and salt.</li>'
+    '<li><strong>New Polzeath car park</strong>: public toilets.</li>'
+    '<li><strong>Water refill</strong>: the “Dolphin” refill station in New Polzeath.</li></ul>'
+    '<p class="small mut">Opening times vary, and the toilets may be closed in winter. Know the current times? <a href="/have-your-say/?about=correction">Tell us</a>.</p>'
+    '<p><strong>Lost child, lost property or first aid?</strong> Find the Beach Ranger, or <a href="/lifeguards/">the lifeguards</a> in season.</p></div></section>'
     f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
