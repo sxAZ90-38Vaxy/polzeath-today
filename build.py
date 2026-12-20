@@ -476,7 +476,7 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, pr
     '<section class="sandband"><div class="w prose"><h2>Toilets, showers and water</h2><ul>'
     '<li><strong>Coronation Gardens</strong>, at the head of the beach: public toilets, with outdoor showers for rinsing off sand and salt.</li>'
     '<li><strong>New Polzeath car park</strong>: public toilets.</li>'
-    '<li><strong>Water refill</strong>: the “Dolphin” refill station in New Polzeath.</li></ul>'
+    '<li><strong>Free drinking water</strong>: a dolphin refill station at the top of Polzeath beach, on the grass by the bridge, and another in New Polzeath. Polzeath’s seafront refill point, set up by Polzeath Marine Conservation Group, was the first of its kind on a UK beach. Bring a bottle.</li></ul>'
     '<p class="small mut">Opening times vary, and the toilets may be closed in winter. Know the current times? <a href="/have-your-say/?about=correction">Tell us</a>.</p>'
     '<p><strong>Lost child, lost property or first aid?</strong> Find the Beach Ranger, or <a href="/lifeguards/">the lifeguards</a> in season.</p></div></section>'
     f'<section><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
