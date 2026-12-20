@@ -388,19 +388,26 @@ carpark();setInterval(carpark,5*60000);
   c=>`<ellipse cx="0" cy="0" rx="4" ry="3" transform="rotate(-20)" fill="${c}"/><ellipse cx="12" cy="-3" rx="4" ry="3" transform="rotate(-20 12 -3)" fill="${c}"/><path d="M3.5 -1 L3.5 -17 L15.5 -20 L15.5 -4" stroke="${c}" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M3.5 -17 L15.5 -20" stroke="${c}" stroke-width="3.4"/>`,
   c=>`<ellipse cx="0" cy="0" rx="4.2" ry="3.1" transform="rotate(-20)" fill="${c}"/><path d="M3.6 -1 L3.6 -18" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`];
  let notes=[],rings=[],running=false,last=0,beat=0;
- function gigOn(){if(window.SURF_DEMO)return true;const o=ukParts(new Date()),today=o.year+'-'+o.month+'-'+o.day,mins=(+o.hour)*60+(+o.minute);
-  return (D.events||[]).some(x=>{if(x.date!==today||!/surfside/i.test(x.where||''))return false;
-   const m=/^(\d\d):(\d\d)/.exec(x.time||'');const st=m?(+m[1])*60+(+m[2]):17*60;return mins>=st-5&&mins<=st+(m?180:240)})}
- function note(){const g=document.createElementNS(NS,'g');g.innerHTML=shapes[Math.floor(rnd(0,3))](cols[Math.floor(rnd(0,4))]);box.appendChild(g);
-  const a=rnd(200,262)*Math.PI/180,v=rnd(95,150); /* fan out up and to the left, fast */
-  notes.push({g,x:SX+rnd(-4,4),y:SY+rnd(-10,10),vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75,t:0,life:rnd(1.8,2.8),s:rnd(.5,.8),ph:rnd(0,6),rot:rnd(-30,30)})}
- function ring(){const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke','#ffd36b');p.setAttribute('stroke-linecap','round');box.appendChild(p);rings.push({p,t:0})}
+ /* the mood follows the gig: acoustic sets drift gently, bands bounce, DJs and parties pump */
+ const MOODS={chill:{beat:1.15,burst:[1,1],v:[38,62],life:[3.6,5.2],s:[.5,.72],wob:10,ring:0,cols:['#ffffff','#9fd8e6','#f2c9d4']},
+  band:{beat:.6,burst:[1,2],v:[80,120],life:[2.2,3.2],s:[.5,.78],wob:16,ring:.45,cols:['#ffd36b','#ef5f7d','#ffffff','#9fd8e6']},
+  party:{beat:.42,burst:[2,3],v:[110,165],life:[1.7,2.5],s:[.52,.82],wob:22,ring:.8,cols:['#ffd36b','#ef5f7d','#ff8bd1','#7df0ff']}};
+ const moodOf=x=>{const t=((x&&x.title)||'')+' '+((x&&x.text)||'');return /\b(dj|party|disco|house|dance|club|rave|new year|nye)\b/i.test(t)?'party':/acoustic|unplugged|folk|singer|songwriter|jazz|carol|christmas songs|piano|harp|strings/i.test(t)?'chill':'band'};
+ let mood=MOODS.band;
+ function gigOn(){if(window.SURF_DEMO){const q=/[?&]mood=(\w+)/.exec(location.search);mood=MOODS[(q&&q[1])]||MOODS[['band','chill','party'][Math.floor(Date.now()/9000)%3]];return true}
+  const o=ukParts(new Date()),today=o.year+'-'+o.month+'-'+o.day,mins=(+o.hour)*60+(+o.minute);
+  const g=(D.events||[]).find(x=>{if(x.date!==today||!/surfside/i.test(x.where||''))return false;
+   const m=/^(\d\d):(\d\d)/.exec(x.time||'');const st=m?(+m[1])*60+(+m[2]):17*60;return mins>=st-5&&mins<=st+(m?180:240)});if(g)mood=MOODS[moodOf(g)];return !!g}
+ function note(){const g=document.createElementNS(NS,'g');const M=mood;g.innerHTML=shapes[Math.floor(rnd(0,3))](M.cols[Math.floor(rnd(0,M.cols.length))]);box.appendChild(g);
+  const a=rnd(200,262)*Math.PI/180,v=rnd(M.v[0],M.v[1]); /* fan out up and to the left */
+  notes.push({g,x:SX+rnd(-4,4),y:SY+rnd(-10,10),vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75,t:0,life:rnd(M.life[0],M.life[1]),s:rnd(M.s[0],M.s[1]),ph:rnd(0,6),rot:rnd(-30,30),wob:M.wob,pop:M.ring>0})}
+ function ring(k){const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',mood===MOODS.party&&Math.random()<.5?'#ef5f7d':'#ffd36b');p.setAttribute('stroke-linecap','round');box.appendChild(p);rings.push({p,t:0,k})}
  function frame(ts){if(!running)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;beat-=dt;
-  if(beat<=0){beat=.48;ring();const n=Math.random()<.5?2:3;for(let k=0;k<n&&notes.length<22;k++)note()} /* a burst on every beat */
-  notes.forEach(n=>{n.t+=dt;n.vx*=1-.9*dt;n.vy=n.vy*(1-.9*dt)-6*dt;n.x+=n.vx*dt;n.y+=n.vy*dt;const f=n.t/n.life,op=f<.08?f/.08:Math.max(0,1-(f-.08)/.92),pop=1+Math.max(0,.35-n.t)*1.4;
-   n.g.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${(n.rot+Math.sin(n.t*7+n.ph)*18).toFixed(1)}) scale(${(n.s*pop).toFixed(2)})`);n.g.setAttribute('opacity',op.toFixed(2));
+  if(beat<=0){const M=mood;beat=M.beat*rnd(.92,1.08);if(M.ring)ring(M.ring);const n=M.burst[0]+Math.floor(Math.random()*(M.burst[1]-M.burst[0]+1));for(let k=0;k<n&&notes.length<22;k++)note()} /* a burst on every beat */
+  notes.forEach(n=>{n.t+=dt;n.vx*=1-.9*dt;n.vy=n.vy*(1-.9*dt)-6*dt;n.x+=n.vx*dt;n.y+=n.vy*dt;const f=n.t/n.life,op=f<.08?f/.08:Math.max(0,1-(f-.08)/.92),pop=n.pop?1+Math.max(0,.35-n.t)*1.4:1;
+   n.g.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${(n.rot+Math.sin(n.t*(n.pop?7:2.5)+n.ph)*n.wob).toFixed(1)}) scale(${(n.s*pop).toFixed(2)})`);n.g.setAttribute('opacity',op.toFixed(2));
    if(n.t>=n.life){n.g.remove();n.dead=1}});
-  rings.forEach(r=>{r.t+=dt;const rr=6+r.t*70,op=Math.max(0,.7-r.t*1.4);
+  rings.forEach(r=>{r.t+=dt;const rr=6+r.t*70,op=Math.max(0,r.k*(.9-r.t*1.8));
    r.p.setAttribute('d',`M${(SX-rr*Math.cos(.55)).toFixed(1)} ${(SY-rr*Math.sin(.55)).toFixed(1)} A${rr.toFixed(1)} ${rr.toFixed(1)} 0 0 0 ${(SX-rr*Math.cos(.55)).toFixed(1)} ${(SY+rr*Math.sin(.55)).toFixed(1)}`);
    r.p.setAttribute('stroke-width',(2.4-r.t*2).toFixed(2));r.p.setAttribute('opacity',op.toFixed(2));if(op<=0){r.p.remove();r.dead=1}});
   notes=notes.filter(n=>!n.dead);rings=rings.filter(r=>!r.dead);requestAnimationFrame(frame)}
