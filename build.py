@@ -368,15 +368,45 @@ parks = f"""<div class="parks">
 <article class="park"><h3>New Polzeath car park</h3><p class="small mut">At the north end of the village</p>
 <p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
 </div>"""
+# Bus 96 winter timetable (Transport for Cornwall, from 9 December 2026). Checked 20 December 2026.
+BUS96 = {"from": "2026-12-09", "checked": "December 2026", "stale_after": "2027-03-31",
+         "to_wadebridge": ["07:51", "09:26", "10:50", "12:52", "14:16", "16:01", "17:20", "19:01"],  # Polzeath Beach, Mon–Fri
+         "from_wadebridge": ["09:46", "12:04", "14:04", "15:44", "18:16"]}  # arrive Polzeath Beach, Mon–Fri
+LAST_OUT = BUS96["to_wadebridge"][-1]
+bus_stale = TODAY > BUS96["stale_after"]
+bus_html = (f'<div class="parks"><article class="park"><h3>Last bus</h3>'
+    + ('<p><strong>Times may have changed for spring and summer.</strong> Check the live timetable below before you rely on these.</p>' if bus_stale else '')
+    + f'<p><strong>Last bus out of Polzeath:</strong> {BUS96["to_wadebridge"][-1]} from the beach stop, to Rock, St Minver and Wadebridge (Monday to Saturday).</p>'
+    f'<p><strong>Last bus into Polzeath:</strong> arrives about {BUS96["from_wadebridge"][-1]}, leaving Wadebridge bus station at 17:45.</p>'
+    '<p><strong>No buses on Sundays</strong> in winter.</p>'
+    '<p class="small mut">Service 96, winter timetable from 9 December 2026; Saturday times are similar. Christmas and New Year times differ.</p></article>'
+    '<article class="park"><h3>All buses from Polzeath beach</h3>'
+    f'<p><strong>To Rock and Wadebridge:</strong> {", ".join(BUS96["to_wadebridge"])}</p>'
+    f'<p><strong>Arriving from Wadebridge and Rock:</strong> {", ".join(BUS96["from_wadebridge"])}</p>'
+    '<p class="small mut">Monday to Friday. Most buses carry on to Port Isaac. Live times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a> or the Transport for Cornwall app.</p></article></div>')
+TAXIS = [  # (name, base, phone, note, source label, source url). Firms that say they cover Polzeath and Rock.
+ ("Mid Cornwall Taxis", "Padstow", "07785 233777", "Family-run, 24 hours; covers Padstow, Wadebridge, Polzeath and Rock.", "Cornish Secrets directory", "https://directory.cornishsecrets.co.uk/listing/mid-cornwall-taxis-bodmin-parkway-cornwall-airport-2/"),
+ ("Petroc Cabs", "St Merryn, near Padstow", "07522 054129", "Family-run; local trips and airport runs.", "Cornish Secrets directory", "https://directory.cornishsecrets.co.uk/listing/petroc-cabs/"),
+ ("North Coast Taxis", "North Cornwall", "07399 802821", "24-hour service across Padstow, Wadebridge and Newquay.", "Cornish Secrets directory", "https://directory.cornishsecrets.co.uk/listing/north-coast-taxis/"),
+ ("Parnells Taxis", "Bodmin and Wadebridge", "01208 75000", "Has wheelchair-accessible vehicles.", "Cornwall Council licensing list", "https://www.cornwall.gov.uk/business-trading-and-licences/licences-and-street-trading/licenses-for-taxis-and-private-hire/wheelchair-accessible-hackney-carriage-and-private-hire-vehicles/"),
+]
+taxi_html = ('<div class="parks">' + "".join(
+    f'<article class="park"><h3>{e(n)}</h3><p class="small mut">Based in {e(b)}</p><p><a href="tel:{e(ph.replace(" ", ""))}"><strong>{e(ph)}</strong></a></p><p>{e(nt)}</p><p class="small mut">Listed in: <a href="{e(u)}">{e(sl)}</a></p></article>'
+    for n, b, ph, nt, sl, u in TAXIS) + '</div>'
+    '<p style="margin-top:14px"><strong>Book ahead,</strong> especially for late nights, Fridays and Saturdays, and all of summer. Cars usually come from Wadebridge, Padstow or further away, so book your ride home before you go out.</p>'
+    '<p class="small mut">Taxis are listed here for convenience; Polzeath today isn’t connected with any of them. Details checked December 2026. Run a taxi firm that covers Polzeath, or spotted a wrong number? Let us know.</p>')
 gq = [("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs between Wadebridge and Camelford via Rock, Polzeath and Port Isaac, stopping opposite the beach.", "Go Cornwall Bus service 96 runs Wadebridge–Camelford via Rock, Polzeath and Port Isaac."),
-      ("How do I get to Padstow from Polzeath?", "Walk or drive to Rock and take the Black Tor passenger ferry across the Camel Estuary.", "Go to Rock and take the passenger ferry across the estuary."),
+      ("What time is the last bus from Polzeath?", f"In winter (from 9 December 2026), the last 96 bus leaves Polzeath beach for Rock and Wadebridge at {BUS96['to_wadebridge'][-1]}, Monday to Saturday. There are no buses on Sundays in winter, and times change in spring.", f"Winter: {BUS96['to_wadebridge'][-1]} Monday to Saturday; no Sunday buses."),
+      ("How do I get to Padstow from Polzeath?", "Walk or drive to Rock and take the Black Tor passenger ferry across the Camel Estuary. It runs in the daytime only, and the last crossing is earlier in winter. In past summers an evening water taxi has run between Rock and Padstow after the ferry stops; check locally before relying on it.", "Go to Rock and take the passenger ferry across the estuary."),
       ("What is the nearest railway station?", "Bodmin Parkway, on the main line from London Paddington, about 17 miles away.", "Bodmin Parkway, about 17 miles away.")]
 fh, fs = faq(gq)
 park_schema = [{"@type": "ParkingFacility", "name": "Polzeath Beach car park", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressCountry": "GB"}, "openingHours": "Mo-Su 00:00-23:59", "url": "https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/"}]
-pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Where to park in Polzeath: the beach car park (prices, JustPark code 8231 and tide warning), Tristram car park and New Polzeath car park, plus the 96 bus and the Padstow ferry.",
-    phead("Parking and getting here", "Three car parks, a bus and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
+pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Getting to and from Polzeath: car parks and prices, the 96 bus and the last bus home, local taxi numbers, and the Padstow ferry.",
+    phead("Parking and getting here", "Three car parks, the 96 bus, taxis and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
     f'<section><div class="w"><h2>Where to park</h2>{parks}<p class="small mut" style="margin-top:14px">To see how busy the beach is before you set off, check the <a href="/#cam">live beach webcam</a>. Please don’t park on verges or in passing places.</p></div></section>'
-    f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
+    f'<section class="sandband"><div class="w"><h2>Buses</h2>{bus_html}</div></section>'
+    f'<section><div class="w"><h2>Taxis</h2>{taxi_html}</div></section>'
+    f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
