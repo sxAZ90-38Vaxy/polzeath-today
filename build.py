@@ -66,7 +66,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 </main>
 <footer><div class="w">
 <nav aria-label="All pages">{foot}</nav>
-<p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}.</p>
+<p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}. <a href="/about/#disclaimer">Disclaimer</a>.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>window.SITE_DATA={data};window.CARPARK={json.dumps(CARPARK)};</script>
@@ -380,7 +380,7 @@ season_rows = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in RNL
 defib_html = "".join(f"<p><strong>{e(pl)}:</strong> " + "; ".join(e(x) for x in xs) + "</p>" for pl, xs in DEFIBS)
 pages["lifeguards"] = page("lifeguards", "Polzeath beach safety, lifeguards and emergencies", "Polzeath beach safety: what to do in an emergency, lifeguard dates, beach flags, rip currents, Float to Live, tides and cliffs, weever fish, defibrillators and the nearest minor injuries unit and A&E.",
     phead("Beach safety", "What to do in an emergency, and how to stay safe in the sea, on the rocks and on the cliffs.") +
-    '<section><div class="w"><div class="sos"><h2>In an emergency, call 999 or 112</h2>'
+    '<section><div class="w"><p class="small mut" style="margin:0 0 14px">This page is general guidance, not a substitute for lifeguards, the Coastguard or medical advice. Conditions change quickly. In an emergency, call 999 or 112. <a href="/about/#disclaimer">Disclaimer</a>.</p><div class="sos"><h2>In an emergency, call 999 or 112</h2>'
     '<p><strong>Ask for the Coastguard</strong> if someone is in trouble in the sea, cut off by the tide or stuck on the cliffs. <strong>Ask for an ambulance</strong> for injuries or someone collapsed on the beach.</p>'
     '<p><strong>Tell them where you are:</strong> Polzeath beach, near Wadebridge, Cornwall. The beach is at 50.5739, -4.9151. <button type="button" class="btn sosloc" id="sosLoc">Show my exact location</button> <span id="sosOut" class="sosout"></span></p>'
     '<p><strong>In season, tell a lifeguard:</strong> the hut is at the back of the beach on the village side, by the car park.</p><p><strong>Don’t go in after someone.</strong> Call for help, shout to them to float on their back, and throw them anything that floats.</p>'
@@ -578,7 +578,11 @@ pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an
     phead("About this site", "An independent guide to Polzeath, made by people who love the village.") +
     '<section><div class="w prose"><h2>What it is</h2><p>Polzeath today brings together the practical things people ask about the village in one place: tides, weather, beach rules, safety, parking, events and news. It is independent and not run by any council, business or tourism body.</p>'
     '<h2>How it stays current</h2><p>Every morning the site collects the Met Office forecast and any warnings for Polzeath, the day’s tide predictions for Padstow, and new events and news from public sources such as the parish councils, the National Trust, the RNLI and local groups. Each item links to where it came from. Sunrise, sunset, the moon and whether dogs are allowed right now are worked out live in your browser.</p>'
-    '<h2>Accuracy</h2><p>Information is checked against its source, but things change: always follow lifeguards’ advice and official signs on the beach, and check opening times and event details with the organiser.</p></div></section>')
+    '<h2 id="disclaimer">Disclaimer</h2><p>Polzeath today is an independent guide, provided free for general information. We gather it from public sources and check it, but it may be incomplete, out of date or wrong. Weather forecasts, tide predictions, surf ratings and bus times are predictions, not guarantees.</p>'
+    '<p>Nothing on this site is professional safety, medical or travel advice. Always follow lifeguards, beach signs, the Coastguard and the emergency services, and use your own judgement in and around the sea, on the rocks and on the cliffs.</p>'
+    '<p>Taxis, events, businesses and other listings are included for convenience and are not endorsements. We’re not connected with any of them, so please check details with them directly. Links to other websites are provided for information, and we’re not responsible for their content.</p>'
+    '<p>To the extent the law allows, we can’t accept responsibility for any loss, injury or damage arising from use of this site.</p>'
+    '<p>Spotted something wrong? <a href="/have-your-say/?about=correction">Tell us</a> and we’ll fix it.</p></div></section>')
 
 # ---------- write ----------
 for slug, htm in pages.items():
