@@ -249,6 +249,33 @@ def alerts_html():
     a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
     return "".join(f'<div class="tile alert" style="margin-top:14px"><small>Warning today</small><span>{e(x["text"])}</span></div>' for x in a)
 
+# Gigs and nights out: evening events (start 17:00 or later) and anything at a music/night venue.
+NIGHT_VENUES = ["Surfside", "Oystercatcher", "Pityme Inn", "Mariners", "Rock Inn"]
+def _hour(t):
+    t = (t or "").strip()
+    return int(t[:2]) if len(t) >= 5 and t[:2].isdigit() and t[2] == ":" else None
+def is_night(x):
+    h = _hour(x.get("time"))
+    if h is not None: return h >= 17
+    low = (x.get("title", "") + " " + x.get("time", "")).lower()
+    if any(w in low for w in ("lunch", "swim", "clean", "run", "trail", "breakfast")): return False
+    return any(v.lower() in x.get("where", "").lower() for v in NIGHT_VENUES)
+def nights_html(days=14):
+    end = (day(TODAY) + datetime.timedelta(days=days)).isoformat()
+    ev = sorted([x for x in D["events"] if TODAY <= x["date"] <= end and is_night(x)], key=lambda x: (x["date"], x.get("time", "")))
+    tonight = [x for x in ev if x["date"] == TODAY]
+    later = [x for x in ev if x["date"] > TODAY]
+    def line(x, show_day=True):
+        when = (nice(x["date"], "%a %-d %b") + " · " if show_day else "") + (x.get("time") if _hour(x.get("time")) is not None else "time: see listing")
+        link = f' <a href="{e(x["url"])}">Details</a>' if x.get("url") else ""
+        return f'<li><b>{e(x["title"])}</b> <span class="mut">{e(when)} · {e(x.get("where", ""))}</span>{link}</li>'
+    if tonight:
+        top = '<div class="tonight"><small>Tonight</small>' + "<ul>" + "".join(line(x, False) for x in tonight) + "</ul></div>"
+    else:
+        top = '<div class="tonight quiet"><small>Tonight</small><p>Nothing listed for tonight.' + (f' Next up: <b>{e(later[0]["title"])}</b>, {e(nice(later[0]["date"], "%A"))}.' if later else "") + "</p></div>"
+    rest = ("<h3>Coming up</h3><ul class=\"nights\">" + "".join(line(x) for x in later) + "</ul>") if later else ""
+    return top + rest + '<p class="small mut">Playing a gig, running a quiz or throwing a beach party? <a href="/have-your-say/?about=event">Tell us</a> and we’ll list it.</p>'
+
 # ---------- pages ----------
 pages = {}
 
@@ -270,7 +297,7 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 <section class="sandband"><div class="w"><p class="cpLive" hidden></p><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
 <section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
-<section><div class="w"><h2>What’s on</h2>{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
+<section><div class="w"><h2>What’s on</h2>{nights_html(3).split("<h3>")[0]}{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
 <section class="sandband"><div class="w"><h2>Village news</h2>{news_list(5)}<p><a href="/news/">All news</a></p></div></section>
 <section><div class="w"><h2>Plan your visit</h2><div class="grid">{"".join(f'<a class="card" href="/{s}/"><h3>{t}</h3><p>{d}</p></a>' for s, t, d in cards)}</div></div></section>"""
 site_schema = [{"@type": "WebSite", "@id": SITE + "/#site", "name": NAME, "url": SITE + "/", "inLanguage": "en-GB",
@@ -313,7 +340,7 @@ pages["tides"] = page("tides", "Polzeath tide times today", "Polzeath tide times
 # What's on
 eh, es = events_list()
 pages["whats-on"] = page("whats-on", "What’s on in Polzeath", "Events in and around Polzeath, Cornwall: National Trust Pentire, beach cleans, rock pool rambles, festive swims and more. Updated daily.",
-    phead("What’s on in Polzeath", "Upcoming events in Polzeath and close by. Past events drop off automatically; follow each link for full details and booking.") + f'<section><div class="w">{eh}</div></section>', es)
+    phead("What’s on in Polzeath", "Upcoming events in Polzeath and close by. Past events drop off automatically; follow each link for full details and booking.") + f'<section class="sandband"><div class="w"><h2>Gigs and nights out</h2>{nights_html()}</div></section><section><div class="w"><h2>All events</h2>{eh}</div></section>', es)
 
 # News
 pages["news"] = page("news", "Polzeath news", "Recent news about Polzeath, Cornwall from the parish councils, RNLI, National Trust, Met Office and local press, with links to each source.",
