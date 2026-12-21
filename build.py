@@ -185,9 +185,9 @@ EAT = [
 ORGS = [
  ("St Minver Highlands Parish Council", "https://stminverhighlands-pc.gov.uk/", "The parish council for Polzeath: meetings, planning applications, and the beach ranger service."),
  ("St Minver Lowlands Parish Council", "https://www.stminverlowlands-pc.gov.uk/", "Covers Rock and Trebetherick next door."),
- ("Polzeath Marine Conservation Group", "https://directory.cornishsecrets.co.uk/listing/polzeath-marine-conservation-group/", "Volunteers who run the Marine Centre opposite the beach car park, with rock pool rambles, beach cleans and wildlife recording."),
+ ("Polzeath Marine Conservation Group", "https://www.polzeathmarineconservation.com/", "Volunteers who run the Marine Centre opposite the beach car park, with rock pool rambles, beach cleans and wildlife recording."),
  ("Polzeath Surf Life Saving Club", "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1044042/full-print", "Lifesaving training and competition on the beach for ages 8 and over."),
- ("Polzeath Village CIC", "https://www.polzeathvillage.co.uk/", "Community interest company set up to safeguard the future of the beach and surrounding natural spaces, working alongside the Polzeath Beach Management Group."),
+ ("Polzeath Village CIC", "https://www.facebook.com/p/Polzeath-Village-CIC-61579353813912/", "Community interest company helping to preserve the future of Polzeath, working alongside the Polzeath Beach Management Group. Holds drop-in events on village plans such as Coronation Gardens; news on their Facebook page."),
  ("St Minver Link", "https://www.stminverlink.org/", "Volunteer-run community magazine for the parishes east of the Camel Estuary, with local news and events; £2 in local shops."),
  ("RNLI lifeguards at Polzeath", "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach", "Seasonal beach lifeguards; Rock RNLI lifeboat station covers the estuary."),
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
