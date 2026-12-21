@@ -322,7 +322,7 @@ sq = [("Which way does Polzeath face?", "Hayle Bay faces north-west into the Atl
       ("Where can I learn?", "Polzeath has three surf schools: George’s Surf School (which specialises in private coaching), Surf’s Up Surf School and Wavehunters. Busty Moo’s Magic Surf Hire and Wavehunters hire out boards and wetsuits by the beach. See Surf schools and hire above.", "George’s, Surf’s Up and Wavehunters; hire from Busty Moo’s and Wavehunters.")]
 fh, fs = faq(sq)
 pages["surf"] = page("surf", "Polzeath surf forecast, bellyboarding and swimming", "Polzeath surf forecast: swell, wind and sea temperature for the next three days, updated hourly, with a verdict for surfers and for swimmers and bellyboarders. Surf schools and hire.",
-    phead("Surf, bellyboard &amp; swim", "Waves, wind and sea temperature for Hayle Bay, updated every hour, with a quick verdict for surfers and for swimmers and bellyboarders.") +
+    phead("Surf, bellyboard & swim", "Waves, wind and sea temperature for Hayle Bay, updated every hour, with a quick verdict for surfers and for swimmers and bellyboarders.") +
     '<section><div class="w"><h2>Live beach webcam</h2>' + CAM + '</div></section>'
     '<section class="sandband"><div class="w"><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div></div></section>'
     '<section><div class="w"><h2>Next three days</h2><div id="surfDays"><p class="mut">Loading…</p></div>'
