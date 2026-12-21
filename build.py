@@ -192,6 +192,12 @@ ORGS = [
  ("RNLI lifeguards at Polzeath", "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach", "Seasonal beach lifeguards; Rock RNLI lifeboat station covers the estuary."),
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
 ]
+SURF_HIRE = [
+ ("Wavehunters", "https://www.wavehunters.co.uk/", "Surf school and hire on Polzeath beach since 2002: group and private lessons, kids' sessions, stand-up paddleboarding, and board and wetsuit hire."),
+ ("Surf's Up Surf School", "https://www.surfsupsurfschool.com/", "Family-run school that has taught on Polzeath beach since 1995, from first lessons to video coaching, with a local kids' Boardriders club."),
+ ("George's Surf School", "https://www.georgessurfschool.com/", "Private lessons, small-group coaching and immersive courses, plus ladies' and gentlemen's surf clubs. Meets opposite the beach car park, below the Tubestation."),
+ ("Busty Moo's Magic Surf Hire", "https://www.google.com/maps/search/?api=1&query=Busty+Moo%27s+Magic+Surf+Hire+Polzeath", "Board and wetsuit hire on the beach, by the main car park."),
+]
 HISTORY = [
  ("About 10,000 years ago", "As the last ice age ended, rising seas flooded the valley of the River Camel and formed today’s estuary. A forest that later grew at Daymer Bay was drowned and buried in sand; its stumps still appear after big storms."),
  ("Bronze Age", "People raised burial mounds on the hills above the village, including Tinners Hill."),
@@ -322,6 +328,8 @@ pages["surf"] = page("surf", "Polzeath surf forecast", "Polzeath surf forecast: 
     '<section><div class="w"><h2>Next three days</h2><div id="surfDays"><p class="mut">Loading…</p></div>'
     '<p class="small mut">Wave and swell figures are modelled for open water just off Polzeath; waves on the beach are often smaller, and the tide changes how the bay breaks. '
     'Forecast data: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), based on national weather service models. Always check conditions and lifeguard advice before going in.</p></div></section>'
+    '<section><div class="w"><h2>Surf schools and hire</h2><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in SURF_HIRE) + '</div>'
+    '<p class="small mut">New to surfing? Have a lesson first, and in season stay between the black and white flags. Run a surf school or hire business here and not listed? <a href="/have-your-say/?about=taxi">Tell us</a>.</p></div></section>'
     f'<section class="sandband"><div class="w prose"><h2>Surfing at Polzeath</h2>{fh}</div></section>', [fs])
 
 # Weather
