@@ -394,9 +394,9 @@ lq = [("When are lifeguards on Polzeath beach?", f"RNLI lifeguards patrol from {
       ("Who do I call in an emergency?", "Call 999 or 112. Ask for the Coastguard for anyone in the sea, cut off by the tide or stuck on cliffs; ask for an ambulance for injuries on the beach.", "999 or 112: Coastguard for the sea, tides and cliffs; ambulance for injuries."),
       ("Where is the nearest defibrillator?", "On the side wall of Fusion, the village shop and Post Office, with others at Tristram car park and Southwinds campsite. If someone collapses, call 999 first: they will tell you the nearest one and give you the code to open it.", "On the side of Fusion, the village Post Office; 999 will give you the cabinet code.")]
 fh, fs = faq(lq)
-flags = [("linear-gradient(#e33 50%,#fd0 50%)", "Red and yellow: the zone for swimmers and bellyboarders. Swim and bellyboard between these flags."),
-         ("conic-gradient(#fff 0 25%,#111 0 50%,#fff 0 75%,#111 0)", "Black and white chequered: the zone for surfboards, kayaks and other craft. Never swim or bellyboard here."),
-         ("#e33", "Red: danger. Never go in the water."), ("#f80", "Orange windsock: on some beaches, lifeguards fly this when offshore winds make inflatables unsafe. At Polzeath, check with the lifeguards before using inflatables on an offshore wind.")]
+flags = [("linear-gradient(#e33 50%,#fd0 50%)", "Red and yellow: the lifeguard-patrolled zone for swimming and bodyboarding (bellyboarding), and the safest place to do both."),
+         ("conic-gradient(#fff 0 25%,#111 0 50%,#fff 0 75%,#111 0)", "Black and white chequered: the zone for surfboards, stand-up paddleboards, kayaks and other non-powered craft, and where kitesurfers and windsurfers launch and land. Never swim or bodyboard here."),
+         ("#e33", "Red: danger. Never go in the water."), ("#f80", "Orange windsock: offshore or strong wind. Never use inflatables while it’s flying, and on any offshore day leave them on the sand.")]
 season_rows = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in RNLI_SEASON["rows"])
 defib_html = "".join(f"<p><strong>{e(pl)}:</strong> " + "; ".join(e(x) for x in xs) + "</p>" for pl, xs in DEFIBS)
 pages["lifeguards"] = page("lifeguards", "Polzeath beach safety, lifeguards and emergencies", "Polzeath beach safety: what to do in an emergency, lifeguard dates, beach flags, rip currents, Float to Live, tides and cliffs, weever fish, defibrillators and the nearest minor injuries unit and A&E.",
@@ -410,10 +410,10 @@ pages["lifeguards"] = page("lifeguards", "Polzeath beach safety, lifeguards and 
     f'<section class="sandband"><div class="w"><div class="cols"><div><h2>Lifeguards</h2>{fh}</div>'
     f'<div><h2>Lifeguard season</h2><p>RNLI lifeguards patrol from {RNLI_SEASON["hours"]}. Last season ({RNLI_SEASON["year"]}):</p><table class="tbl">{season_rows}</table>'
     '<p class="small mut">Dates for the coming season are published by the RNLI in spring and can change at short notice. <strong>No flags means no lifeguards.</strong></p>'
-    '<h2>Read the flags</h2><div class="flags">' + "".join(f'<div class="flag"><i style="background:{b}"></i><span>{t}</span></div>' for b, t in flags) + '</div><p class="small mut">When lifeguards are on duty they watch the whole beach, surf zone included. The flags just keep swimmers and boards apart.</p></div></div></div></section>'
+    '<h2>Read the flags</h2><div class="flags">' + "".join(f'<div class="flag"><i style="background:{b}"></i><span>{t}</span></div>' for b, t in flags) + '</div><p class="small mut">Flag meanings from the <a href="https://rnli.org/water-safety/beach-safety/flags-and-signs">RNLI</a>. If you’re not sure, ask a lifeguard.</p></div></div></div></section>'
     '<section><div class="w prose"><h2>Swimming at Polzeath</h2>'
     '<p>Polzeath is a popular swimming and bellyboarding beach, especially in summer. A few things to know:</p>'
-    '<ul><li><strong>Swim between the red and yellow flags</strong> when lifeguards are on duty. The lifeguards watch the whole beach, but that’s the zone set aside for swimmers and bellyboarders. Never swim between the black and white chequered flags: that zone is for surfboards.</li>'
+    '<ul><li><strong>Swim between the red and yellow flags</strong> when lifeguards are on duty. The RNLI describes this as the lifeguard-patrolled zone and the safest place to swim and bodyboard. Never swim or bodyboard between the black and white chequered flags: that zone is for surfboards and other craft.</li>'
     '<li><strong>No flags means no lifeguards</strong>: outside the season dates above, and outside 10am to 6pm. Don’t swim alone then.</li>'
     '<li><strong>The sea is cold all year</strong>: <span id="seaTemp">see the Surf page for today’s temperature</span>. Get in slowly to avoid cold water shock, and a wetsuit helps.</li>'
     '<li><strong>Check the verdict:</strong> the <a href="/surf/">Surf page</a> has a quick “Swimming &amp; bellyboarding” guide from today’s waves and wind.</li></ul></div></section>'
