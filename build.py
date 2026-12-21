@@ -196,7 +196,7 @@ SURF_HIRE = [
  ("Wavehunters", "https://www.wavehunters.co.uk/surf-lessons-cornwall/", "Surf school on Polzeath beach since 2002: group and private surf lessons for all ages and abilities, kids' sessions and stand-up paddleboarding, plus board and wetsuit hire."),
  ("Surf's Up Surf School", "https://www.surfsupsurfschool.com/", "Family-run school that has taught on Polzeath beach since 1995, from first lessons to video coaching, with a local kids' Boardriders club."),
  ("George's Surf School", "https://www.georgessurfschool.com/", "Private lessons, small-group coaching and immersive courses, plus ladies' and gentlemen's surf clubs. Meets opposite the beach car park, below the Tubestation."),
- ("Busty Moo's Magic Surf Hire", "https://www.google.com/maps/search/?api=1&query=Busty+Moo%27s+Magic+Surf+Hire+Polzeath", "Board and wetsuit hire on the beach, by the main car park."),
+ ("Busty Moo's Magic Surf Hire", "https://www.google.com/maps/search/?api=1&query=Busty+Moo%27s+Magic+Surf+Hire+Polzeath", "Board and wetsuit hire at the entrance to the beach car park, at the end of the shared drive to the Galleon and Polzeath House."),
 ]
 HISTORY = [
  ("About 10,000 years ago", "As the last ice age ended, rising seas flooded the valley of the River Camel and formed today’s estuary. A forest that later grew at Daymer Bay was drowned and buried in sand; its stumps still appear after big storms."),
