@@ -193,7 +193,7 @@ ORGS = [
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
 ]
 SURF_HIRE = [
- ("Wavehunters", "https://www.wavehunters.co.uk/", "Surf school and hire on Polzeath beach since 2002: group and private lessons, kids' sessions, stand-up paddleboarding, and board and wetsuit hire."),
+ ("Wavehunters", "https://www.wavehunters.co.uk/surf-lessons-cornwall/", "Surf school on Polzeath beach since 2002: group and private surf lessons for all ages and abilities, kids' sessions and stand-up paddleboarding, plus board and wetsuit hire."),
  ("Surf's Up Surf School", "https://www.surfsupsurfschool.com/", "Family-run school that has taught on Polzeath beach since 1995, from first lessons to video coaching, with a local kids' Boardriders club."),
  ("George's Surf School", "https://www.georgessurfschool.com/", "Private lessons, small-group coaching and immersive courses, plus ladies' and gentlemen's surf clubs. Meets opposite the beach car park, below the Tubestation."),
  ("Busty Moo's Magic Surf Hire", "https://www.google.com/maps/search/?api=1&query=Busty+Moo%27s+Magic+Surf+Hire+Polzeath", "Board and wetsuit hire on the beach, by the main car park."),
