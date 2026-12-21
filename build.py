@@ -319,7 +319,7 @@ pages[""] = page("", "Polzeath today: tides, weather, beach rules and what’s o
 sq = [("Which way does Polzeath face?", "Hayle Bay faces west-north-west into the Atlantic, so it picks up most westerly and north-westerly swells.", "West-north-west, so it picks up most westerly and north-westerly swells."),
       ("What wind is offshore at Polzeath?", "Winds from the east and south-east blow offshore here and tidy the waves up. Westerly winds blow onshore and make the surf choppy. Offshore wind also carries inflatables and boards out to sea, so take care.", "East and south-east winds are offshore; westerlies are onshore."),
       ("Where should I surf?", "In season, surf in the zone between the black and white chequered flags, away from swimmers. Out of season there are no lifeguards, so never surf alone and stay out of the water when there is a beach safety warning.", "Between the black and white chequered flags in season; never alone out of season."),
-      ("Where can I learn?", "Polzeath has three surf schools: Wavehunters, Surf’s Up Surf School and George’s Surf School, which specialises in private coaching. Wavehunters and Busty Moo’s Magic Surf Hire hire out boards and wetsuits by the beach. See Surf schools and hire above.", "Wavehunters, Surf’s Up and George’s Surf School; hire from Wavehunters and Busty Moo’s.")]
+      ("Where can I learn?", "Polzeath has three surf schools: George’s Surf School (which specialises in private coaching), Surf’s Up Surf School and Wavehunters. Busty Moo’s Magic Surf Hire and Wavehunters hire out boards and wetsuits by the beach. See Surf schools and hire above.", "George’s, Surf’s Up and Wavehunters; hire from Busty Moo’s and Wavehunters.")]
 fh, fs = faq(sq)
 pages["surf"] = page("surf", "Polzeath surf forecast", "Polzeath surf forecast: swell height, period and direction, wind and whether it is offshore, and sea temperature for the next three days, updated hourly.",
     phead("Polzeath surf forecast", "Swell, wind and sea temperature for Hayle Bay, updated every hour from open marine forecast data.") +
@@ -328,7 +328,7 @@ pages["surf"] = page("surf", "Polzeath surf forecast", "Polzeath surf forecast: 
     '<section><div class="w"><h2>Next three days</h2><div id="surfDays"><p class="mut">Loading…</p></div>'
     '<p class="small mut">Wave and swell figures are modelled for open water just off Polzeath; waves on the beach are often smaller, and the tide changes how the bay breaks. '
     'Forecast data: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), based on national weather service models. Always check conditions and lifeguard advice before going in.</p></div></section>'
-    '<section><div class="w"><h2>Surf schools and hire</h2><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in SURF_HIRE) + '</div>'
+    '<section><div class="w"><h2>Surf schools and hire</h2><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in sorted(SURF_HIRE, key=lambda x: x[0].lower())) + '</div>'
     '<p class="small mut">New to surfing? Have a lesson first, and in season stay between the black and white flags. Run a surf school or hire business here and not listed? <a href="/have-your-say/?about=taxi">Tell us</a>.</p></div></section>'
     f'<section class="sandband"><div class="w prose"><h2>Surfing at Polzeath</h2>{fh}</div></section>', [fs])
 
