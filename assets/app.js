@@ -1,6 +1,6 @@
 /* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
 {
-/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, beach cleaners, family, Surfside music notes, birds) */
+/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, beach cleaners, family, bellyboarders, Surfside music notes, birds) */
 const DEMO=/[?&]demo\b/.test(location.search);
 if(DEMO){const _D=Date,o=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new _D()).reduce((m,p)=>(m[p.type]=p.value,m),{});
  const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,12,0),shift=noonUTC-_D.now();
@@ -97,7 +97,7 @@ function run(){scene();tiles();dogLine();tideNow()}
 prune();run();setInterval(run,60000);
 
 /* surf: live from Open-Meteo (marine + wind), fetched in the visitor's browser */
-const OFFSHORE=110; /* wind FROM ~110° blows offshore at Hayle Bay (beach faces ~290°) */
+const OFFSHORE=130; /* wind FROM ~130° (SE) blows offshore at Hayle Bay (beach faces NW, ~310°); the real offshore direction shifts a little with the tide */
 const cmp=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((d%360)+360)%360/22.5)%16];
 const ft=m=>Math.round(m*3.28);
 function windKind(dir){const diff=Math.abs(((dir-OFFSHORE+540)%360)-180);return diff<=45?['Offshore','off']:diff<=90?['Cross-offshore','off']:diff<=135?['Cross-onshore','cross']:['Onshore','on']}
@@ -114,6 +114,15 @@ function rateSurf(h,per,ws,g,dir){
   lines=per>=11?'clean, long-period swell':per>=8?'OK swell':'short, bumpy swell';
  const why=`Waves ${size}, ${wind}, ${lines}.`;
  return s>=7?{s,v:'Yes, get in!',c:'yes',why}:s>=5?{s,v:'Worth a go',c:'ok',why}:s>=3?{s,v:'Maybe. A bit messy',c:'meh',why}:{s,v:'Probably not',c:'no',why};
+}
+/* "Swimming & bellyboarding": the same forecast read for people in the shallows, who want small, gentle waves and no offshore wind. */
+function rateSwim(h,ws,g,dir){
+ if(h==null)return null;const [wk]=windKind(dir),off=wk==='Offshore'||wk==='Cross-offshore';
+ if(h>2.2||g>38)return {v:'Stay out',c:'no',why:'Too big and powerful for swimming or bellyboarding. Watch from the sand.'};
+ if(off&&ws>=12)return {v:'Take care',c:'meh',why:'Offshore wind can carry swimmers, bellyboards and inflatables out to sea. Stay in your depth and leave inflatables on the sand.'};
+ if(h>1.4)return {v:'Take care',c:'meh',why:'Big surf with a strong pull. Bellyboard in the shallows only; swimming for confident swimmers only.'};
+ if(h<0.5)return {v:'Good for a swim',c:'yes',why:'Calm and small: nice for a swim or a splash. Not much for bellyboarding.'+(ws>18?' Windy, though.':'')};
+ return {v:'Great for bellyboarding',c:'yes',why:'Small to medium waves: fun in the white water on a bellyboard. Swimmers, stay in your depth.'+(wk==='Onshore'&&ws>18?' Windy and choppy, though.':'')};
 }
 const arrow=(dir,cls)=>`<svg class="arrow ${cls}" viewBox="0 0 16 16" style="transform:rotate(${dir+180}deg)" aria-hidden="true"><path d="M8 1 L13 13 L8 10 L3 13Z" fill="currentColor"/></svg>`;
 async function surf(){
@@ -135,8 +144,10 @@ async function surf(){
    if(r&&r.s>=0&&(!best||r.s>best.r.s))best={t,at,r}});
   const dark=sunAlt(new Date())<0;
   const bestTxt=best?`Best in the next two days: <b>${best.t.slice(0,10)===key.slice(0,10)?'today':best.t.slice(0,10)===new Date(Date.parse(key.slice(0,10)+'T12:00Z')+86400000).toISOString().slice(0,10)?'tomorrow':best.at.toLocaleDateString('en-GB',{weekday:'long',timeZone:'Europe/London'})} at ${best.t.slice(11,16)}</b> (${esc(best.r.v.replace('. A bit messy',''))}).`:'';
-  const worth=R?`<div class="tile worth ${R.c}"><small>Worth going in?${dark?' (it’s dark now)':''}</small><strong>${esc(R.v)}</strong><span>${esc(R.why)} ${bestTxt}</span><span class="fine">A rough guide from the forecast, not a safety check. ${(+o.month>=5&&+o.month<=9)?'Surf between the black-and-white flags.':'No lifeguards out of season: never surf alone.'}</span></div>`:'';
-  now.innerHTML=worth+`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
+  const SW=rateSwim(H.wave_height[i],ws,g,wd);window.SWIM_OK=!!SW&&SW.c==='yes';window.dispatchEvent(new Event('swimok'));
+  const swim=SW?`<div class="tile worth ${SW.c}"><small>Swimming &amp; bellyboarding</small><strong>${esc(SW.v)}</strong><span>${esc(SW.why)}</span><span class="fine">${(+o.month>=5&&+o.month<=9)?'Swim and bellyboard between the red-and-yellow flags.':'No lifeguards out of season: never go in alone.'}${sst!=null?` Sea ${sst.toFixed(0)}°C.`:''}</span></div>`:'';
+  const worth=R?`<div class="tile worth ${R.c}"><small>Surfing: worth going in?${dark?' (it’s dark now)':''}</small><strong>${esc(R.v)}</strong><span>${esc(R.why)} ${bestTxt}</span><span class="fine">A rough guide from the forecast, not a safety check. ${(+o.month>=5&&+o.month<=9)?'Surf between the black and white chequered flags.':'No lifeguards out of season: never surf alone.'}</span></div>`:'';
+  now.innerHTML=worth+swim+`<div class="tile verdict"><small>Right now</small><strong>${esc(sizeWord(H.wave_height[i]))} · ${wk.toLowerCase()} wind</strong><span>Waves around ${H.wave_height[i].toFixed(1)} m (${ft(H.wave_height[i])} ft) offshore, swell every ${Math.round(per)} seconds from the ${cmp(sd)}.</span></div>`+
    [['Swell',`${sw.toFixed(1)} m · ${Math.round(per)} s`,`${ft(sw)} ft from ${cmp(sd)} (${Math.round(sd)}°)`],
     ['Wind',`${Math.round(ws)} mph ${cmp(wd)}`,`<span class="${wc}">${wk}</span>, gusts ${Math.round(g)} mph`],
     ['Sea temperature',sst!=null?`${sst.toFixed(1)}°C`:'–',sst<12?'5/4 mm wetsuit, boots and gloves':sst<15?'4/3 or 5/4 mm wetsuit':'3/2 or 4/3 mm wetsuit'],
@@ -417,5 +428,40 @@ carpark();setInterval(carpark,5*60000);
   if(want&&!running&&!notes.length){if(still){for(let k=0;k<4;k++){note();const n=notes[k];n.g.setAttribute('transform',`translate(${SX-14-k*16} ${SY-8-k*12}) scale(.65)`)}}else{running=true;last=0;requestAnimationFrame(frame)}}
   if(!want&&(running||notes.length))clear()}
  document.addEventListener('visibilitychange',update);setInterval(update,60000);setTimeout(update,window.SURF_DEMO?700:0);
+})();
+
+/* ---------- sea temperature on pages that show it (e.g. Beach safety) ---------- */
+(()=>{const el=$('seaTemp');if(!el)return;
+ fetch('https://marine-api.open-meteo.com/v1/marine?latitude=50.60&longitude=-4.98&current=sea_surface_temperature&timezone=Europe%2FLondon').then(r=>r.json()).then(m=>{const t=m.current&&m.current.sea_surface_temperature;if(t!=null)el.textContent=`about ${Math.round(t)}°C right now`}).catch(()=>{});
+})();
+
+/* ---------- bellyboarders in the shallows, on warm sunny days in summer when the sea is gentle ---------- */
+(()=>{const box=$('bellies');if(!box)return;
+ const NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+ const boards=['#ef5f7d','#ffd36b','#9fd8e6'],suits=['#1c2b3a','#3c6b4f','#7a5560'],skins=['#efd2b6','#c98e62','#8a5a3b'];
+ let kids=[],running=false,last=0;
+ function make(k){const g=document.createElementNS(NS,'g'),b=document.createElementNS(NS,'g');
+  b.innerHTML=`<path class="foam" d="M-22 2 Q-14 -3 -6 2 Q2 -3 10 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/>`+
+   `<rect x="-11" y="-2.6" width="20" height="4.2" rx="2.1" fill="${boards[k%3]}"/>`+
+   `<path d="M-9 -3.2 L5 -3.6" stroke="${suits[k%3]}" stroke-width="3.6" stroke-linecap="round"/>`+
+   `<g class="kick"><path d="M-9 -3 L-17 -2.4 M-9 -2.4 L-16.5 -0.6" stroke="${suits[k%3]}" stroke-width="1.8" stroke-linecap="round"/></g>`+
+   `<circle cx="8.2" cy="-5" r="2.7" fill="${skins[k%3]}"/><path d="M6 -2.8 L11 -1.4" stroke="${skins[k%3]}" stroke-width="1.4" stroke-linecap="round"/>`;
+  g.appendChild(b);box.appendChild(g);return {g,b,foam:b.querySelector('.foam'),x:rnd(560,840),p:rnd(0,1),ride:Math.random()<.5,dir:Math.random()<.5?1:-1,bob:rnd(0,6)}}
+ function draw(c){const edge=window.SEA_EDGE||330,y=edge-20+c.p*10+Math.sin(c.bob)*1.2;
+  c.g.setAttribute('transform',`translate(${c.x.toFixed(1)} ${y.toFixed(1)})`);c.b.setAttribute('transform',`scale(${c.dir} 1) rotate(${(-90+10*c.dir)*0+ (c.ride?-6:0)})`);
+  c.foam.setAttribute('opacity',c.ride?.9:0)}
+ function frame(ts){if(!running)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  kids.forEach(c=>{c.bob+=dt*2.2;
+   if(c.ride){c.p+=dt/3.2;if(c.p>=1){c.p=1;c.ride=false;c.wait=rnd(1,3)}}
+   else if(c.wait>0){c.wait-=dt}
+   else{c.p-=dt/7;if(c.p<=0){c.p=0;c.ride=true;c.x=Math.max(560,Math.min(840,c.x+rnd(-40,40)))}}
+   draw(c)});requestAnimationFrame(frame)}
+ function warm(){if(window.SURF_DEMO)return true;const o=ukParts(new Date());if(+o.month<5||+o.month>9)return false;
+  const d=((D.forecast&&D.forecast.days)||[]).find(x=>x.date===ukToday());return !!d&&((d.icon==='sun'&&d.max>=15)||(d.icon==='partcloud'&&d.max>=18))}
+ function update(){const t=new Date(),rs=riseSet(t),h=+ukParts(t).hour,
+   want=warm()&&(window.SWIM_OK||window.SURF_DEMO)&&rs.rise&&rs.set&&t>+rs.rise+3600000&&t<+rs.set-3600000&&h>=9&&!document.hidden;
+  if(want&&!kids.length){kids=[0,1,2].map(make);kids.forEach(draw);if(!still){running=true;last=0;requestAnimationFrame(frame)}}
+  if(!want&&kids.length){running=false;kids.forEach(c=>c.g.remove());kids=[]}}
+ addEventListener('swimok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);setTimeout(update,window.SURF_DEMO?700:0);
 })();
 }
