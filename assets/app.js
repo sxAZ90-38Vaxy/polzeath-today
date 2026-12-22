@@ -1,11 +1,11 @@
 /* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
 {
-/* Preview mode: add ?demo to the address to see the picture at midday with every animation (surfers, dog, beach cleaners, family, bellyboarders, Surfside music notes, birds) */
-const DEMO=/[?&]demo\b/.test(location.search);
+/* Preview mode: ?demo=night shows the picture at 10pm (fishing boat with its lights on). Add plain ?demo to see it at midday with every animation (fishing boat, surfers, dog, beach cleaners, family, bellyboarders, Surfside music notes, birds) */
+const DEMO=/[?&]demo\b/.test(location.search),DEMO_NIGHT=/[?&]demo=night\b/.test(location.search);
 if(DEMO){const _D=Date,o=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new _D()).reduce((m,p)=>(m[p.type]=p.value,m),{});
- const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,12,0),shift=noonUTC-_D.now();
+ const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,DEMO_NIGHT?22:12,0),shift=noonUTC-_D.now();
  window.Date=class extends _D{constructor(...a){super(...(a.length?a:[_D.now()+shift]))}static now(){return _D.now()+shift}};
- window.SURF_DEMO=true}
+ window.SURF_DEMO=!DEMO_NIGHT}
 const LAT=50.5737,LON=-4.9178,rad=Math.PI/180,$=id=>document.getElementById(id);
 const D=window.SITE_DATA||{};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -192,6 +192,45 @@ surf();setInterval(surf,30*60000);
  }
  tick();
  (function loop(){const t=new Date(),rs=riseSet(t),m=rs.rise?(t-rs.rise)/60000:999;setTimeout(()=>{tick();loop()},m>-10&&m<45?rnd(8000,16000):rnd(25000,55000))})();
+})();
+
+/* fishing boat: comes in from the left, stops to work, passes in front of Newland and goes out of sight behind Pentire (#boatClip hides it there).
+   By day it hauls crab pots; after sunset it runs its lights and stops to jig for squid. */
+(()=>{const box=$('boat');if(!box)return;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+ const START=-45,END=815,SPEED=17,STOP=15; /* picture units, units a second, seconds */
+ box.innerHTML=`<defs><radialGradient id="boatGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset=".4" stop-color="#ffe9a8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>`+
+  `<linearGradient id="boatShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".8"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>`+
+  `<g class="hull-pos"><g class="lit"><path d="M-17 1 L-3 1 L0 34 L-22 34Z M4 1 L11 1 L13 26 L3 26Z" fill="url(#boatShine)"/></g>`+
+  `<path class="wake" d="M-19 .6 q-6 -1.6 -12 0 t-12 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>`+
+  `<g class="gear"><path class="rope" stroke="#e8dcc0" stroke-width=".7" fill="none"/><g class="pot"><path d="M-3 0 L-3 -3 Q0 -6.5 3 -3 L3 0Z" fill="#7a4a2a"/><path d="M-3 -1.6 H3 M-1.2 0 V-4.6 M1.2 0 V-4.6" stroke="#e0b070" stroke-width=".6"/></g></g>`+
+  `<g class="jigs" stroke="#dff6ff" stroke-width=".6"><path d="M-15 -6 L-18.5 5 M-11 -6 L-12.5 6 M-7 -6 L-6.5 5"/></g>`+
+  `<g class="tilt"><path d="M-6 -6 L-6 -21 M-6 -20 L-15 -12" stroke="#59636a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`+
+   `<g class="man"><path d="M-10 -6 L-10 -11.5" stroke="#f08a24" stroke-width="3" stroke-linecap="round"/><circle cx="-10" cy="-14.4" r="1.7" fill="#efd2b6"/><path d="M-10 -10.8 L-14.4 -8.6" stroke="#f08a24" stroke-width="1.3" stroke-linecap="round"/></g>`+
+   `<path class="w" d="M-1 -6 L-1 -15 L9 -15 L11 -7Z"/><path class="r" d="M-2.4 -17 L10 -17 L10.6 -14.8 L-2.4 -14.8Z"/><path class="win1" d="M1 -13.4 H4 V-10 H1Z M5.4 -13.4 H8.4 L9.2 -10 H5.4Z"/>`+
+   `<path class="w" d="M-18 -6.4 L10 -6.4 Q16 -7 20 -9.6 Q18 -3 14 1.6 L-17 1.6Z"/><path class="r" d="M-18 -6.9 L10 -6.9 Q16 -7.4 20.4 -10.2 L19.5 -7.9 Q15 -5.4 10 -5 L-17.9 -5Z"/><path class="r" d="M-17.3 -.9 L16 -.9 L14 1.6 L-17 1.6Z"/>`+
+   `<g class="stack"><rect x="-17" y="-10.2" width="5" height="3.4" rx="1" fill="#7a4a2a"/><path d="M-15.4 -10.2 V-7 M-13.6 -10.2 V-7" stroke="#e0b070" stroke-width=".6"/></g>`+
+   `<g class="lit"><circle class="work" cx="-10" cy="-12" r="30" fill="url(#boatGlow)"/><circle cx="-15" cy="-12" r="1.4" fill="#fffbe6"/><circle cx="-6" cy="-15.5" r="1.4" fill="#fffbe6"/><circle cx="-6" cy="-24.6" r="1.3" fill="#ff5a4d"/><circle cx="-6" cy="-21.6" r="1.3" fill="#fff"/><circle cx="12.4" cy="-8.6" r="1.1" fill="#4fe08a"/></g></g></g>`;
+ const q=s=>box.querySelector(s),pos=q('.hull-pos'),tilt=q('.tilt'),wake=q('.wake'),pot=q('.pot'),rope=q('.rope'),gear=q('.gear'),jigs=q('.jigs'),man=q('.man'),work=q('.work');
+ let night=null,x=START,wait=still?0:2.5,stopAt=rnd(400,520),work_t=0,done=false,last=0,clock=0,look=0;
+ function light(){const n=sunAlt(new Date())<-0.3;if(n===night)return;night=n;
+  box.querySelectorAll('.w').forEach(p=>p.setAttribute('fill',n?'#c4d0d8':'#fbfbf8'));box.querySelectorAll('.r').forEach(p=>p.setAttribute('fill',n?'#a82f2c':'#d63a34'));
+  q('.win1').setAttribute('fill',n?'#ffd36b':'#33505c');box.querySelectorAll('.lit').forEach(g=>g.setAttribute('opacity',n?1:0))}
+ function draw(){const working=work_t>0,y=250-4*Math.max(0,Math.min(1,x/760));
+  pos.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.15)`);
+  tilt.setAttribute('transform',`translate(0 ${(Math.sin(clock*1.5)*.6).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*1.6).toFixed(2)})`);
+  wake.setAttribute('opacity',working?0:.7);work.setAttribute('r',working?38:28);
+  gear.setAttribute('opacity',working&&!night?1:0);jigs.setAttribute('opacity',working&&night?.8:0);
+  if(working&&!night){const c=((STOP-work_t)%5)/5,up=Math.min(1,c/.75),py=9-17*up;pot.setAttribute('transform',`translate(-21 ${py.toFixed(1)})`);rope.setAttribute('d',`M-15 -14 L-21 ${(py-5).toFixed(1)}`)}
+  if(working&&night)jigs.setAttribute('transform',`translate(0 ${(Math.sin(clock*3)*1.1).toFixed(2)})`);
+  man.setAttribute('transform',working?`rotate(${(Math.sin(clock*4)*7).toFixed(1)} -10 -6)`:'')}
+ function frame(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;clock+=dt;look-=dt;if(look<=0){look=20;light()}
+  if(wait>0){wait-=dt}
+  else{if(work_t>0)work_t-=dt;else{x+=SPEED*dt;if(!done&&x>=stopAt){done=true;work_t=STOP}}
+   if(x>=END){x=START;done=false;stopAt=rnd(400,520);wait=rnd(45,120)}
+   draw()}
+  requestAnimationFrame(frame)}
+ light();if(still){x=430;setInterval(light,60000)}draw();if(!still)requestAnimationFrame(frame);
 })();
 
 /* webcam: load YouTube only when the visitor asks for it */
