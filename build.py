@@ -170,10 +170,13 @@ WALKS = [
  ("Lundy Bay and Port Quin", "Longer and hillier", "Beyond Pentire to the sheltered cove of Lundy Bay and on to the tiny hamlet of Port Quin. Come back the same way or by the inland lanes."),
  ("Over the dunes to Rock, then the ferry", "About 2.5 miles one way · easy", "From Daymer Bay along the estuary shore and over the dunes to Rock, then take the passenger ferry across to Padstow."),
 ]
+# (name, where, description, optional list of (label, url) links)
 EAT = [
  ("Surfside", "On the beach", "Restaurant and Rum Bar right on the sand, known for rum cocktails, sunsets and a year-round programme of live music and DJs."),
  ("Beach Box Café", "Seafront", "Coffee and food by the beach."),
  ("Flo’s Kitchen", "Seafront", "Coffee, cakes and salads among the surf shops."),
+ ("YoCoast", "The Parade, seafront", "Café and frozen yoghurt bar with loaded nachos, hot dogs, jacket potatoes, barista coffee and iced drinks, plus beer and wine. There’s more than food: a five-level soft play for younger children (book ahead; under-1s go free) and a walk-in arcade for all ages, with air hockey, dance mats and VR.",
+  [("Website", "https://yocoast.co.uk/"), ("Book soft play", "https://wannabook.online/booking/yocoast")]),
  ("The Atlantic", "Polzeath", "Restaurant with a terrace and live music evenings in summer."),
  ("The Oystercatcher", "Polzeath", "St Austell Brewery pub with rooms, known for Sunday roasts and midweek supper offers (the offers pause over Christmas and New Year)."),
  ("The Waterfront", "Polzeath", "Bar, grill and restaurant overlooking the beach, open daily, family and dog friendly, with a weekly Thai night and takeaway."),
@@ -517,7 +520,7 @@ pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzea
 # Eat & drink
 pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
     phead("Eat and drink", "A starting list of places in and around the village. Many close or cut their hours in winter, so check before you go.") +
-    '<section><div class="w"><div class="cols">' + "".join(f'<div><h3>{e(a)}</h3><p class="small mut">{e(b)}</p><p>{e(c)}</p></div>' for a, b, c in EAT) + '</div></div></section>')
+    '<section><div class="w"><div class="cols">' + "".join(f'<div><h3>{e(a)}</h3><p class="small mut">{e(b)}</p><p>{e(c)}</p>' + (('<p class="small">' + " · ".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links[0]) + '</p>') if links else '') + '</div>' for a, b, c, *links in EAT) + '</div></div></section>')
 
 # Community
 pages["community"] = page("community", "Polzeath community groups and councils", "Who’s who in Polzeath: parish councils, beach rangers, the Marine Conservation Group, Surf Life Saving Club, RNLI and National Trust.",
