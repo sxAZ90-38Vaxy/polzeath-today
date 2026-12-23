@@ -1,0 +1,82 @@
+# Independent alarm for polzeath.today. It runs on GitHub, not Claude, so it still works if the daily
+# Claude refresh and its own check both stop. If the live site is not up to date it opens an issue
+# assigned to the owner (GitHub emails him), and closes the issue once the site is current again.
+name: Freshness alarm
+on:
+  schedule:
+    - cron: "41 9 * * *"   # 09:41 GMT / 10:41 BST, after the 05:37 refresh and the 08:47 check
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test alarm (the site is not touched)"
+        type: boolean
+        default: false
+  push:
+    paths: [".github/workflows/freshness-alarm.yml"]
+permissions:
+  issues: write
+concurrency: freshness-alarm
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Is the live site up to date?
+        id: check
+        env:
+          TEST: ${{ inputs.test }}
+        run: |
+          cat > check.py <<'PY'
+          import datetime, json, os, time, urllib.request
+          from zoneinfo import ZoneInfo
+          UK = ZoneInfo("Europe/London")
+          def get(path):
+              url = f"https://polzeath.today{path}?check={int(time.time())}"
+              req = urllib.request.Request(url, headers={"User-Agent": "polzeath-today-freshness-alarm", "Cache-Control": "no-cache"})
+              return urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+          def problems():
+              now = datetime.datetime.now(UK); today = now.date().isoformat(); out = []
+              try:
+                  d = json.loads(get("/data.json"))
+                  up = datetime.datetime.fromisoformat(d["updated"].replace("Z", "+00:00")).astimezone(UK)
+                  if up.date().isoformat() != today: out.append(f"The site was last refreshed on {up:%A %d %B at %H:%M}.")
+                  if d["tides"]["date"] != today: out.append(f"The tide times are for {d['tides']['date']}.")
+                  days = [x["date"] for x in d["forecast"]["days"]]
+                  if not days or days[0] != today: out.append(f"The forecast starts on {days[0] if days else 'no date'}, not today.")
+                  elif len(days) < 7: out.append(f"The forecast has only {len(days)} days, so it is probably an old one.")
+              except Exception as ex:
+                  out.append(f"The site's data could not be read ({type(ex).__name__}: {ex}).")
+              try:
+                  if f"Last refreshed {now:%A} {now.day} {now:%B %Y}" not in get("/"): out.append("The home page does not show today's refresh date.")
+              except Exception as ex:
+                  out.append(f"The home page could not be loaded ({type(ex).__name__}: {ex}).")
+              return out
+          for attempt in range(3):
+              p = problems()
+              if not p: break
+              if attempt < 2: time.sleep(180)
+          if os.environ.get("TEST") == "true": p = ["This is only a test. Nothing is wrong with the site."] + p
+          print("\n".join(p) or "Site is up to date.")
+          open("problems.txt", "w").write("\n".join("- " + x for x in p))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write(f"bad={'yes' if p else 'no'}\n")
+          PY
+          python3 check.py
+      - name: Tell the owner, or close an old alarm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BAD: ${{ steps.check.outputs.bad }}
+          TEST: ${{ inputs.test }}
+        run: |
+          TITLE="polzeath.today is out of date"
+          [ "$TEST" = "true" ] && TITLE="TEST: polzeath.today alarm"
+          N=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title==\"$TITLE\"))[0].number // empty")
+          if [ "$BAD" = "yes" ]; then
+            { echo "@$OWNER"; echo; cat problems.txt; echo; echo
+              [ "$TEST" = "true" ] && echo "You can close this issue." || echo "Ask Claude to look at the \"Polzeath daily refresh\" scheduled task. This issue closes itself once the site is up to date."; } > body.md
+            if [ -n "$N" ]; then gh issue comment "$N" --body-file body.md
+            else gh issue create --title "$TITLE" --body-file body.md --assignee "$OWNER"; fi
+          elif [ -n "$N" ]; then
+            gh issue close "$N" --comment "The site is up to date again."
+          fi
