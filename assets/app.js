@@ -217,12 +217,12 @@ surf();setInterval(surf,30*60000);
  function light(){const a=sunAlt(new Date()),n=a<-6?2:a<-.3?1:0;if(n===night)return;night=n; /* 0 day, 1 dusk, 2 dark */
   box.querySelectorAll('.w').forEach(p=>p.setAttribute('fill',n?'#c4d0d8':'#fbfbf8'));box.querySelectorAll('.r').forEach(p=>p.setAttribute('fill',n?'#a82f2c':'#d63a34'));
   q('.win1').setAttribute('fill',n?'#ffd36b':'#33505c');craft.setAttribute('display',n===2?'none':'inline');shade.setAttribute('display',n===2?'inline':'none');lamp.setAttribute('display',n?'inline':'none')}
- function draw(){const working=work_t>0,y=250-4*Math.max(0,Math.min(1,x/760));
-  pos.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.15)`);
+ function draw(){const working=work_t>0,y=248-2*Math.max(0,Math.min(1,x/760));
+  pos.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.575)`);
   const dark=night===2,rock=`translate(0 ${(Math.sin(clock*1.5)*.9).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*3).toFixed(2)})`; /* boat, outline and light all ride the same swell */
   tilt.setAttribute('transform',rock);shade.setAttribute('transform',rock);
   wake.setAttribute('opacity',working?0:.7);
-  bulb.setAttribute('transform',`${rock} translate(0 ${dark?-17:-21})`);shine.setAttribute('opacity',(.7+.2*Math.sin(clock*2.3)).toFixed(2));
+  bulb.setAttribute('transform',`${rock} translate(0 ${dark?-17:-21}) translate(-6 0) scale(1.5) translate(6 0)`);shine.setAttribute('opacity',(.7+.2*Math.sin(clock*2.3)).toFixed(2));
   gear.setAttribute('opacity',working?1:0);
   if(working){const c=((STOP-work_t)%5)/5,up=Math.min(1,c/.75),py=9-17*up;pot.setAttribute('transform',`translate(-21 ${py.toFixed(1)})`);rope.setAttribute('d',`M-15 -14 L-21 ${(py-5).toFixed(1)}`)}
   man.setAttribute('transform',working?`rotate(${(Math.sin(clock*4)*7).toFixed(1)} -10 -6)`:'')}
