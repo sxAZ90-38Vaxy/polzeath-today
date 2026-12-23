@@ -219,7 +219,7 @@ surf();setInterval(surf,30*60000);
   q('.win1').setAttribute('fill',n?'#ffd36b':'#33505c');craft.setAttribute('display',n===2?'none':'inline');shade.setAttribute('display',n===2?'inline':'none');lamp.setAttribute('display',n?'inline':'none')}
  function draw(){const working=work_t>0,y=250-4*Math.max(0,Math.min(1,x/760));
   pos.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.15)`);
-  const dark=night===2,rock=`translate(0 ${(Math.sin(clock*1.5)*(dark?.9:.6)).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*(dark?3:1.6)).toFixed(2)})`; /* boat, outline and light all ride the same swell */
+  const dark=night===2,rock=`translate(0 ${(Math.sin(clock*1.5)*.9).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*3).toFixed(2)})`; /* boat, outline and light all ride the same swell */
   tilt.setAttribute('transform',rock);shade.setAttribute('transform',rock);
   wake.setAttribute('opacity',working?0:.7);
   bulb.setAttribute('transform',`${rock} translate(0 ${dark?-17:-21})`);shine.setAttribute('opacity',(.7+.2*Math.sin(clock*2.3)).toFixed(2));
