@@ -195,7 +195,7 @@ surf();setInterval(surf,30*60000);
 })();
 
 /* fishing boat: comes in from the left, stops to work, passes in front of Newland and goes out of sight behind Pentire (#boatClip hides it there).
-   By day it hauls crab pots; at dusk its light comes on; once it's dark all you see is one small bright light crossing the bay, stopping a while to fish. */
+   By day it hauls crab pots; at dusk its light comes on; once it's dark you see one small bright light rocking across the bay, with only the faintest outline of the boat under it. */
 (()=>{const box=$('boat');if(!box)return;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
  const START=-45,END=815,SPEED=17,STOP=15; /* picture units, units a second, seconds */
@@ -210,17 +210,19 @@ surf();setInterval(surf,30*60000);
    `<path class="w" d="M-18 -6.4 L10 -6.4 Q16 -7 20 -9.6 Q18 -3 14 1.6 L-17 1.6Z"/><path class="r" d="M-18 -6.9 L10 -6.9 Q16 -7.4 20.4 -10.2 L19.5 -7.9 Q15 -5.4 10 -5 L-17.9 -5Z"/><path class="r" d="M-17.3 -.9 L16 -.9 L14 1.6 L-17 1.6Z"/>`+
    `<g class="stack"><rect x="-17" y="-10.2" width="5" height="3.4" rx="1" fill="#7a4a2a"/><path d="M-15.4 -10.2 V-7 M-13.6 -10.2 V-7" stroke="#e0b070" stroke-width=".6"/></g>`+
    `</g></g>`+
+  `<g class="shade" opacity=".42" fill="#050d18"><path d="M-18 -6.9 L-6.6 -6.9 L-6.6 -17 L-5.4 -17 L-5.4 -6.9 L-1 -6.9 L-1 -14.8 L-2.4 -14.8 L-2.4 -17 L10 -17 L10.6 -14.8 L9 -14.8 L11 -7 Q16 -7.4 20.4 -10.2 Q18 -3 14 1.6 L-17 1.6Z"/></g>`+
   `<g class="lamp"><path class="shine" d="M-7 1 L-5 1 L-3.4 26 L-8.6 26Z" fill="url(#boatShine)"/><g class="bulb"><circle cx="-6" cy="0" r="13" fill="url(#boatGlow)"/><circle cx="-6" cy="0" r="2.1" fill="#fffdf0"/></g></g></g>`;
- const q=s=>box.querySelector(s),pos=q('.hull-pos'),tilt=q('.tilt'),wake=q('.wake'),pot=q('.pot'),rope=q('.rope'),gear=q('.gear'),man=q('.man'),craft=q('.craft'),lamp=q('.lamp'),bulb=q('.bulb'),shine=q('.shine');
+ const q=s=>box.querySelector(s),pos=q('.hull-pos'),tilt=q('.tilt'),wake=q('.wake'),pot=q('.pot'),rope=q('.rope'),gear=q('.gear'),man=q('.man'),craft=q('.craft'),lamp=q('.lamp'),bulb=q('.bulb'),shine=q('.shine'),shade=q('.shade');
  let night=null,x=START,wait=still?0:2.5,stopAt=rnd(400,520),work_t=0,done=false,last=0,clock=0,look=0;
  function light(){const a=sunAlt(new Date()),n=a<-6?2:a<-.3?1:0;if(n===night)return;night=n; /* 0 day, 1 dusk, 2 dark */
   box.querySelectorAll('.w').forEach(p=>p.setAttribute('fill',n?'#c4d0d8':'#fbfbf8'));box.querySelectorAll('.r').forEach(p=>p.setAttribute('fill',n?'#a82f2c':'#d63a34'));
-  q('.win1').setAttribute('fill',n?'#ffd36b':'#33505c');craft.setAttribute('display',n===2?'none':'inline');lamp.setAttribute('display',n?'inline':'none')}
+  q('.win1').setAttribute('fill',n?'#ffd36b':'#33505c');craft.setAttribute('display',n===2?'none':'inline');shade.setAttribute('display',n===2?'inline':'none');lamp.setAttribute('display',n?'inline':'none')}
  function draw(){const working=work_t>0,y=250-4*Math.max(0,Math.min(1,x/760));
   pos.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.15)`);
-  tilt.setAttribute('transform',`translate(0 ${(Math.sin(clock*1.5)*.6).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*1.6).toFixed(2)})`);
+  const dark=night===2,rock=`translate(0 ${(Math.sin(clock*1.5)*(dark?.9:.6)).toFixed(2)}) rotate(${(Math.sin(clock*1.1)*(dark?3:1.6)).toFixed(2)})`; /* boat, outline and light all ride the same swell */
+  tilt.setAttribute('transform',rock);shade.setAttribute('transform',rock);
   wake.setAttribute('opacity',working?0:.7);
-  bulb.setAttribute('transform',`translate(0 ${((night===2?-10:-21)+Math.sin(clock*1.5)*.6).toFixed(2)})`);shine.setAttribute('opacity',(.7+.2*Math.sin(clock*2.3)).toFixed(2));
+  bulb.setAttribute('transform',`${rock} translate(0 ${dark?-17:-21})`);shine.setAttribute('opacity',(.7+.2*Math.sin(clock*2.3)).toFixed(2));
   gear.setAttribute('opacity',working?1:0);
   if(working){const c=((STOP-work_t)%5)/5,up=Math.min(1,c/.75),py=9-17*up;pot.setAttribute('transform',`translate(-21 ${py.toFixed(1)})`);rope.setAttribute('d',`M-15 -14 L-21 ${(py-5).toFixed(1)}`)}
   man.setAttribute('transform',working?`rotate(${(Math.sin(clock*4)*7).toFixed(1)} -10 -6)`:'')}
