@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:43:35Z",
+ "updated": "2026-12-23T07:23:08Z",
  "tides": {
   "date": "2026-12-23",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
@@ -31,21 +31,12 @@
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
-    "date": "2026-12-22",
-    "summary": "Partly cloudy, sunny intervals by late morning",
-    "icon": "partcloud",
-    "max": 10,
-    "min": 8,
-    "gust": 35,
-    "wind": "NW"
-   },
-   {
     "date": "2026-12-23",
-    "summary": "Clear",
+    "summary": "Sunny",
     "icon": "sun",
     "max": 13,
     "min": 10,
-    "gust": 29,
+    "gust": 31,
     "wind": "WSW"
    },
    {
@@ -54,7 +45,7 @@
     "icon": "cloud",
     "max": 14,
     "min": 13,
-    "gust": 36,
+    "gust": 33,
     "wind": "SW"
    },
    {
@@ -62,34 +53,51 @@
     "summary": "Overcast",
     "icon": "cloud",
     "max": 14,
-    "min": 9,
-    "gust": 35,
-    "wind": "SW"
+    "min": 12,
+    "gust": 31
    },
    {
     "date": "2026-12-26",
-    "summary": "Heavy rain, turning cloudy by night",
-    "icon": "rain",
+    "summary": "Light showers",
+    "icon": "showers",
     "max": 11,
-    "min": 9
+    "min": 9,
+    "gust": 42
    },
    {
     "date": "2026-12-27",
-    "summary": "Cloudy, sunny intervals by late morning",
-    "icon": "partcloud",
+    "summary": "Cloudy",
+    "icon": "cloud",
     "max": 12,
-    "min": 10
+    "min": 11,
+    "gust": 38
    },
    {
     "date": "2026-12-28",
     "summary": "Overcast",
     "icon": "cloud",
     "max": 11,
-    "min": 10
+    "min": 10,
+    "gust": 31
+   },
+   {
+    "date": "2026-12-29",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 11,
+    "min": 8,
+    "gust": 39
    }
   ]
  },
- "alerts": [],
+ "alerts": [
+  {
+   "date": "2026-12-23",
+   "level": "warn",
+   "text": "Met Office beach safety warning: very large, powerful waves and strong wind, with a very high likelihood of injury in or near the sea. Stay well back from the water's edge and the rocks.",
+   "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
+  }
+ ],
  "events": [
   {
    "date": "2026-11-27",
