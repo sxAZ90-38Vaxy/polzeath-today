@@ -414,13 +414,12 @@ carpark();setInterval(carpark,5*60000);
  document.addEventListener('visibilitychange',update);setInterval(update,60000);setTimeout(update,window.SURF_DEMO?800:0);
 })();
 
-/* ---------- a family with buckets and spades, on sunny days ---------- */
+/* ---------- a family with buckets and spades, on sunny days. No windbreaks or flags in the picture: they could be mistaken for lifeguard flags ---------- */
 (()=>{const f=$('family');if(!f)return;
- f.innerHTML=`<g transform="translate(-34 0)"><path d="M0 0 L0 -26 M14 0 L14 -26 M28 0 L28 -26" stroke="#7a5a3a" stroke-width="1.4"/><path d="M0 -24 L14 -25 L14 -8 L0 -7Z" fill="#ef5f7d"/><path d="M14 -25 L28 -24 L28 -7 L14 -8Z" fill="#f4f1e6"/></g>`+
-  `<path d="M-20 -1 L14 -1 L12 3 L-22 3Z" fill="#127189"/><path d="M-14 -1 L-15 3 M-6 -1 L-7 3 M2 -1 L1 3" stroke="#ffd36b" stroke-width="1.4"/>`+
+ f.innerHTML=`<path d="M-20 -1 L14 -1 L12 3 L-22 3Z" fill="#127189"/><path d="M-14 -1 L-15 3 M-6 -1 L-7 3 M2 -1 L1 3" stroke="#ffd36b" stroke-width="1.4"/>`+
   `<g transform="translate(-6 -1)"><path d="M0 -2 L14 -2" stroke="#e9c9ae" stroke-width="2.6" stroke-linecap="round"/><path d="M-3 -2 L-1 -16 L4 -16 L5 -2Z" fill="#3c6b4f"/><circle cx="1.5" cy="-20" r="3.3" fill="#efd2b6"/><path d="M-2.5 -20.5 Q-2 -25 1.5 -24.5 Q5 -24 5.2 -20.5Z" fill="#5a3a22"/><path d="M-2 -21.5 L6 -21.5" stroke="#f4f1e6" stroke-width="1.6"/></g>`+
   `<g transform="translate(30 0)"><g class="bob"><path d="M-1 -9 L-2 0 M1 -9 L2 0" stroke="#efd2b6" stroke-width="2" stroke-linecap="round"/><path d="M-3.5 -9 L-2.5 -19 L2.5 -19 L3.5 -9Z" fill="#ffd36b"/><circle cx="0" cy="-22" r="2.8" fill="#efd2b6"/><path d="M-2.8 -22.5 Q0 -26.5 2.8 -22.5Z" fill="#c98e62"/><path d="M2 -17 L6 -12" stroke="#efd2b6" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 -12 L9 -12 L8.2 -6 L5.3 -6Z" fill="#ef5f7d"/><path d="M4.6 -12 Q6.8 -15.5 8.9 -12" stroke="#ef5f7d" stroke-width=".8" fill="none"/></g></g>`+
-  `<g transform="translate(46 0)"><path d="M-4 -1 L-3 -5 L3 -5 L4 -1Z M-2 -5 L-1.5 -8 L1.5 -8 L2 -5Z" fill="#d9b77a"/><path d="M0 -8 L0 -12.5" stroke="#5a4a3a" stroke-width=".8"/><path d="M0 -12.5 L3 -11.5 L0 -10.5Z" fill="#ef5f7d"/></g>`+
+  `<g transform="translate(46 0)"><path d="M-4 -1 L-3 -5 L3 -5 L4 -1Z M-2 -5 L-1.5 -8 L1.5 -8 L2 -5Z" fill="#d9b77a"/></g>`+
   `<g transform="translate(58 0)"><path d="M-3 -1 L-5 -6 L1 -6 L2 -1Z" fill="#9fd8e6"/><path d="M0 -6 L-2 -14 L3 -14 L4 -6Z" fill="#ef5f7d"/><circle cx="0.5" cy="-16.8" r="2.6" fill="#c98e62"/><path d="M-2 -17.5 Q0.5 -20.5 3 -17.5Z" fill="#2b1d2e"/>`+
   `<g class="dig" style="transform-origin:-1px -12px"><path d="M-1 -12 L-7 -6" stroke="#c98e62" stroke-width="1.6" stroke-linecap="round"/><path d="M-7 -6 L-11 -1" stroke="#ffd36b" stroke-width="1.3"/><path d="M-12.6 -1.6 L-10.2 0.6 L-12 1.6 L-13.6 0.4Z" fill="#ffd36b"/></g></g>`;
  const yFor=()=>{const edge=window.SEA_EDGE||330,lo=Math.min(440,edge+30);return Math.min(452,lo+(456-lo)*0.8)};
