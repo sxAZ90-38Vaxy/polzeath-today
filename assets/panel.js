@@ -14,9 +14,11 @@ const sizeWord=h=>h<.4?'Flat':h<.9?'Small':h<1.8?'Fun-sized':h<2.8?'Big':'Very b
 function render(surf){
  const t=new Date(),rs=riseSet(t),o=ukParts(t),mo=+o.month,d=+o.day,h=+o.hour,season=(mo>5||(mo===5&&d>=15))&&mo<10,banned=season&&h>=10&&h<18;
  const T=D.tides&&D.tides.date===ukToday()?D.tides:null;
- let tide='–';if(T){const nx=T.events.map(e=>{const [a,b]=e.time.split(':').map(Number);return {...e,at:+rs.start+(a*60+b)*6e4}}).filter(e=>e.at>+t).slice(0,2);tide=nx.length?nx.map(e=>`${e.type==='high'?'High':'Low'} ${e.time}`).join(' · '):'No more today'}
+ let tide='Not updated today';if(T){const nx=T.events.map(e=>{const [a,b]=e.time.split(':').map(Number);return {...e,at:+rs.start+(a*60+b)*6e4}}).filter(e=>e.at>+t).slice(0,2);tide=nx.length?nx.map(e=>`${e.type==='high'?'High':'Low'} ${e.time}`).join(' · '):'No more today'}
  const fc=(D.forecast&&D.forecast.days||[]).find(x=>x.date===ukToday());
- const rows=[['Tides',tide],['Surf',surf||'Checking…'],['Weather',fc?`${fc.summary}, ${fc.max}°`:'–'],['Sunset',hm(rs.set)],['Dogs on beach',banned?'Not now (10am–6pm)':'Allowed']];
+ /* older than today if the forecast's 7 days started before today */
+ const ds=(D.forecast&&D.forecast.days)||[],l=ds.length&&new Date(ds[ds.length-1].date+'T12:00:00Z');if(l)l.setUTCDate(l.getUTCDate()-6);const old=!l||l.toISOString().slice(0,10)<ukToday();
+ const rows=[['Tides',tide],['Surf',surf||'Checking…'],['Weather',fc&&!old?`${fc.summary}, ${fc.max}°`:'Not updated today'],['Sunset',hm(rs.set)],['Dogs on beach',banned?'Not now (10am–6pm)':'Allowed']];
  $('rows').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
  $('date').textContent=t.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'});
 }

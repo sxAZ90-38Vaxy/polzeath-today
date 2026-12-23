@@ -1,11 +1,12 @@
 /* Live, clock-based parts of polzeath.today. Page content is pre-rendered; this only adds what changes minute to minute. */
 {
 /* Preview mode: ?demo=night shows the picture at 10pm (the fishing boat is just a light). Add plain ?demo to see it at midday with every animation (fishing boat, surfers, dog, beach cleaners, family, bellyboarders, Surfside music notes, birds) */
-const DEMO=/[?&]demo\b/.test(location.search),DEMO_NIGHT=/[?&]demo=night\b/.test(location.search);
+/* ?demo=stale shows the site as it would look at midday tomorrow if no update arrived (the "not updated today" notes) */
+const DEMO=/[?&]demo\b/.test(location.search),DEMO_NIGHT=/[?&]demo=night\b/.test(location.search),DEMO_STALE=/[?&]demo=stale\b/.test(location.search);
 if(DEMO){const _D=Date,o=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new _D()).reduce((m,p)=>(m[p.type]=p.value,m),{});
- const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day,DEMO_NIGHT?22:12,0),shift=noonUTC-_D.now();
+ const noonUTC=_D.UTC(+o.year,+o.month-1,+o.day+(DEMO_STALE?1:0),DEMO_NIGHT?22:12,0),shift=noonUTC-_D.now();
  window.Date=class extends _D{constructor(...a){super(...(a.length?a:[_D.now()+shift]))}static now(){return _D.now()+shift}};
- window.SURF_DEMO=!DEMO_NIGHT}
+ window.SURF_DEMO=!DEMO_NIGHT&&!DEMO_STALE}
 const LAT=50.5737,LON=-4.9178,rad=Math.PI/180,$=id=>document.getElementById(id);
 const D=window.SITE_DATA||{};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -34,6 +35,12 @@ function tideAt(t,ev,start){
  for(let i=0;i<x.length-1;i++){const a=x[i],b=x[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/(b.t-a.t);return {h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*f))/2,rising:b.h>a.h}}}
  return null}
 const tidesToday=()=>D.tides&&D.tides.date===ukToday()?D.tides:null;
+/* The day the Met Office forecast (and beach warning) was really collected: the refresh date, or earlier if the 7 days it holds started earlier. */
+const isoAdd=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const niceDay=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}).replace(',','');
+function wxFrom(){const ds=(D.forecast&&D.forecast.days)||[],o=ukParts(new Date(D.updated||0)),up=o.year+'-'+o.month+'-'+o.day;
+ if(!ds.length)return up;const st=isoAdd(ds[ds.length-1].date,-6);return st<up?st:up}
+const wxOld=()=>wxFrom()<ukToday();
 function dogStatus(t){const o=ukParts(t),mo=+o.month,d=+o.day,h=+o.hour;const season=(mo>5||(mo===5&&d>=15))&&mo<10;
  return {season,banned:season&&h>=10&&h<18}}
 
@@ -73,7 +80,7 @@ function tiles(){
  const list=[['Sun',`${hm(rs.rise)} – ${hm(rs.set)}`,`${Math.floor(dl/60)}h ${dl%60}m of daylight`],['Next tide',tt,ts],
   ['Dogs on the beach',dg.banned?'Not now':'Allowed',dg.banned?'Banned 10am–6pm until 30 September':dg.season?'Ban applies 10am–6pm, 15 May–30 September':'No restrictions until 15 May'],
   ['Lifeguards',lg?'In season':'Off season',lg?'Usually 10am–6pm: swim between the red and yellow flags':'No patrols; extra cover at Easter and October half-term'],
-  ['Today',fc?`${fc.max}° / ${fc.min}°`:'–',fc?fc.summary+(fc.gust?` · gusts ${fc.gust} mph`:''):'Forecast updating'],
+  ['Today',fc?`${fc.max}° / ${fc.min}°`:'–',fc?(wxOld()?`${fc.summary} · from an older forecast`:fc.summary+(fc.gust?` · gusts ${fc.gust} mph`:'')):'Forecast not updated'],
   ['Moon',phaseName(mp),`${Math.round((1-Math.cos(2*Math.PI*mp))/2*100)}% lit`]];
  el.innerHTML=list.map(([a,b,c])=>`<div class="tile"><small>${a}</small><strong>${esc(b)}</strong><span>${esc(c)}</span></div>`).join('');
 }
@@ -93,7 +100,22 @@ function tideNow(){document.querySelectorAll('svg.tidesvg[data-date]').forEach(s
 /* hide events that have ended since the page was built */
 function prune(){const td=ukToday();document.querySelectorAll('[data-ends]').forEach(e=>{if(e.dataset.ends<td)e.remove()})}
 
-function run(){scene();tiles();dogLine();tideNow()}
+/* honest when out of date: if the page is read on a later day than its data, say so rather than showing old information as today's */
+let oldKey='';
+function honest(){
+ const td=ukToday(),old=wxOld(),early=+ukParts(new Date()).hour<7,key=td+old+early;if(key===oldKey)return;oldKey=key;
+ const MET='<a href="https://weather.metoffice.gov.uk/forecast/gbux8nu67">Met Office forecast for Polzeath</a>',due=early?' This morning’s update is due shortly.':'';
+ let hadWarn=false;document.querySelectorAll('.tile.alert[data-date]').forEach(x=>{if(x.dataset.date<td){hadWarn=true;x.hidden=true}});
+ hadWarn=hadWarn||(D.alerts||[]).some(x=>x.date<td);
+ document.querySelectorAll('.oldnote').forEach(n=>{n.hidden=!old;if(!old)return;
+  n.innerHTML=`<strong>${early?'Not updated yet today':'Not updated today'}</strong><p>The forecast here is from ${niceDay(wxFrom())}${(D.alerts||[]).some(x=>x.date===td)?'':', and today’s beach safety warnings may be missing'}.${hadWarn?' <b>There was a beach safety warning then, and it may still apply.</b>':''}${due} Before going on the beach or in the sea, check the ${MET}.</p>`});
+ document.querySelectorAll('.day[data-date]').forEach(x=>{const d=x.dataset.date,b=x.querySelector('b');if(d<td)x.hidden=true;else if(d===td){x.classList.add('today');if(b)b.textContent='Today'}});
+ const wt=$('wxToday');if(wt&&old){const f=((D.forecast&&D.forecast.days)||[]).find(x=>x.date===td);
+  wt.textContent=f?`Today: ${f.summary}, ${f.max}° / ${f.min}° (forecast from ${niceDay(wxFrom())})`:'Today’s forecast has not arrived'}
+ document.querySelectorAll('h2[data-tides]').forEach(h=>{const d=h.dataset.tides;if(d>=td||h.dataset.done)return;h.dataset.done=1;h.textContent=`Tides for ${niceDay(d)}, not today`;
+  h.insertAdjacentHTML('afterend','<div class="oldnote"><strong>Today’s tide times have not arrived</strong><p>The times below are for an earlier day. High and low water move by around 50 minutes a day, so don’t rely on them. Check <a href="https://www.tidetimes.co.uk/padstow-tide-times">today’s Padstow tide times</a>.</p></div>')});
+ document.querySelectorAll('[data-only]').forEach(x=>{if(x.dataset.only<td)x.remove()})}
+function run(){honest();scene();tiles();dogLine();tideNow()}
 prune();run();setInterval(run,60000);
 
 /* surf: live from Open-Meteo (marine + wind), fetched in the visitor's browser */
@@ -265,7 +287,7 @@ async function makeCard(){
  const rows=[];
  if(T){const nx=T.events.map(e=>{const [h,m]=e.time.split(':').map(Number);return {...e,at:+rs.start+(h*60+m)*60000}}).filter(e=>e.at>+t);rows.push(['Tides',(nx.length?nx:T.events).slice(0,2).map(e=>(e.type==='high'?'High ':'Low ')+e.time).join('   ·   ')])}
  const sv=document.querySelector('#surfNow .verdict strong');if(sv)rows.push(['Surf',sv.textContent]);
- if(fc)rows.push(['Weather',`${fc.summary}, ${fc.max}°`]);
+ if(fc&&!wxOld())rows.push(['Weather',`${fc.summary}, ${fc.max}°`]);
  if(rs.set)rows.push(['Sunset',hm(rs.set)]);
  const dg=dogStatus(t);rows.push(['Dogs on the beach',dg.banned?'Not right now (10am–6pm ban)':'Allowed']);
  let y=1220;rows.forEach(([k,v])=>{g.fillStyle='#ef5f7d';g.font='600 40px "Source Sans 3", sans-serif';g.fillText(k,74,y);

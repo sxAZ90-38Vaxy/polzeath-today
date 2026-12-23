@@ -105,7 +105,7 @@ def week_html():
     for x in days:
         lbl = "Today" if x["date"] == TODAY else day(x["date"]).strftime("%a %-d")
         g = f'<br>Gusts {e(x["gust"])} mph {e(x.get("wind", ""))}' if x.get("gust") else ""
-        out.append(f'<div class="day{" today" if x["date"] == TODAY else ""}"><b>{lbl}</b><svg viewBox="0 0 44 44" aria-hidden="true">{ICONS.get(x.get("icon"), ICONS["cloud"])}</svg>'
+        out.append(f'<div class="day{" today" if x["date"] == TODAY else ""}" data-date="{e(x["date"])}"><b>{lbl}</b><svg viewBox="0 0 44 44" aria-hidden="true">{ICONS.get(x.get("icon"), ICONS["cloud"])}</svg>'
                    f'<div class="t">{e(x["max"])}°<i> / {e(x["min"])}°</i></div><p>{e(x["summary"])}{g}</p></div>')
     return '<div class="week">' + "".join(out) + "</div>"
 
@@ -262,7 +262,8 @@ CAM = ('<div class="cam" id="cam"><button type="button" class="camplay" data-src
 
 def alerts_html():
     a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
-    return "".join(f'<div class="tile alert" style="margin-top:14px"><small>Warning today</small><span>{e(x["text"])}</span></div>' for x in a)
+    # The empty .oldnote is filled in by app.js if the page is being read on a later day than its data (see "honest when out of date").
+    return '<div class="oldnote" hidden></div>' + "".join(f'<div class="tile alert" data-date="{e(x["date"])}" style="margin-top:14px"><small>Warning today</small><span>{e(x["text"])}</span></div>' for x in a)
 
 # Gigs and nights out: evening events (start 17:00 or later) and anything at a music/night venue.
 NIGHT_VENUES = ["Surfside", "Oystercatcher", "Pityme Inn", "Mariners", "Rock Inn"]
@@ -310,7 +311,7 @@ home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
 <section><div class="w"><h2>Beach webcam</h2>{CAM}</div></section>
 <section class="sandband"><div class="w"><p class="cpLive" hidden></p><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
-<section class="band"><div class="w"><h2>{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
+<section class="band"><div class="w"><h2 data-tides="{e(T["date"])}">{"Tides today" if tides_ok else "Latest tides"}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Predicted for Padstow, {e(nice(T["date"]))}. <a href="/tides/">More about Polzeath tides</a></p></div></section>
 <section><div class="w"><h2>What’s on</h2>{nights_html(3).split("<h3>")[0]}{ev_html}<p><a href="/whats-on/">All events</a></p></div></section>
 <section class="sandband"><div class="w"><h2>Village news</h2>{news_list(5)}<p><a href="/news/">All news</a></p></div></section>
@@ -346,7 +347,7 @@ pages["surf"] = page("surf", "Polzeath surf forecast, bellyboarding and swimming
 
 # Weather
 w = phead("Polzeath weather", "The Met Office forecast for Polzeath for the week ahead, refreshed every morning.") + f"""
-<section><div class="w"><div class="answer">{"Today: " + e(next((x["summary"] + f', {x["max"]}° / {x["min"]}°' for x in D["forecast"]["days"] if x["date"] == TODAY), "forecast updating"))}</div>{alerts_html()}{week_html()}
+<section><div class="w"><div class="answer" id="wxToday">{"Today: " + e(next((x["summary"] + f', {x["max"]}° / {x["min"]}°' for x in D["forecast"]["days"] if x["date"] == TODAY), "forecast updating"))}</div>{alerts_html()}{week_html()}
 <p class="small mut">Source: <a href="{e(D["forecast"]["source"])}">Met Office forecast for Polzeath</a>, which also has hour-by-hour detail, UV and beach safety advice.</p>
 <div class="prose"><h2>Weather on this coast</h2><p>Polzeath faces north-west across Hayle Bay, so Atlantic weather arrives quickly and the wind direction matters as much as the temperature. Onshore westerlies bring surf and spray; winds off the land (roughly south-easterly, depending on the tide) blow offshore, which tidies the waves but can carry inflatables and paddleboards out to sea. Lifeguards fly an orange windsock when the wind is offshore.</p></div></div></section>"""
 pages["weather"] = page("weather", "Polzeath weather forecast", "Met Office 7-day weather forecast for Polzeath, Cornwall, with wind gusts and any beach safety warnings. Updated daily.", w)
@@ -357,7 +358,7 @@ tq = [("What time is high tide at Polzeath today?", f"High water is at {' and '.
       ("Can I walk round the headlands at low tide?", "Rocks and coves around Pentireglaze and Trebetherick Point can be cut off as the tide rises. Know when low water turns, and leave plenty of time to get back.", "Coves around the headlands can be cut off on a rising tide; know when low water turns and leave time to get back.")]
 fh, fs = faq(tq)
 t = phead("Polzeath tide times", "High and low water for today, with a live chart. Predictions are for Padstow, the nearest standard port, a few minutes from Polzeath.") + f"""
-<section class="band"><div class="w"><h2>{"Today, " if tides_ok else ""}{e(nice(T["date"]))}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
+<section class="band"><div class="w"><h2 data-tides="{e(T["date"])}">{"Today, " if tides_ok else ""}{e(nice(T["date"]))}</h2><div class="tidewrap">{tide_svg(T)}{tide_list(T)}</div>
 <p class="small mut">Source: <a href="{e(T["source"])}">tide predictions for Padstow</a>. Heights are above chart datum. Actual tides vary with wind and air pressure.</p></div></section>
 <section><div class="w prose"><h2>Tide questions</h2>{fh}</div></section>"""
 pages["tides"] = page("tides", "Polzeath tide times today", "Polzeath tide times for today: high and low water with heights and a live tide chart, from Padstow predictions. Updated every morning.", t, [fs])
@@ -455,7 +456,7 @@ highs = [x for x in T["events"] if x["type"] == "high"] if tides_ok else []
 tide_line = ("High water today: " + ", ".join(f'{x["time"]} ({float(x["height"]):.1f} m)' for x in highs) + ". ") if highs else ""
 parks = f"""<div class="parks">
 <article class="park"><h3>Polzeath Beach car park</h3><p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>
-<p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. {e(tide_line)}On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
+<p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. <span data-only="{e(T["date"])}">{e(tide_line)}</span>On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
 {tariff}<p class="small mut">{other}</p>
 <p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
 <p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>

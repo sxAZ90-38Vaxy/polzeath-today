@@ -41,6 +41,8 @@ nav.top .links a:hover,nav.top .links a[aria-current]{opacity:1;text-decoration:
 .tile span{font-size:14px;color:#d9ebef}
 .tile.alert{background:var(--pink);grid-column:1/-1}.tile.alert small,.tile.alert span{color:#fff}
 .light .tile{background:var(--card);border:1px solid var(--line)}.light .tile small,.light .tile span{color:var(--mut)}
+.oldnote{background:#f6d9a8;color:#0e2a3a;border-radius:14px;padding:14px 16px;margin:14px 0}.oldnote strong{font-family:Archivo,system-ui,sans-serif;font-size:19px;font-weight:800;line-height:1.2}.oldnote p,.hero .oldnote p,.phead .oldnote p{color:#0e2a3a;max-width:none;margin:4px 0 0;font-size:16px;line-height:1.45}
+.oldnote[hidden],.tile.alert[hidden],.day[hidden]{display:none}
 
 /* cards / grids */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
