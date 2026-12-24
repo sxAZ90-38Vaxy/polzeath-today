@@ -72,6 +72,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <footer><div class="w">
 <nav aria-label="All pages">{foot}</nav>
 <p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}. <a href="/about/#disclaimer">Disclaimer</a>.</p>
+<p>© 2026 Polzeath Today. Site design and artwork. Please ask before reusing.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>window.SITE_DATA={data};window.CARPARK={json.dumps(CARPARK)};</script>
