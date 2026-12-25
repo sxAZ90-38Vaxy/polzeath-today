@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:44:45Z",
+ "updated": "2026-12-25T09:02:19Z",
  "tides": {
   "date": "2026-12-25",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
@@ -36,53 +36,61 @@
     "icon": "cloud",
     "max": 14,
     "min": 12,
-    "gust": 28
+    "gust": 27
    },
    {
     "date": "2026-12-26",
     "summary": "Light showers",
     "icon": "showers",
     "max": 13,
-    "min": 9,
-    "gust": 39
+    "min": 8,
+    "gust": 45
    },
    {
     "date": "2026-12-27",
     "summary": "Overcast",
     "icon": "cloud",
     "max": 12,
-    "min": 10,
-    "gust": 32
+    "min": 11,
+    "gust": 35
    },
    {
     "date": "2026-12-28",
-    "summary": "Overcast",
+    "summary": "Cloudy",
     "icon": "cloud",
     "max": 12,
     "min": 10,
-    "gust": 27
+    "gust": 30
    },
    {
     "date": "2026-12-29",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Light showers",
+    "icon": "showers",
     "max": 11,
-    "min": 8,
-    "gust": 36
+    "min": 7,
+    "gust": 39
    },
    {
     "date": "2026-12-30",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Light showers",
+    "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 41
+    "gust": 45
+   },
+   {
+    "date": "2026-12-31",
+    "summary": "Light showers",
+    "icon": "showers",
+    "max": 9,
+    "min": 8,
+    "gust": 44
    }
   ]
  },
  "alerts": [
   {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "level": "warn",
    "text": "Met Office beach safety warning: very large, powerful waves, with a very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
