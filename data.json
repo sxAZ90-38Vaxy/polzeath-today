@@ -1,38 +1,35 @@
 {
- "updated": "2026-12-24T05:47:07Z",
+ "updated": "2026-12-25T05:44:45Z",
  "tides": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
-  "source": "https://www.tidetimes.org.uk/padstow-tide-times",
+  "source": "https://www.uktides.com/england/south-west/padstow-calendar",
   "events": [
    {
+    "type": "low",
+    "time": "00:00",
+    "height": 0.97
+   },
+   {
     "type": "high",
-    "time": "05:03",
-    "height": 7.38
+    "time": "05:55",
+    "height": 7.62
    },
    {
     "type": "low",
-    "time": "11:39",
-    "height": 1.0
+    "time": "12:31",
+    "height": 0.8
    },
    {
     "type": "high",
-    "time": "17:32",
-    "height": 7.39
+    "time": "18:24",
+    "height": 7.48
    }
   ]
  },
  "forecast": {
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
-   {
-    "date": "2026-12-24",
-    "summary": "Overcast",
-    "icon": "cloud",
-    "max": 13,
-    "min": 12,
-    "gust": 32
-   },
    {
     "date": "2026-12-25",
     "summary": "Overcast",
@@ -100,14 +97,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2026-12-24",
-   "time": "15:00",
-   "title": "James Manders: Christmas Eve",
-   "where": "Surfside, Polzeath beach",
-   "text": "Acoustic set with mince pies and mulled wine.",
-   "url": "https://www.surfsidepolzeath.co.uk/events/james-manders-7/"
   },
   {
    "date": "2026-12-25",
