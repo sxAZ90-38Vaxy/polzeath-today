@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-25T09:02:19Z",
+ "updated": "2026-12-26T05:45:24Z",
  "tides": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
-  "source": "https://www.uktides.com/england/south-west/padstow-calendar",
+  "source": "https://www.tidetimes.org.uk/padstow-tide-times",
   "events": [
    {
     "type": "low",
-    "time": "00:00",
-    "height": 0.97
+    "time": "00:49",
+    "height": 0.89
    },
    {
     "type": "high",
-    "time": "05:55",
-    "height": 7.62
+    "time": "06:45",
+    "height": 7.71
    },
    {
     "type": "low",
-    "time": "12:31",
-    "height": 0.8
+    "time": "13:20",
+    "height": 0.75
    },
    {
     "type": "high",
-    "time": "18:24",
-    "height": 7.48
+    "time": "19:13",
+    "height": 7.43
    }
   ]
  },
@@ -31,44 +31,36 @@
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
-    "date": "2026-12-25",
-    "summary": "Overcast",
-    "icon": "cloud",
-    "max": 14,
-    "min": 12,
-    "gust": 27
-   },
-   {
     "date": "2026-12-26",
     "summary": "Light showers",
     "icon": "showers",
     "max": 13,
-    "min": 8,
+    "min": 9,
     "gust": 45
    },
    {
     "date": "2026-12-27",
-    "summary": "Overcast",
-    "icon": "cloud",
+    "summary": "Light rain",
+    "icon": "rain",
     "max": 12,
     "min": 11,
     "gust": 35
    },
    {
     "date": "2026-12-28",
-    "summary": "Cloudy",
-    "icon": "cloud",
+    "summary": "Sunny intervals",
+    "icon": "partcloud",
     "max": 12,
     "min": 10,
-    "gust": 30
+    "gust": 32
    },
    {
     "date": "2026-12-29",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 11,
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 12,
     "min": 7,
-    "gust": 39
+    "gust": 40
    },
    {
     "date": "2026-12-30",
@@ -76,21 +68,29 @@
     "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 45
+    "gust": 44
    },
    {
     "date": "2026-12-31",
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 8,
+    "min": 7,
     "gust": 44
+   },
+   {
+    "date": "2027-01-01",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 11,
+    "min": 10,
+    "gust": 34
    }
   ]
  },
  "alerts": [
   {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "level": "warn",
    "text": "Met Office beach safety warning: very large, powerful waves, with a very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
@@ -105,22 +105,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2026-12-25",
-   "time": "11:00",
-   "title": "Christmas Day swim",
-   "where": "Hayle Bay, Polzeath beach",
-   "text": "Informal, long-running festive dip with no organised safety cover and no lifeguards. Rock RNLI warns of powerful waves of around 2 metres that could be a serious risk to life, and asks people to think twice: it’s fine to give it a miss.",
-   "url": "https://www.outdoorswimmingsociety.com/festive-swims-list/"
-  },
-  {
-   "date": "2026-12-25",
-   "time": "Lunch, booking needed",
-   "title": "Christmas Day lunch at the Oystercatcher",
-   "where": "The Oystercatcher, Polzeath",
-   "text": "Four-course festive menu, £99 per person; booking recommended (01208 862371).",
-   "url": "https://www.oystercatcherpolzeath.co.uk/campaign/christmas-festive"
   },
   {
    "date": "2026-12-26",
