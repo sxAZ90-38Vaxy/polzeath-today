@@ -171,6 +171,12 @@ WALKS = [
  ("Lundy Bay and Port Quin", "Longer and hillier", "Beyond Pentire to the sheltered cove of Lundy Bay and on to the tiny hamlet of Port Quin. Come back the same way or by the inland lanes."),
  ("Over the dunes to Rock, then the ferry", "About 2.5 miles one way · easy", "From Daymer Bay along the estuary shore and over the dunes to Rock, then take the passenger ferry across to Padstow."),
 ]
+# (name, side of the village, description): Sites of Special Scientific Interest, shown on the community page
+SSSI = [
+ ("Pentire Peninsula", "North of the village", "Protected for its rocks, cliff-nesting seabirds and rare plants. Most of the seabirds nest on The Mouls, the island just offshore. Field eryngo, autumn squill and rock sea lavender grow close to the paths."),
+ ("Trebetherick Point", "South of the village", "A raised beach left by higher seas before the last ice age, with wind-blown sand above it that has hardened into rock. Geologists still argue about how its layer of boulders got there. The grassland on top is protected too."),
+ ("Rock Dunes", "Daymer Bay to Rock", "Sand dunes and the grassland of Brea Hill, home to scarce plants such as balm-leaved figwort, with fossil-bearing slates at Daymer Bay."),
+]
 # (name, where, description, optional list of (label, url) links)
 EAT = [
  ("Surfside", "On the beach", "Restaurant and Rum Bar right on the sand, known for rum cocktails, sunsets and a year-round programme of live music and DJs."),
@@ -191,7 +197,11 @@ ORGS = [
  ("St Minver Lowlands Parish Council", "https://www.stminverlowlands-pc.gov.uk/", "Covers Rock and Trebetherick next door."),
  ("Polzeath Marine Conservation Group", "https://www.polzeathmarineconservation.com/", "Volunteers who run the Marine Centre opposite the beach car park, with rock pool rambles, beach cleans and wildlife recording."),
  ("Polzeath Surf Life Saving Club", "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1044042/full-print", "Lifesaving training and competition on the beach for ages 8 and over."),
- ("Polzeath Village CIC", "https://www.facebook.com/p/Polzeath-Village-CIC-61579353813912/", "Community interest company helping to preserve the future of Polzeath, working alongside the Polzeath Beach Management Group. Holds drop-in events on village plans such as Coronation Gardens; news on their Facebook page."),
+ ("Polzeath Village CIC", "https://www.polzeathvillage.co.uk/", "Community interest company helping to preserve the future of Polzeath, working alongside the Polzeath Beach Management Group. Holds drop-in events on village plans such as Coronation Gardens, and posts beach ranger updates on its website."),
+ ("Polzeath Area Residents Association", None, "Known as PARA. Membership is open to anyone with an interest in the community."),
+ ("St Minver Community Hub", "https://www.stminvercommunityhub.org.uk/", "Community centre at Trewint Playing Fields, with workshops, social groups, a history group, youth football and rooms to hire."),
+ ("Polzeath Together", "https://www.pztogether.co.uk/", "Campaign for looking after the beach and respecting the people who share it, backed by the councils, emergency services and local businesses."),
+ ("Making Space for Sand: Polzeath", "https://www.makingspaceforsand.co.uk/locations/polzeath/", "Cornwall Council’s project on sand, dunes and the changing coast, with a page about Polzeath."),
  ("St Minver Link", "https://www.stminverlink.org/", "Volunteer-run community magazine for the parishes east of the Camel Estuary, with local news and events; £2 in local shops."),
  ("RNLI lifeguards at Polzeath", "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach", "Seasonal beach lifeguards; Rock RNLI lifeboat station covers the estuary."),
  ("National Trust: Pentire", "https://www.nationaltrust.org.uk/visit/cornwall/pentire", "The headland, farmland and coast north of the village, with a café and events through the year."),
@@ -518,7 +528,7 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, pr
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
     phead("Walks from Polzeath", "The South West Coast Path runs right through the village, with headlands one way and the Camel Estuary the other.") +
     '<section class="band"><div class="w"><div class="grid">' + "".join(f'<article class="card"><h3>{e(a)}</h3><p><strong>{e(b)}</strong></p><p>{e(c)}</p></article>' for a, b, c in WALKS) +
-    '</div><h2 style="margin-top:32px">Guided walks with a local</h2><p style="max-width:70ch">Local guide and beach artist Bill Bartlett leads themed walks from Polzeath: short “Famous Footsteps” strolls about the village’s famous visitors, and longer heritage walks on sandlarking, mining history, deep-time geology, sunsets and Betjeman’s Cornwall, including a gentle 3.7-mile circuit to Daymer Bay and St Enodoc. Book by phone or WhatsApp on 07486 461998; see <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks">his walks page</a> for current prices.</p><p class="small mut" style="margin-top:16px">Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
+    '</div><h2 style="margin-top:32px">Guided walks with a local</h2><p style="max-width:70ch">Local guide and beach artist Bill Bartlett leads themed walks from Polzeath: short “Famous Footsteps” strolls about the village’s famous visitors, and longer heritage walks on sandlarking, mining history, deep-time geology, sunsets and Betjeman’s Cornwall, including a gentle 3.7-mile circuit to Daymer Bay and St Enodoc. Book by phone or WhatsApp on 07486 461998; see <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks">his walks page</a> for current prices.</p><p class="small mut" style="margin-top:16px">These walks cross <a href="/community/#protected-coast">protected coast</a> with rare plants and nesting birds, so please keep to the paths. Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
 
 # Eat & drink
 pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
@@ -526,11 +536,15 @@ pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bar
     '<section><div class="w"><div class="cols">' + "".join(f'<div><h3>{e(a)}</h3><p class="small mut">{e(b)}</p><p>{e(c)}</p>' + (('<p class="small">' + " · ".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links[0]) + '</p>') if links else '') + '</div>' for a, b, c, *links in EAT) + '</div></div></section>')
 
 # Community
-pages["community"] = page("community", "Polzeath community groups and councils", "Who’s who in Polzeath: parish councils, beach rangers, the Marine Conservation Group, Surf Life Saving Club, RNLI and National Trust.",
+pages["community"] = page("community", "Polzeath community groups and councils", "Who’s who in Polzeath: parish councils, residents association, beach rangers, Marine Conservation Group and RNLI, plus the protected coast (SSSIs).",
     phead("The community", "The councils, volunteers and organisations that look after Polzeath.") +
-    '<section><div class="w"><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' for a, u, c in ORGS) + '</div>'
-    '<div class="prose"><h2>Beach rangers</h2><p>Polzeath has its own beach ranger service, set up by Cornwall Council in 2019 and since handed to St Minver Highlands Parish Council. The rangers help keep the beach clean and safe and explain the rules to visitors.</p>'
-    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The Marine Conservation Group, set up by local volunteers in 2012, runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p></div></div></section>')
+    '<section><div class="w"><div class="grid">' + "".join(f'<a class="card" href="{e(u)}"><h3>{e(a)}</h3><p>{e(c)}</p></a>' if u else f'<article class="card"><h3>{e(a)}</h3><p>{e(c)}</p></article>' for a, u, c in ORGS) + '</div>'
+    '<div class="prose" style="margin-top:32px"><h2>Beach rangers</h2><p>Polzeath has its own beach ranger service, set up by Cornwall Council in 2019 and since handed to St Minver Highlands Parish Council. The rangers help keep the beach clean and safe and explain the rules to visitors. Read the <a href="https://www.polzeathvillage.co.uk/beach-ranger">beach ranger updates</a> on the Polzeath Village CIC website.</p>'
+    '<h2>Marine conservation</h2><p>The shore here is part of the Polzeath Voluntary Marine Conservation Area, launched in 1995. The Marine Conservation Group, set up by local volunteers in 2012, runs the Marine Centre in the village, with rock pool rambles, beach cleans, school visits and wildlife recording.</p>'
+    '<h2>Local chat on Facebook</h2><p><a href="https://www.facebook.com/groups/519550575424669">We Love Rock and Polzeath</a> is a group for local information, chat and photos. <a href="https://www.facebook.com/p/Polzeath-Village-CIC-61579353813912/">Polzeath Village CIC</a> posts its news there too. You may need to log in to Facebook to see them.</p></div></div></section>'
+    '<section class="sandband" id="protected-coast"><div class="w"><h2>Our protected coast</h2><p style="max-width:70ch">Polzeath sits between two Sites of Special Scientific Interest (SSSIs), the national label for places with special wildlife or geology. A third covers the dunes towards Rock. Keep to the paths, leave plants and rocks where they are, and give nesting birds plenty of room.</p><div class="grid">' +
+    "".join(f'<article class="card"><h3>{e(a)}</h3><p><strong>{e(b)}</strong></p><p>{e(c)}</p></article>' for a, b, c in SSSI) +
+    '</div><p class="small mut" style="margin-top:16px">Sources: <a href="https://assets.publishing.service.gov.uk/media/5d961fd6ed915d399eb215de/marsland-mouth-newquay-nature-conservation-assessment.PDF">Natural England assessment (PDF)</a>, <a href="https://geoguide.scottishgeologytrust.org/page/1056">Geological Conservation Review: Trebetherick Point</a>. See also <a href="/walks/">walks from Polzeath</a>.</p></div></section>')
 
 # History
 pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
