@@ -536,7 +536,10 @@ parks = f"""<div class="parks">
 <p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
 <p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>
 <article class="park">{park_head("Tristram car park", TRIS_P)}<p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park · PL27 6TD</p>{park_dir("Tristram car park", TRIS_P)}
-<p>A privately run car park with ANPR number-plate cameras: <strong>pay at the machine when you arrive</strong>, or use the <strong>JustPark</strong> app, location code <strong>999893</strong>. Away from the tide, with a short walk down to the beach.</p>
+<p><strong>Open 7am to 11pm, no overnight parking.</strong> Away from the tide, with a walk down to the beach.</p>
+<p>Up to 1 hour £2, up to 2 hours £4.60, up to 3 hours £5.80, up to 4 hours £6.80, up to 6 hours £8.70, all day (until 11pm) £10.</p>
+<p><strong>Pay as soon as you arrive</strong>, at the machine (card or contactless) or with the <strong>JustPark</strong> app, location code <strong>999893</strong>. Cameras read number plates, so enter your registration correctly and pay for your whole stay: there’s a £100 charge if you don’t. No concessions for Blue Badge holders.</p>
+<p class="small mut">Run by Alliance Parking. Prices checked December 2026.</p>
 <p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
 <article class="park">{park_head("New Polzeath car park", NEW_P)}<p class="small mut">At the north end of the village · PL27 6UG</p>{park_dir("New Polzeath car park", NEW_P)}
 <p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
