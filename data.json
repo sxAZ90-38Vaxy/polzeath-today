@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:44:47Z",
+ "updated": "2026-12-27T09:01:52Z",
  "tides": {
   "date": "2026-12-27",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
@@ -32,11 +32,11 @@
   "days": [
    {
     "date": "2026-12-27",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Overcast",
+    "icon": "cloud",
     "max": 12,
     "min": 11,
-    "gust": 35
+    "gust": 34
    },
    {
     "date": "2026-12-28",
@@ -44,14 +44,14 @@
     "icon": "partcloud",
     "max": 12,
     "min": 10,
-    "gust": 32
+    "gust": 34
    },
    {
     "date": "2026-12-29",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Overcast",
+    "icon": "cloud",
     "max": 12,
-    "min": 7,
+    "min": 8,
     "gust": 40
    },
    {
@@ -59,7 +59,7 @@
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 7,
+    "min": 6,
     "gust": 44
    },
    {
@@ -68,15 +68,23 @@
     "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 44
+    "gust": 40
    },
    {
     "date": "2027-01-01",
     "summary": "Light rain",
     "icon": "rain",
-    "max": 11,
-    "min": 10,
-    "gust": 34
+    "max": 10,
+    "min": 8,
+    "gust": 35
+   },
+   {
+    "date": "2027-01-02",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 10,
+    "min": 8,
+    "gust": 28
    }
   ]
  },
