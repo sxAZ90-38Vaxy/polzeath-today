@@ -13,11 +13,11 @@
    },
    {
     "date": "2026-12-28",
-    "summary": "Overcast",
-    "icon": "cloud",
+    "summary": "Drizzle",
+    "icon": "rain",
     "max": 12,
     "min": 10,
-    "gust": 33
+    "gust": 31
    },
    {
     "date": "2026-12-29",
@@ -69,14 +69,14 @@
   "date": "2026-12-27",
   "items": []
  },
- "updated": "2026-12-27T12:38:45Z",
+ "updated": "2026-12-27T16:58:08Z",
  "met": {
   "date": "2026-12-27",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
     "date": "2026-12-27",
-    "summary": "Overcast",
+    "summary": "Cloudy",
     "icon": "cloud",
     "max": 12,
     "min": 11,
@@ -87,7 +87,7 @@
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 11,
-    "min": 9,
+    "min": 10,
     "gust": 34
    },
    {
@@ -96,15 +96,15 @@
     "icon": "cloud",
     "max": 12,
     "min": 8,
-    "gust": 39
+    "gust": 41
    },
    {
     "date": "2026-12-30",
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 6,
-    "gust": 45
+    "min": 7,
+    "gust": 42
    },
    {
     "date": "2026-12-31",
@@ -112,28 +112,29 @@
     "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 38
+    "gust": 41
    },
    {
     "date": "2027-01-01",
-    "summary": "Light rain",
-    "icon": "rain",
-    "max": 9,
+    "summary": "Light showers",
+    "icon": "showers",
+    "max": 11,
     "min": 8,
-    "gust": 37
+    "gust": 36
    },
    {
     "date": "2027-01-02",
-    "summary": "Light rain",
-    "icon": "rain",
-    "max": 10,
-    "min": 7
+    "summary": "Light showers",
+    "icon": "showers",
+    "max": 11,
+    "min": 8,
+    "gust": 30
    }
   ]
  },
  "beach": {
   "date": "2026-12-27",
-  "checked": "12:38",
+  "checked": "16:58",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
@@ -164,7 +165,7 @@
  },
  "paths": {
   "date": "2026-12-27",
-  "checked": "12:38",
+  "checked": "16:58",
   "items": []
  }
 }
