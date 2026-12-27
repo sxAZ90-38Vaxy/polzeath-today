@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:01:52Z",
+ "updated": "2026-12-27T10:12:36Z",
  "tides": {
   "date": "2026-12-27",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
@@ -90,9 +90,9 @@
  },
  "alerts": [
   {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "level": "warn",
-   "text": "Met Office beach safety warning: very large, powerful waves, with a very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance.",
+   "text": "Met Office beach safety warning: very large, powerful waves (2.3 to 2.6 metres), with a very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
   }
  ],
