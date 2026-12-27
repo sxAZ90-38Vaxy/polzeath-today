@@ -236,6 +236,8 @@ EAT = [
   [("Website", "http://www.tubestation.org/")], "Tubestation, Polzeath"),
  ("The Mowhay", "Trebetherick", "Restaurant and art gallery a short way from the village, cooking dishes from around the world with local seafood and meat. It closes for parts of the winter, so check before you go.",
   [("Website and opening times", "https://www.themowhay.com/"), ("Book a table", "https://www.themowhay.com/bookings")], "The Mowhay, Trebetherick PL27 6SE"),
+ ("St Moritz Hotel", "Trebetherick", "Hotel with the Brasserie for seasonal, local food (breakfast and dinner), a café, Sunday roasts, afternoon tea and Fish & Chips Fridays. In winter the Brasserie closes from after breakfast on Monday until breakfast on Thursday. Anyone can book the tennis court by the hour. The indoor pool, and the outdoor pool in season, are for hotel guests and members.",
+  [("Restaurant and opening times", "https://stmoritzhotel.co.uk/dine/"), ("Pools, gym and tennis", "https://stmoritzhotel.co.uk/leisure-pools-gym-wellness-facilities/")], "St Moritz Hotel, Trebetherick PL27 6SD"),
  ("Village shops", "Seafront", "A convenience store, surf shops for wetsuits, boards and beach kit, and a couple of clothes shops.", [], ""),
 ]
 ORGS = [
