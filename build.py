@@ -2,7 +2,7 @@
 """Build polzeath.today: turns data.json + the content below into static HTML pages.
 Run after every data.json update:  python3 build.py
 """
-import json, html, datetime, math, os, hashlib
+import json, html, datetime, math, os, hashlib, urllib.parse
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -523,16 +523,22 @@ other = ('Winter (1 November to 31 March): 9am to 4pm, from £1.30 an hour; free
          'Summer (1 April to 31 October): 9am to 6pm, from £2.50 an hour; evenings £2.30; free midnight to 9am.')
 highs = [x for x in T["events"] if x["type"] == "high"] if tides_ok else []
 tide_line = ("High water today: " + ", ".join(f'{x["time"]} ({float(x["height"]):.1f} m)' for x in highs) + ". ") if highs else ""
+def directions(place):
+    """Google Maps directions from wherever the visitor is; opens the Maps app on a phone that has it."""
+    return "https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;hl=en-GB&amp;destination=" + urllib.parse.quote_plus(place)
+def park_head(name, place): return f'<h3><a href="{directions(place)}">{name}</a></h3>'
+def park_dir(name, place): return f'<p><a class="btn cta" href="{directions(place)}" aria-label="Directions to {name}">Directions</a></p>'
+BEACH_P, TRIS_P, NEW_P = "Polzeath Beach Car Park, Polzeath PL27 6SS", "Tristram Car Park, Polzeath PL27 6TD", "New Polzeath Car Park, Polzeath PL27 6UG"
 parks = f"""<div class="parks">
-<article class="park"><h3>Polzeath Beach car park</h3><p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>
+<article class="park">{park_head("Polzeath Beach car park", BEACH_P)}<p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>{park_dir("Polzeath Beach car park", BEACH_P)}
 <p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. <span data-only="{e(T["date"])}">{e(tide_line)}</span>On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
 {tariff}<p class="small mut">{other}</p>
 <p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
 <p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>
-<article class="park"><h3>Tristram car park</h3><p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park</p>
+<article class="park">{park_head("Tristram car park", TRIS_P)}<p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park · PL27 6TD</p>{park_dir("Tristram car park", TRIS_P)}
 <p>A privately run car park with ANPR number-plate cameras: <strong>pay at the machine when you arrive</strong>, or use the JustPark app. Away from the tide, with a short walk down to the beach.</p>
 <p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
-<article class="park"><h3>New Polzeath car park</h3><p class="small mut">At the north end of the village</p>
+<article class="park">{park_head("New Polzeath car park", NEW_P)}<p class="small mut">At the north end of the village · PL27 6UG</p>{park_dir("New Polzeath car park", NEW_P)}
 <p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
 </div>"""
 # Bus 96 winter timetable (Transport for Cornwall, from 9 December 2026). Checked 20 December 2026.
