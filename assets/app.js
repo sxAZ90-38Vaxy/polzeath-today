@@ -313,12 +313,40 @@ const cardBtn=$('cardBtn');if(cardBtn)cardBtn.addEventListener('click',async()=>
  finally{cardBtn.disabled=false}});
 
 /* ---------- add to home screen ---------- */
+/* "Get the app": Android and desktop Chrome can install in one tap; everyone else gets steps for their own phone.
+   Returning phone visitors also see a small bar, which stays away for 90 days once closed. ?app=ios or ?app=android previews it. */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
-let deferred=null;const ib=$('installBtn');
+{
+const ua=navigator.userAgent,ask=(location.search.match(/[?&]app=(ios|android)\b/)||[])[1],store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ios=ask?ask==='ios':/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=ask?ask==='android':/Android/.test(ua);
+const inApp=!ask&&/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly/i.test(ua),otherIos=ios&&/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
+const installed=!ask&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true);
+let deferred=null,bar=null;const ib=$('installBtn');
+const shareIcon='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Share icon"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+function steps(){
+ if(inApp)return ['Open this page in your normal browser: tap the menu (usually <b>•••</b>) and choose <b>Open in browser</b>.','Then tap <b>Get the app</b> again.'];
+ if(ios)return [otherIos?`Tap the Share button ${shareIcon}, usually in or beside the address bar.`:`Tap the Share button ${shareIcon} in Safari. Can’t see it? Tap <b>•••</b> first.`,'Scroll down and tap <b>Add to Home Screen</b>. You may need to tap <b>More</b> to see it.','Tap <b>Add</b>.'];
+ return ['Open your browser’s menu (usually <b>⋮</b> or <b>☰</b>).','Tap <b>Add to Home screen</b> or <b>Install app</b>.','Confirm with <b>Add</b> or <b>Install</b>.']}
+function sheet(){
+ const d=document.createElement('dialog');d.className='appsheet';d.setAttribute('aria-labelledby','appT');
+ d.innerHTML=`<img src="/assets/icons/icon-192.png" width="56" height="56" alt=""><h2 id="appT">${ios||android?'Put Polzeath today on your phone':'Install Polzeath today'}</h2><p>It’s free, there’s no app store, and it opens like any other app. Saved pages work even without signal.</p><ol>${steps().map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="btn cta">Got it</button>`;
+ d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>d.remove());
+ document.body.append(d);d.showModal()}
+function hideBar(){if(bar){bar.remove();bar=null}}
+async function getApp(){hideBar();
+ if(deferred){const p=deferred;deferred=null;p.prompt();const r=await p.userChoice.catch(()=>null);if(r&&r.outcome==='accepted'&&ib)ib.hidden=true;else store.set('appbar',Date.now());return}
+ store.set('appbar',Date.now());sheet()}
+function showBar(){if(bar||installed||!(ios||android))return;
+ bar=document.createElement('div');bar.className='appbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Get the app');
+ bar.innerHTML='<img src="/assets/icons/icon-192.png" width="40" height="40" alt=""><span><b>Polzeath today</b><br>Tides and surf, one tap away</span><button type="button" class="btn cta">Get the app</button><button type="button" class="x" aria-label="Close">×</button>';
+ bar.querySelector('.cta').addEventListener('click',getApp);bar.querySelector('.x').addEventListener('click',()=>{store.set('appbar',Date.now());hideBar()});document.body.append(bar)}
+if(ib){ib.addEventListener('click',getApp);if((ios||android)&&!installed)ib.hidden=false}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ib)ib.hidden=false});
-if(ib)ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.hidden=true});
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&$('iosTip'))$('iosTip').hidden=false;
+addEventListener('appinstalled',()=>{hideBar();if(ib)ib.hidden=true;store.set('appbar',Date.now()+3650*864e5)});
+/* the bar: only from the second page viewed, and not on the emergency page */
+const seen=+store.get('views')||0;store.set('views',seen+1);
+if((ask||(seen>=1&&Date.now()-(+store.get('appbar')||0)>90*864e5))&&!/^\/lifeguards\//.test(location.pathname))setTimeout(showBar,ask?300:4000);
+}
 {const ob=$('offline');if(ob){const f=()=>{ob.hidden=navigator.onLine};f();addEventListener('online',f);addEventListener('offline',f)}}
 
 /* ---------- live beach car park status: the camera counts cars on board and publishes the number over MQTT ---------- */

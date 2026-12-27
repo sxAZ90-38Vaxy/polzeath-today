@@ -371,8 +371,7 @@ cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hou
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Local groups, looking after the beach, and the protected coast.")]
 home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today</h1>
 <p>Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall: today’s tides and weather, whether dogs are allowed on the beach, lifeguards, parking, events and local news. Refreshed every morning.</p>
-<div class="acts"><button type="button" class="btn" id="cardBtn">Share today’s card</button><button type="button" class="btn share" data-title="Polzeath today">Share</button><button type="button" class="btn" id="installBtn" hidden>Add to Home Screen</button></div>
-<p class="small" id="iosTip" hidden style="color:#cfe4ea;margin-top:8px">To add Polzeath today to your phone: tap the Share icon in Safari, then “Add to Home Screen”.</p>
+<div class="acts"><button type="button" class="btn cta" id="installBtn" hidden>Get the app</button><button type="button" class="btn" id="cardBtn">Share today’s card</button><button type="button" class="btn share" data-title="Polzeath today">Share</button></div>
 <div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
 <div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
