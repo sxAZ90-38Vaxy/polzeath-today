@@ -529,6 +529,7 @@ def directions(place):
 def park_head(name, place): return f'<h3><a href="{directions(place)}">{name}</a></h3>'
 def park_dir(name, place): return f'<p><a class="btn cta" href="{directions(place)}" aria-label="Directions to {name}">Directions</a></p>'
 BEACH_P, TRIS_P, NEW_P = "Polzeath Beach Car Park, Polzeath PL27 6SS", "Tristram Car Park, Polzeath PL27 6TD", "New Polzeath Car Park, Polzeath PL27 6UG"
+PENT_P = "Pentireglaze National Trust Car Park, Pentire PL27 6QY"
 parks = f"""<div class="parks">
 <article class="park">{park_head("Polzeath Beach car park", BEACH_P)}<p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>{park_dir("Polzeath Beach car park", BEACH_P)}
 <p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. <span data-only="{e(T["date"])}">{e(tide_line)}</span>On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
@@ -542,7 +543,13 @@ parks = f"""<div class="parks">
 <p class="small mut">Run by Alliance Parking. Prices checked December 2026.</p>
 <p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
 <article class="park">{park_head("New Polzeath car park", NEW_P)}<p class="small mut">At the north end of the village · PL27 6UG</p>{park_dir("New Polzeath car park", NEW_P)}
-<p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
+<p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps. Public toilets are in the north-west corner of the car park.</p></article>
+<article class="park">{park_head("Pentireglaze car park (National Trust)", PENT_P)}<p class="small mut">On Pentire headland, a short drive from the village · PL27 6QY</p>{park_dir("Pentireglaze car park", PENT_P)}
+<p><strong>Open dawn until dusk, no overnight parking.</strong> The start of the walk round Pentire Point and The Rumps, with a café, toilets and electric car charging. In winter the toilets are only open when the café is.</p>
+<p>Up to 1 hour £2.50, up to 4 hours £5, all day £9. <strong>Free for National Trust members</strong> (scan your card for a ticket) and Blue Badge holders.</p>
+<p>The machine takes coins only and gives no change, or use the <strong>JustPark</strong> app, location code <strong>80647</strong>.</p>
+<p class="small mut">Prices checked December 2026.</p>
+<p class="small mut">Source: <a href="https://www.nationaltrust.org.uk/visit/cornwall/pentire">National Trust</a>.</p></article>
 </div>"""
 # Bus 96 winter timetable (Transport for Cornwall, from 9 December 2026). Checked 20 December 2026.
 BUS96 = {"from": "2026-12-09", "checked": "December 2026", "stale_after": "2027-03-31",
@@ -579,13 +586,13 @@ gq = [("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs betw
 fh, fs = faq(gq)
 park_schema = [{"@type": "ParkingFacility", "name": "Polzeath Beach car park", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressCountry": "GB"}, "openingHours": "Mo-Su 00:00-23:59", "url": "https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/"}]
 pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Getting to and from Polzeath: car parks and prices, the 96 bus and the last bus home, local taxi numbers, and the Padstow ferry.",
-    phead("Parking and getting here", "Three car parks, the 96 bus, taxis and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
+    phead("Parking and getting here", "Four car parks, the 96 bus, taxis and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
     f'<section><div class="w"><h2>Where to park</h2>{parks}<p class="small mut" style="margin-top:14px">To see how busy the beach is before you set off, check the <a href="/#cam">live beach webcam</a>. Please don’t park on verges or in passing places.</p></div></section>'
     f'<section class="sandband"><div class="w"><h2>Buses</h2>{bus_html}</div></section>'
     f'<section><div class="w"><h2>Taxis</h2>{taxi_html}</div></section>'
     '<section class="sandband"><div class="w prose"><h2>Toilets, showers and water</h2><ul>'
     '<li><strong>Coronation Gardens</strong>, at the head of the beach: public toilets, with outdoor showers for rinsing off sand and salt.</li>'
-    '<li><strong>New Polzeath car park</strong>: public toilets.</li>'
+    '<li><strong>New Polzeath car park</strong>: public toilets, in the north-west corner.</li>'
     '<li><strong>Free drinking water</strong>: a dolphin refill station at the top of Polzeath beach, on the grass by the bridge next to the main beach car park (<a href="https://www.google.com/maps?q=50.57315,-4.91577&hl=en-GB">map</a>), and another in Rock on the slipway by the Padstow ferry. Both were set up by <a href="https://www.polzeathmarineconservation.com/">Polzeath Marine Conservation Group</a>; the Polzeath one was the first of its kind on a UK beach. Bring a bottle.</li></ul>'
     '<p class="small mut">Opening times vary, and the toilets may be closed in winter. Know the current times? <a href="/have-your-say/?about=correction">Tell us</a>.</p>'
     '<p><strong>Lost child, lost property or first aid?</strong> Find the Beach Ranger, or <a href="/lifeguards/">the lifeguards</a> in season.</p></div></section>'
