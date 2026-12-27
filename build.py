@@ -367,7 +367,7 @@ T = D["tides"]; tides_ok = T["date"] == TODAY
 ev_html, ev_schema = events_list(limit=4)
 cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hourly."), ("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The 7-day forecast for Polzeath."),
          ("dogs", "Dogs on the beach", "When dogs are allowed, and where to go in summer."), ("lifeguards", "Lifeguards & safety", "Patrol times, flags and rip currents."),
-         ("getting-here", "Parking & travel", "Car parks, the 96 bus and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
+         ("getting-here", "Parking & travel", "Car parks, buses, trains, taxis and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Local groups, looking after the beach, and the protected coast.")]
 home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today</h1>
 <p>Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall: today’s tides and weather, whether dogs are allowed on the beach, lifeguards, parking, events and local news. Refreshed every morning.</p>
@@ -571,6 +571,28 @@ bus_html = (f'<div class="parks"><article class="park"><h3>Last bus</h3>'
     f'<p><strong>To Rock and Wadebridge:</strong> {", ".join(BUS96["to_wadebridge"])}</p>'
     f'<p><strong>Arriving from Wadebridge and Rock:</strong> {", ".join(BUS96["from_wadebridge"])}</p>'
     '<p class="small mut">Monday to Friday. Most buses carry on to Port Isaac. Live times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a> or the Transport for Cornwall app.</p></article></div>')
+# Trains at Bodmin Parkway: direct London trains and the 57 bus on an ordinary weekday, read for "sample" from traksy.uk (Network Rail schedule data).
+# National timetables change in mid-May and mid-December: after "stale_after" the page says times may have changed.
+RAIL = {"checked": "December 2026", "sample": "Tuesday 12 January 2027", "stale_after": "2027-05-15",
+        "to_london": ["06:09", "07:19", "08:26", "09:32", "10:31", "11:36", "13:31", "15:32", "17:31", "19:03"], "sleeper_to_london": "23:08",
+        "from_london": ["10:26", "11:55", "13:50", "15:59", "18:03", "19:02", "20:13", "21:11", "21:53"], "sleeper_from_london": "06:26",
+        "bus57_from_station": ["07:31", "08:00", "09:45", "10:45", "11:45", "12:45", "13:45", "15:45", "16:45", "17:45", "19:27", "20:10", "21:15"],
+        "bus57_last_for_96": "16:45"}  # takes about 45 minutes to Wadebridge bus station, in time for the last 96 to Polzeath
+STATION_P = "Bodmin Parkway Station, PL30 4BB"
+rail_html = ('<div class="parks">'
+    f'<article class="park">{park_head("Bodmin Parkway station", STATION_P)}<p class="small mut">The nearest main-line station · about 17 miles from Polzeath · PL30 4BB</p>{park_dir("Bodmin Parkway station", STATION_P)}'
+    '<p>Direct trains to London Paddington, Reading, Exeter, Plymouth, Truro and Penzance. There’s a car park, a café and usually a few taxis, but book one ahead if you’re relying on it.</p>'
+    '<p><strong>Live times:</strong> <a href="https://www.nationalrail.co.uk/live-trains/departures/bodmin-parkway/">departures</a> · <a href="https://www.nationalrail.co.uk/live-trains/arrivals/bodmin-parkway/">arrivals</a></p></article>'
+    '<article class="park"><h3>London trains</h3>'
+    + ('<p><strong>These times may have changed.</strong> Check the live times before you travel.</p>' if TODAY > RAIL["stale_after"] else '')
+    + f'<p><strong>To London Paddington:</strong> {", ".join(RAIL["to_london"])}, and a sleeper at {RAIL["sleeper_to_london"]}.</p>'
+    f'<p><strong>Arriving from London Paddington:</strong> {", ".join(RAIL["from_london"])}, and a sleeper at {RAIL["sleeper_from_london"]}.</p>'
+    f'<p class="small mut">Direct trains on an ordinary weekday, about 4 hours. Weekends, holidays and engineering work are different, and the sleeper doesn’t run every night, so always check the live times. Checked {RAIL["checked"]}.</p></article>'
+    '<article class="park"><h3>To the station by bus</h3>'
+    '<p>Take the <strong>96</strong> from Polzeath to Wadebridge bus station, then the <strong>57</strong> to Bodmin Parkway, which takes about 45 minutes. Leave plenty of time to change.</p>'
+    f'<p><strong>57 from the station to Wadebridge:</strong> {", ".join(RAIL["bus57_from_station"])}</p>'
+    + ('' if bus_stale else f'<p><strong>Coming to Polzeath?</strong> Catch the 57 by {RAIL["bus57_last_for_96"]} to meet the last 96, which leaves Wadebridge at 17:45. After that, or on a winter Sunday, you’ll need a taxi or a lift.</p>')
+    + f'<p class="small mut">Monday to Friday; checked {RAIL["checked"]}. Timetable: <a href="https://bustimes.org/services/57-liskeard-bodmin-padstow">service 57</a>.</p></article></div>')
 TAXIS = [  # (name, base, phone, note, source label, source url). Firms that say they cover Polzeath and Rock.
  ("SW Taxis", "Rock", "07849 976903", "Local Rock firm covering Rock, Trebetherick, Polzeath, Port Isaac, Wadebridge and Padstow. Book well ahead.", "SW Taxis website", "https://www.swtaxis.co.uk/"),
  ("Mid Cornwall Taxis", "Padstow", "07785 233777", "Family-run, 24 hours; covers Padstow, Wadebridge, Polzeath and Rock. Recommended by Padstow Tourist Information Centre.", "Mid Cornwall Taxis website", "https://www.midcornwalltaxis.co.uk/"),
@@ -589,18 +611,19 @@ gq = [("Is there a bus to Polzeath?", "Yes. Go Cornwall Bus service 96 runs betw
       ("What is the nearest railway station?", "Bodmin Parkway, on the main line from London Paddington, about 17 miles away.", "Bodmin Parkway, about 17 miles away.")]
 fh, fs = faq(gq)
 park_schema = [{"@type": "ParkingFacility", "name": "Polzeath Beach car park", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressCountry": "GB"}, "openingHours": "Mo-Su 00:00-23:59", "url": "https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/"}]
-pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Getting to and from Polzeath: car parks and prices, the 96 bus and the last bus home, local taxi numbers, and the Padstow ferry.",
-    phead("Parking and getting here", "Four car parks, the 96 bus, taxis and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
+pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, prices and tides", "Getting to and from Polzeath: car parks and prices, the 96 bus and the last bus home, trains from Bodmin Parkway, local taxi numbers, and the Padstow ferry.",
+    phead("Parking and getting here", "Four car parks, the 96 bus, trains, taxis and a ferry. Polzeath is about 7 miles from Wadebridge, through St Minver on narrow lanes.") +
     f'<section><div class="w"><h2>Where to park</h2>{parks}<p class="small mut" style="margin-top:14px">To see how busy the beach is before you set off, check the <a href="/#cam">live beach webcam</a>. Please don’t park on verges or in passing places.</p></div></section>'
     f'<section class="sandband"><div class="w"><h2>Buses</h2>{bus_html}</div></section>'
-    f'<section><div class="w"><h2>Taxis</h2>{taxi_html}</div></section>'
-    '<section class="sandband"><div class="w prose"><h2>Toilets, showers and water</h2><ul>'
+    f'<section><div class="w"><h2>Trains</h2>{rail_html}</div></section>'
+    f'<section class="sandband"><div class="w"><h2>Taxis</h2>{taxi_html}</div></section>'
+    '<section><div class="w prose"><h2>Toilets, showers and water</h2><ul>'
     '<li><strong>Coronation Gardens</strong>, at the head of the beach: public toilets, with outdoor showers for rinsing off sand and salt.</li>'
     '<li><strong>New Polzeath car park</strong>: public toilets, in the north-west corner.</li>'
     '<li><strong>Free drinking water</strong>: a dolphin refill station at the top of Polzeath beach, on the grass by the bridge next to the main beach car park (<a href="https://www.google.com/maps?q=50.57315,-4.91577&hl=en-GB">map</a>), and another in Rock on the slipway by the Padstow ferry. Both were set up by <a href="https://www.polzeathmarineconservation.com/">Polzeath Marine Conservation Group</a>; the Polzeath one was the first of its kind on a UK beach. Bring a bottle.</li></ul>'
     '<p class="small mut">Opening times vary, and the toilets may be closed in winter. Know the current times? <a href="/have-your-say/?about=correction">Tell us</a>.</p>'
     '<p><strong>Lost child, lost property or first aid?</strong> Find the Beach Ranger, or <a href="/lifeguards/">the lifeguards</a> in season.</p></div></section>'
-    f'<section><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
+    f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
