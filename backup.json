@@ -9,7 +9,7 @@
     "icon": "cloud",
     "max": 12,
     "min": 10,
-    "gust": 34
+    "gust": 33
    },
    {
     "date": "2026-12-28",
@@ -69,7 +69,7 @@
   "date": "2026-12-27",
   "items": []
  },
- "updated": "2026-12-27T10:41:48Z",
+ "updated": "2026-12-27T11:56:22Z",
  "met": {
   "date": "2026-12-27",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
@@ -133,7 +133,7 @@
  },
  "beach": {
   "date": "2026-12-27",
-  "checked": "10:41",
+  "checked": "11:56",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
