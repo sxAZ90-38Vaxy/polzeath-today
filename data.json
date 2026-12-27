@@ -1,43 +1,35 @@
 {
- "updated": "2026-12-26T05:45:24Z",
+ "updated": "2026-12-27T05:44:47Z",
  "tides": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
-  "source": "https://www.tidetimes.org.uk/padstow-tide-times",
+  "source": "https://www.uktides.com/england/south-west/padstow-calendar",
   "events": [
    {
     "type": "low",
-    "time": "00:49",
-    "height": 0.89
+    "time": "01:35",
+    "height": 0.94
    },
    {
     "type": "high",
-    "time": "06:45",
-    "height": 7.71
+    "time": "07:32",
+    "height": 7.66
    },
    {
     "type": "low",
-    "time": "13:20",
-    "height": 0.75
+    "time": "14:07",
+    "height": 0.86
    },
    {
     "type": "high",
-    "time": "19:13",
-    "height": 7.43
+    "time": "20:00",
+    "height": 7.24
    }
   ]
  },
  "forecast": {
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
-   {
-    "date": "2026-12-26",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 13,
-    "min": 9,
-    "gust": 45
-   },
    {
     "date": "2026-12-27",
     "summary": "Light rain",
@@ -105,14 +97,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "17:00",
-   "title": "House & Spouse: Boxing Day party",
-   "where": "Surfside, Polzeath beach",
-   "text": "Boxing Day DJ party.",
-   "url": "https://www.surfsidepolzeath.co.uk/events/house-spouse-7/"
   },
   {
    "date": "2026-12-27",
