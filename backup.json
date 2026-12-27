@@ -1,0 +1,73 @@
+{
+ "forecast": {
+  "date": "2026-12-27",
+  "source": "https://open-meteo.com/",
+  "days": [
+   {
+    "date": "2026-12-27",
+    "summary": "Overcast",
+    "icon": "cloud",
+    "max": 12,
+    "min": 10,
+    "gust": 35
+   },
+   {
+    "date": "2026-12-28",
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 12,
+    "min": 9,
+    "gust": 32
+   },
+   {
+    "date": "2026-12-29",
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 12,
+    "min": 10,
+    "gust": 36
+   },
+   {
+    "date": "2026-12-30",
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 11,
+    "min": 7,
+    "gust": 36
+   },
+   {
+    "date": "2026-12-31",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 8,
+    "min": 7,
+    "gust": 37
+   },
+   {
+    "date": "2027-01-01",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 11,
+    "min": 6,
+    "gust": 38
+   },
+   {
+    "date": "2027-01-02",
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 8,
+    "min": 3,
+    "gust": 20
+   }
+  ]
+ },
+ "waves": {
+  "date": "2026-12-27",
+  "max": 3.3
+ },
+ "warnings": {
+  "date": "2026-12-27",
+  "items": []
+ },
+ "updated": "2026-12-27T10:00:05Z"
+}
