@@ -108,6 +108,14 @@
   },
   {
    "date": "2026-12-27",
+   "time": "20:00",
+   "title": "Live music: Ben Nicholls",
+   "where": "The Oystercatcher, Polzeath",
+   "text": "Live music from 8pm to 10pm.",
+   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
+  },
+  {
+   "date": "2026-12-27",
    "time": "Meet 08:45",
    "title": "Festive Trust10 trail run",
    "where": "Pentire (National Trust)",
@@ -131,12 +139,36 @@
    "url": "https://www.surfsidepolzeath.co.uk/events/the-payback-3/"
   },
   {
+   "date": "2026-12-29",
+   "time": "21:00",
+   "title": "Music bingo: hits of 2026",
+   "where": "The Oystercatcher, Polzeath",
+   "text": "Bingo with the year’s chart songs, and prizes. £5 to enter, with proceeds to charity.",
+   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
+  },
+  {
    "date": "2026-12-30",
    "time": "17:00",
    "title": "DJ Caro",
    "where": "Surfside, Polzeath beach",
    "text": "DJ set.",
    "url": "https://www.surfsidepolzeath.co.uk/events/dj-caro-6/"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "20:00",
+   "title": "Big Fat Quiz of the Year",
+   "where": "The Oystercatcher, Polzeath",
+   "text": "A quiz looking back at 2026, with a charity raffle and silent auction.",
+   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "19:30",
+   "title": "New Year’s Eve party",
+   "where": "The Oystercatcher, Polzeath",
+   "text": "Live music from Mike Fox until 9.30pm, then Sharknado from 10pm until late, with a midnight countdown.",
+   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
   },
   {
    "date": "2026-12-31",
