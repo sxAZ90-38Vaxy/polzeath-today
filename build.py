@@ -36,6 +36,23 @@ for k in ("met", "forecast"):  # the Met Office page read by GitHub, then Open-M
         D["forecast"] = {"source": BACKUP[k]["source"], "backup": TODAY, "days": BACKUP[k]["days"]}
 if D["tides"]["date"] != TODAY and BACKUP.get("tides"):
     D["tides"] = {**D["tides"], **BACKUP["tides"]}
+# Weekly regulars. The next date is added to the events automatically, skipping any date the venue already has something else on in data.json.
+# weekday: Monday is 0. "until" is the last date the venue has published, so an old listing drops off by itself: check with them and extend it.
+WEEKLY = [
+ {"weekday": 2, "time": "20:00", "title": "Charity quiz night", "where": "The Oystercatcher, Polzeath", "until": "2027-03-22", "every": "Every Wednesday, 8pm",
+  "text": "Weekly quiz in aid of a different charity each month. £2 per person; booking essential (01208 862371).", "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"},
+]
+WEEKLY = [w for w in WEEKLY if w["until"] >= TODAY]
+for w in WEEKLY:
+    for n in range(28):
+        d = NOW.date() + datetime.timedelta(days=n); iso = d.isoformat()
+        if d.weekday() != w["weekday"] or iso > w["until"] or any(x["date"] == iso and x["where"] == w["where"] for x in D["events"]): continue
+        D["events"].append({"date": iso, **{k: w[k] for k in ("time", "title", "where", "text", "url")}})
+        break
+D["events"].sort(key=lambda x: (x["date"], x.get("time", "")))
+def weekly_html():
+    if not WEEKLY: return ""
+    return "<h2>Every week</h2><ul>" + "".join(f'<li><b>{e(w["title"])}</b> <span class="mut">{e(w["every"])} · {e(w["where"])}</span><br>{e(w["text"])} <a href="{e(w["url"])}">Details</a></li>' for w in WEEKLY) + "</ul>"
 FC_BACKUP = "open-meteo" in D["forecast"]["source"]
 FC_NAME = "Open-Meteo" if FC_BACKUP else "the Met Office"
 MET_URL = "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
@@ -418,7 +435,7 @@ pages["tides"] = page("tides", "Polzeath tide times today", "Polzeath tide times
 # What's on
 eh, es = events_list()
 pages["whats-on"] = page("whats-on", "What’s on in Polzeath", "Events in and around Polzeath, Cornwall: National Trust Pentire, beach cleans, rock pool rambles, festive swims and more. Updated daily.",
-    phead("What’s on in Polzeath", "Upcoming events in Polzeath and close by. Past events drop off automatically; follow each link for full details and booking.") + f'<section class="sandband"><div class="w"><h2>Gigs and nights out</h2>{nights_html()}</div></section><section><div class="w"><h2>All events</h2>{eh}</div></section>', es)
+    phead("What’s on in Polzeath", "Upcoming events in Polzeath and close by. Past events drop off automatically; follow each link for full details and booking.") + f'<section class="sandband"><div class="w"><h2>Gigs and nights out</h2>{nights_html()}{weekly_html()}</div></section><section><div class="w"><h2>All events</h2>{eh}</div></section>', es)
 
 # News
 pages["news"] = page("news", "Polzeath news", "Recent news about Polzeath, Cornwall from the parish councils, RNLI, National Trust, Met Office and local press, with links to each source.",
