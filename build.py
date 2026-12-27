@@ -545,7 +545,9 @@ parks = f"""<div class="parks">
 <p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
 <article class="park">{park_head("New Polzeath car park", NEW_P)}<p class="small mut">At the north end of the village · PL27 6UG</p>{park_dir("New Polzeath car park", NEW_P)}
 <p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps. Public toilets are in the north-west corner of the car park.</p>
-<p>Open 24 hours. You can pay with the <strong>JustPark</strong> app, location code <strong>956435</strong>. It’s run by Corserv Solutions, not Cornwall Council’s parking service, so check the signs for prices and rules when you arrive.</p>
+<p>Open 24 hours. JustPark lists prices from £2.60 an hour, and £11.50 a day; they may differ by season.</p>
+<p>You can pay with the <strong>JustPark</strong> app, location code <strong>956435</strong>. It’s run by Corserv Solutions, not Cornwall Council’s parking service, so check the signs for prices and rules when you arrive.</p>
+<p class="small mut">Prices from JustPark, December 2026.</p>
 <p class="small mut">Source: <a href="https://www.justpark.com/uk/parking/wadebridge/s/bishop-s-hill-rd-wadebridge-pl27-6ug/">JustPark</a>.</p></article>
 <article class="park">{park_head("Pentireglaze car park (National Trust)", PENT_P)}<p class="small mut">On Pentire headland, a short drive from the village · PL27 6QY</p>{park_dir("Pentireglaze car park", PENT_P)}
 <p><strong>Open dawn until dusk, no overnight parking.</strong> The start of the walk round Pentire Point and The Rumps, with a café, toilets and electric car charging. In winter the toilets are only open when the café is.</p>
