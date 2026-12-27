@@ -536,7 +536,7 @@ parks = f"""<div class="parks">
 <p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
 <p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>
 <article class="park">{park_head("Tristram car park", TRIS_P)}<p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park · PL27 6TD</p>{park_dir("Tristram car park", TRIS_P)}
-<p>A privately run car park with ANPR number-plate cameras: <strong>pay at the machine when you arrive</strong>, or use the JustPark app. Away from the tide, with a short walk down to the beach.</p>
+<p>A privately run car park with ANPR number-plate cameras: <strong>pay at the machine when you arrive</strong>, or use the <strong>JustPark</strong> app, location code <strong>999893</strong>. Away from the tide, with a short walk down to the beach.</p>
 <p class="small mut">Source: <a href="https://polzeathcamping.co.uk/tristram/arrival">Tristram touring park</a>.</p></article>
 <article class="park">{park_head("New Polzeath car park", NEW_P)}<p class="small mut">At the north end of the village · PL27 6UG</p>{park_dir("New Polzeath car park", NEW_P)}
 <p>Often quieter than the beach car park, and handy for the coast path to Pentire Point and The Rumps.</p></article>
