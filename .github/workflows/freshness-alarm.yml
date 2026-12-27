@@ -49,7 +49,7 @@ jobs:
                   out.append(f"The site's data could not be read ({type(ex).__name__}: {ex}).")
               try:
                   b = json.loads(get("/backup.json"))
-                  old = [k for k in ("met", "beach", "tides", "forecast", "waves", "warnings") if b.get(k, {}).get("date") != today]
+                  old = [k for k in ("met", "beach", "tides", "paths", "forecast", "waves", "warnings") if b.get(k, {}).get("date") != today]
                   if old: out.append(f"The backup data was not collected today: {', '.join(old)} (see the \"Backup data\" workflow).")
               except Exception as ex:
                   out.append(f"The backup data could not be read ({type(ex).__name__}: {ex}).")

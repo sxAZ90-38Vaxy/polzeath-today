@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Backup data for polzeath.today, collected by GitHub Actions (.github/workflows/backup-data.yml), not by Claude.
 Writes backup.json: the Met Office 7-day forecast and beach safety warning, Padstow tides, a second forecast and today's biggest waves
-from Open-Meteo, and official Met Office weather warnings for Cornwall. It never touches data.json.
+from Open-Meteo, official Met Office weather warnings for Cornwall, and coast path closures near Polzeath. It never touches data.json.
 build.py uses the forecasts and tides only when those in data.json are not today's, and shows the warnings whenever data.json has none.
 Each source is independent: if one fails, its previous values stay, with their own date, and build.py ignores old ones."""
 import datetime, html, json, os, re, sys, time, urllib.request
@@ -15,6 +15,7 @@ WAVES = "https://marine-api.open-meteo.com/v1/marine?latitude=50.60&longitude=-4
 WARNINGS = "https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/sw"
 
 MET = "https://weather.metoffice.gov.uk/forecast/gbux8nu67?new-design=false&date="  # the older design has the beach warning in the page itself
+PATHS = "https://www.southwestcoastpath.org.uk/walk-coast-path/south-west-coast-path-national-trail/route-changes/"
 TIDES = "https://www.tidetimes.co.uk/padstow-tide-times"
 
 def get(url):
@@ -84,6 +85,18 @@ def beach(today):
         out["warning"] = ". ".join([lead] + [x[:1].upper() + x[1:] for x in (text(li).lstrip("• ") for li in re.findall(r"<li>(.*?)</li>", m[1], re.S))]) + "."
     return out
 
+# Places on the coast path between Port Isaac and the Rock ferry. (Newquay has its own West and East Pentire.)
+NEAR = re.compile(r"\b(Port Isaac|Port Quin|Portquin|Porteath|Lundy Bay|Epphaven|(?<!West )(?<!East )Pentire|Pentireglaze|The Rumps|Polzeath|Trebetherick|Greenaway|Daymer|St Enodoc|Brea Hill|Rock)\b")
+
+def paths(today):
+    """Closures and diversions near Polzeath on the official South West Coast Path list."""
+    page = get(PATHS).decode("utf-8", "replace")
+    items = re.findall(r'<h3><a href="(/walk-coast-path/[^"]*/route-changes/\d+/)">(.*?)</a></h3>\s*<p>(.*?)</p>', page, re.S)
+    if len(items) < 5 or "North Cornwall" not in page: raise ValueError("coast path list not recognised")
+    near = [{"title": text(t), "text": text(b), "url": "https://www.southwestcoastpath.org.uk" + u} for u, t, b in items
+            if NEAR.search(text(t) + " " + text(b)) and "route improvement" not in text(t).lower()]
+    return {"date": today, "checked": datetime.datetime.now(ZoneInfo("Europe/London")).strftime("%H:%M"), "items": near}
+
 def tides(today):
     page = get(TIDES).decode("utf-8", "replace"); d = datetime.date.fromisoformat(today)
     m = re.search(rf"<h2>{d:%A} {d.day}(?:st|nd|rd|th) {d:%B}, {d.year}</h2>(.*?)(?=<h2|\Z)", page, re.S)
@@ -128,11 +141,11 @@ def main():
     try: b = json.load(open(FILE))
     except Exception: b = {}
     failed = []
-    for name, fn in (("met", met_forecast), ("beach", beach), ("tides", tides), ("forecast", forecast), ("waves", waves), ("warnings", warnings)):
+    for name, fn in (("met", met_forecast), ("beach", beach), ("tides", tides), ("paths", paths), ("forecast", forecast), ("waves", waves), ("warnings", warnings)):
         try: b[name] = fn(today)
         except Exception as ex:
             failed.append(name); print(f"::warning::{name} not updated: {type(ex).__name__}: {ex}")
-    if len(failed) == 6: sys.exit("No source could be read")
+    if len(failed) == 7: sys.exit("No source could be read")
     b["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(b, open(FILE, "w"), indent=1, ensure_ascii=False)
     print(json.dumps(b, indent=1))

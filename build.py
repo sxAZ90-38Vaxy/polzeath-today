@@ -202,11 +202,16 @@ def news_list(limit=15):
     return '<div class="news">' + "".join(f'<a href="{e(x["url"])}"><time datetime="{e(x["date"])}">{nice(x["date"], "%-d %b %Y")}</time><div><h3>{e(x["title"])}</h3><span>{e(x["source"])}</span></div></a>' for x in n) + "</div>"
 
 # ---------- content ----------
+# (name, distance and grade, description, links [(label, url)], car park for directions). Distances from the National Trust and South West Coast Path.
 WALKS = [
- ("Pentire Point and The Rumps", "About 4 miles round · moderate", "North from New Polzeath on the South West Coast Path to Pentire Point and the Iron Age cliff fort on The Rumps. Look out for seals, and for Newland island off the point. Return across National Trust farmland."),
- ("Daymer Bay and St Enodoc Church", "About 3 miles round · easy", "South along the coast path past Greenaway to Daymer Bay, then across the golf course to St Enodoc Church, which spent centuries half buried in the dunes. Sir John Betjeman is buried in its churchyard."),
- ("Lundy Bay and Port Quin", "Longer and hillier", "Beyond Pentire to the sheltered cove of Lundy Bay and on to the tiny hamlet of Port Quin. Come back the same way or by the inland lanes."),
- ("Over the dunes to Rock, then the ferry", "About 2.5 miles one way · easy", "From Daymer Bay along the estuary shore and over the dunes to Rock, then take the passenger ferry across to Padstow."),
+ ("Pentire Point and The Rumps", "3.4 miles round · moderate · 2 to 3 hours", "A circuit of the headland from the National Trust car park at Pentireglaze, or join it at the beach in New Polzeath. Follow the coast path to Pentire Point and the Iron Age cliff fort on The Rumps. Look out for seals, and for Newland island off the point. There are steps, cliff edges and mud after rain.",
+  [("Route and map", "https://www.nationaltrust.org.uk/visit/cornwall/pentire/pentire-headland-walk")], "Pentireglaze National Trust Car Park, Pentire PL27 6QY"),
+ ("Daymer Bay and St Enodoc Church", "3 to 4 miles round · easy", "South along the coast path past Greenaway to Daymer Bay, then across the golf course to St Enodoc Church, which spent centuries half buried in the dunes. Sir John Betjeman is buried in its churchyard. You can start from the village or from Daymer Bay.",
+  [], "Daymer Bay Car Park, Trebetherick PL27 6SA"),
+ ("Lundy Bay and Port Quin", "3.75 miles round · moderate · about 2 hours", "Clifftops, a sheltered cove and the tiny hamlet of Port Quin, on a circuit from the Lundy Bay car park. Expect steep slopes, steps, stiles and mud after rain, so wear sturdy shoes. To walk there and back from Polzeath along the coast path is much longer.",
+  [("Route and map", "https://www.nationaltrust.org.uk/visit/cornwall/pentire/lundy-bay-and-port-quin-walk")], "Lundy Bay Car Park, PL27 6QZ"),
+ ("Over the dunes to Rock, then the ferry", "About 3 miles one way · easy", "From Polzeath past Daymer Bay, along the estuary shore and over the dunes to Rock, then take the passenger ferry across to Padstow. The ferry only runs in the daytime, the last boat back is much earlier in winter, and it takes cards only. Check the times before you set off, so you aren’t stranded in Padstow.",
+  [("Ferry times", "https://padstow-harbour.co.uk/ferry/"), ("This stretch of the coast path", "https://www.southwestcoastpath.org.uk/walksdb/149/")], ""),
 ]
 # (name, side of the village, description): Sites of Special Scientific Interest, shown on the community page
 SSSI = [
@@ -641,9 +646,21 @@ pages["getting-here"] = page("getting-here", "Parking in Polzeath: car parks, pr
     f'<section class="sandband"><div class="w prose"><h2>Buses, ferry and trains: questions</h2>{fh}<p class="small mut">Bus times: <a href="https://www.transportforcornwall.co.uk/services/TFCN/96">Transport for Cornwall, service 96</a>.</p></div></section>', [fs] + park_schema)
 
 # Walks
+PATH_URL = "https://www.southwestcoastpath.org.uk/walk-coast-path/south-west-coast-path-national-trail/route-changes/"
+def path_notice():
+    """Coast path closures near Polzeath, from the official list (collected by tools/backup.py)."""
+    p = BACKUP.get("paths")
+    if p and p["items"]:
+        return "".join(f'<div class="oldnote"><strong>Coast path notice: {e(x["title"])}</strong><p>{e(x["text"])} <a href="{e(x["url"])}">Official details</a></p></div>' for x in p["items"])
+    said = (f"No closures or diversions were listed between Port Isaac and Rock when we checked at {p['checked']} on {nice(TODAY)}. New cliff falls can take time to be listed, so follow any signs on the path." if p
+            else "We haven’t been able to check for coast path closures today.")
+    return f'<p class="small"><strong>Is the coast path open?</strong> {e(said)} <a href="{PATH_URL}">Official route changes</a></p>'
+def walk_card(name, info, text, links, place):
+    ls = [f'<a href="{e(u)}">{e(t)}</a>' for t, u in links] + ([f'<a href="{directions(place)}" aria-label="Directions to the car park for {e(name)}">Directions to the car park</a>'] if place else [])
+    return f'<article class="card"><h3>{e(name)}</h3><p><strong>{e(info)}</strong></p><p>{e(text)}</p><p class="eatlinks">{"".join(ls)}</p></article>'
 pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
     phead("Walks from Polzeath", "The South West Coast Path runs right through the village, with headlands one way and the Camel Estuary the other.") +
-    '<section class="band"><div class="w"><div class="grid">' + "".join(f'<article class="card"><h3>{e(a)}</h3><p><strong>{e(b)}</strong></p><p>{e(c)}</p></article>' for a, b, c in WALKS) +
+    '<section class="band"><div class="w">' + path_notice() + '<div class="grid">' + "".join(walk_card(*x) for x in WALKS) +
     '</div><h2 style="margin-top:32px">Guided walks with a local</h2><p style="max-width:70ch">Local guide and beach artist Bill Bartlett leads themed walks from Polzeath: short “Famous Footsteps” strolls about the village’s famous visitors, and longer heritage walks on sandlarking, mining history, deep-time geology, sunsets and Betjeman’s Cornwall, including a gentle 3.7-mile circuit to Daymer Bay and St Enodoc. Book by phone or WhatsApp on 07486 461998; see <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks">his walks page</a> for current prices.</p><p class="small mut" style="margin-top:16px">These walks cross <a href="/community/#protected-coast">protected coast</a> with rare plants and nesting birds, so please keep to the paths. Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
 
 # Eat & drink

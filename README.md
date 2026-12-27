@@ -7,7 +7,7 @@ The `main` branch is protected by a GitHub ruleset: it cannot be deleted or forc
 ## How it stays up to date
 
 1. **Daily refresh** (Claude, 05:37): updates `data.json` with the Met Office forecast, beach warning, tides, events and news.
-2. **Backup data** (GitHub Actions, four times a day): updates `backup.json` with the Met Office forecast and beach warning, tides, a second forecast (Open-Meteo), wave heights and official weather warnings. `build.py` uses these to fill any gap the daily refresh leaves.
+2. **Backup data** (GitHub Actions, four times a day): updates `backup.json` with the Met Office forecast and beach warning, tides, a second forecast (Open-Meteo), wave heights, official weather warnings and coast path closures. `build.py` uses these to fill any gap the daily refresh leaves.
 3. **Morning check** (Claude, 08:47): re-runs the refresh if it left anything out of date.
 4. **Freshness alarm** (GitHub Actions, 09:41 UTC): opens an issue, which emails the owner, if the live site or the backup is still out of date.
 
