@@ -39,6 +39,7 @@ const tidesToday=()=>D.tides&&D.tides.date===ukToday()?D.tides:null;
 const isoAdd=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const niceDay=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}).replace(',','');
 function wxFrom(){const ds=(D.forecast&&D.forecast.days)||[],o=ukParts(new Date(D.updated||0)),up=o.year+'-'+o.month+'-'+o.day;
+ if(D.forecast&&D.forecast.backup)return D.forecast.backup; /* collected separately by GitHub, on this date */
  if(!ds.length)return up;const st=isoAdd(ds[ds.length-1].date,-6);return st<up?st:up}
 const wxOld=()=>wxFrom()<ukToday();
 function dogStatus(t){const o=ukParts(t),mo=+o.month,d=+o.day,h=+o.hour;const season=(mo>5||(mo===5&&d>=15))&&mo<10;

@@ -22,6 +22,21 @@ except Exception:
 NOW = datetime.datetime.now(UK)
 VER = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("site.css", "app.js")}
 TODAY = NOW.date().isoformat()
+# Backup data collected on GitHub without Claude (tools/backup.py). Each part counts only if it was collected today.
+try:
+    BACKUP = {k: v for k, v in json.load(open(os.path.join(ROOT, "backup.json"))).items() if isinstance(v, dict) and v.get("date") == TODAY}
+except Exception:
+    BACKUP = {}
+def forecast_current(f):
+    """True if the 7 days start today. A forecast with days cut off the front is an old one."""
+    d = [x["date"] for x in f.get("days", [])]
+    return bool(d) and d[0] == TODAY and d[-1] >= (NOW.date() + datetime.timedelta(days=6)).isoformat()
+if not forecast_current(D["forecast"]) and forecast_current(BACKUP.get("forecast", {})):
+    D["forecast"] = {"source": BACKUP["forecast"]["source"], "backup": TODAY, "days": BACKUP["forecast"]["days"]}
+FC_BACKUP = bool(D["forecast"].get("backup"))
+FC_NAME = "Open-Meteo" if FC_BACKUP else "the Met Office"
+MET_URL = "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
+BIG_WAVES = 2.5  # metres offshore: at or above this, the site shows its own caution when there is no Met Office beach warning for today
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
 def day(s): return datetime.date.fromisoformat(s)
@@ -71,7 +86,7 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 </main>
 <footer><div class="w">
 <nav aria-label="All pages">{foot}</nav>
-<p>An independent guide to Polzeath, Cornwall. Forecast from the Met Office; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}. <a href="/about/#disclaimer">Disclaimer</a>.</p>
+<p>An independent guide to Polzeath, Cornwall. Forecast from {FC_NAME}; tide predictions for Padstow; events and news gathered from public sources with links to each. Last refreshed {upd.strftime('%A %-d %B %Y, %H:%M')}. <a href="/about/#disclaimer">Disclaimer</a>.</p>
 <p>© 2026 Polzeath Today. Site design and artwork. Please ask before reusing.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -272,9 +287,25 @@ CAM = ('<div class="cam" id="cam"><button type="button" class="camplay" data-src
        '<p class="small mut">Live from the south-west end of the beach. If it doesn’t start, <a href="https://www.youtube.com/@polzeathhouse/live">watch on YouTube</a>. Community webcam hosted by Polzeath House.</p>')
 
 def alerts_html():
+    """Warnings for today, from three independent places: the Met Office beach warning (data.json), the official weather warnings feed
+    and the wave forecast (backup.json). With no Met Office beach warning, it always says so: silence would look like an all-clear."""
+    tile = lambda label, text, url="": (f'<div class="tile alert" data-date="{TODAY}" style="margin-top:14px"><small>{e(label)}</small><span>{e(text)}'
+                                        + (f' <a href="{e(url)}">Details</a>' if url else "") + "</span></div>")
     a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
+    out = [tile("Warning today", x["text"]) for x in a]
+    if not any("weather warning" in x["text"].lower() for x in a):
+        out += [tile("Met Office weather warning", x["title"] + ". " + x["text"], x["url"]) for x in BACKUP.get("warnings", {}).get("items", [])]
+    if not a:
+        w = BACKUP.get("waves", {}).get("max")
+        if w is not None and w >= BIG_WAVES:
+            out.append(tile("Large waves today", f"Waves of up to about {w:.1f} m are forecast offshore. Keep well back from the water’s edge and the rocks. This is our automatic check of the wave forecast, not a Met Office warning."))
+        # An alert from an earlier day is only left in data.json when the refresh could not check whether it still applies
+        old = max((x["date"] for x in D.get("alerts", []) if x["date"] < TODAY), default="")
+        lead = (f"There was a beach safety warning on {nice(old)}, and we haven’t been able to confirm whether it still applies." if old
+                else "We have no Met Office beach safety warning for today, but that is not an all-clear.")
+        out.append(f'<p class="small seacheck">{lead} Check the <a href="{MET_URL}">Met Office</a> before going in the sea.</p>')
     # The empty .oldnote is filled in by app.js if the page is being read on a later day than its data (see "honest when out of date").
-    return '<div class="oldnote" hidden></div>' + "".join(f'<div class="tile alert" data-date="{e(x["date"])}" style="margin-top:14px"><small>Warning today</small><span>{e(x["text"])}</span></div>' for x in a)
+    return '<div class="oldnote" hidden></div>' + "".join(out)
 
 # Gigs and nights out: evening events (start 17:00 or later) and anything at a music/night venue.
 NIGHT_VENUES = ["Surfside", "Oystercatcher", "Pityme Inn", "Mariners", "Rock Inn"]
@@ -309,7 +340,7 @@ pages = {}
 # Home
 T = D["tides"]; tides_ok = T["date"] == TODAY
 ev_html, ev_schema = events_list(limit=4)
-cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hourly."), ("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The Met Office 7-day forecast for Polzeath."),
+cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hourly."), ("tides", "Tide times", "Today’s high and low water, with a live chart."), ("weather", "Weather", "The 7-day forecast for Polzeath."),
          ("dogs", "Dogs on the beach", "When dogs are allowed, and where to go in summer."), ("lifeguards", "Lifeguards & safety", "Patrol times, flags and rip currents."),
          ("getting-here", "Parking & travel", "Car parks, the 96 bus and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Local groups, looking after the beach, and the protected coast.")]
@@ -357,9 +388,11 @@ pages["surf"] = page("surf", "Polzeath surf forecast, bellyboarding and swimming
     f'<section class="sandband"><div class="w prose"><h2>Surfing at Polzeath</h2>{fh}</div></section>', [fs])
 
 # Weather
-w = phead("Polzeath weather", "The Met Office forecast for Polzeath for the week ahead, refreshed every morning.") + f"""
+FC_SOURCE = (f'<p class="small mut">The Met Office forecast could not be collected today, so this is a backup from <a href="{e(D["forecast"]["source"])}">Open-Meteo</a>. See also the <a href="{MET_URL}">Met Office forecast for Polzeath</a>.</p>' if FC_BACKUP else
+             f'<p class="small mut">Source: <a href="{e(D["forecast"]["source"])}">Met Office forecast for Polzeath</a>, which also has hour-by-hour detail, UV and beach safety advice.</p>')
+w = phead("Polzeath weather", f"The forecast for Polzeath for the week ahead, from {FC_NAME}, refreshed every morning.") + f"""
 <section><div class="w"><div class="answer" id="wxToday">{"Today: " + e(next((x["summary"] + f', {x["max"]}° / {x["min"]}°' for x in D["forecast"]["days"] if x["date"] == TODAY), "forecast updating"))}</div>{alerts_html()}{week_html()}
-<p class="small mut">Source: <a href="{e(D["forecast"]["source"])}">Met Office forecast for Polzeath</a>, which also has hour-by-hour detail, UV and beach safety advice.</p>
+{FC_SOURCE}
 <div class="prose"><h2>Weather on this coast</h2><p>Polzeath faces north-west across Hayle Bay, so Atlantic weather arrives quickly and the wind direction matters as much as the temperature. Onshore westerlies bring surf and spray; winds off the land (roughly south-easterly, depending on the tide) blow offshore, which tidies the waves but can carry inflatables and paddleboards out to sea. Lifeguards fly an orange windsock when the wind is offshore.</p></div></div></section>"""
 pages["weather"] = page("weather", "Polzeath weather forecast", "Met Office 7-day weather forecast for Polzeath, Cornwall, with wind gusts and any beach safety warnings. Updated daily.", w)
 
@@ -646,7 +679,7 @@ pages["jobs"] = page("jobs", "Seasonal jobs in Polzeath", "Seasonal and summer j
 pages["about"] = page("about", "About Polzeath today", "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
     phead("About this site", "An independent guide to Polzeath, made by people who love the village.") +
     '<section><div class="w prose"><h2>What it is</h2><p>Polzeath today brings together the practical things people ask about the village in one place: tides, weather, beach rules, safety, parking, events and news. It is independent and not run by any council, business or tourism body.</p>'
-    '<h2>How it stays current</h2><p>Every morning the site collects the Met Office forecast and any warnings for Polzeath, the day’s tide predictions for Padstow, and new events and news from public sources such as the parish councils, the National Trust, the RNLI and local groups. Each item links to where it came from. Sunrise, sunset, the moon and whether dogs are allowed right now are worked out live in your browser.</p>'
+    '<h2>How it stays current</h2><p>Every morning the site collects the Met Office forecast and any warnings for Polzeath, the day’s tide predictions for Padstow, and new events and news from public sources such as the parish councils, the National Trust, the RNLI and local groups. Each item links to where it came from. If the Met Office forecast can’t be collected, a backup from <a href="https://open-meteo.com/">Open-Meteo</a> is used and the weather page says so. Sunrise, sunset, the moon and whether dogs are allowed right now are worked out live in your browser.</p>'
     '<h2 id="disclaimer">Disclaimer</h2><p>Polzeath today is an independent guide, provided free for general information. We gather it from public sources and check it, but it may be incomplete, out of date or wrong. Weather forecasts, tide predictions, surf ratings and bus times are predictions, not guarantees.</p>'
     '<p>Nothing on this site is professional safety, medical or travel advice. Always follow lifeguards, beach signs, the Coastguard and the emergency services, and use your own judgement in and around the sea, on the rocks and on the cliffs.</p>'
     '<p>Taxis, events, businesses and other listings are included for convenience and are not endorsements. We’re not connected with any of them, so please check details with them directly. Links to other websites are provided for information, and we’re not responsible for their content.</p>'
@@ -713,7 +746,7 @@ manifest = {
                   (("Surf", "/surf/"), ("Tides", "/tides/"), ("What's on", "/whats-on/"), ("Lifeguards & safety", "/lifeguards/"))],
 }
 open(os.path.join(ROOT, "manifest.webmanifest"), "w").write(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-sw_ver = hashlib.md5((json.dumps(D, sort_keys=True, default=str) + json.dumps(JOBS) + VER["site.css"] + VER["app.js"]).encode()).hexdigest()[:8]
+sw_ver = hashlib.md5((json.dumps(D, sort_keys=True, default=str) + json.dumps(BACKUP, sort_keys=True) + json.dumps(JOBS) + VER["site.css"] + VER["app.js"]).encode()).hexdigest()[:8]
 open(os.path.join(ROOT, "sw.js"), "w").write(f"""/* Generated by build.py. Saves the main pages so the site works offline once installed or visited; always tries the network first so content stays fresh. */
 const C='polzeath-{sw_ver}',PRE={json.dumps(APP_PAGES + APP_ASSETS)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{{cache:'reload'}})).catch(()=>{{}})))).then(()=>self.skipWaiting())));

@@ -1,0 +1,45 @@
+# Backup data for polzeath.today. Runs on GitHub, not Claude, so the forecast and sea/weather warnings stay current
+# even when the daily Claude refresh cannot read the Met Office page. It only adds backup.json and rebuilds the pages;
+# it never changes data.json. Times (UTC) avoid the 05:37 Europe/London refresh, in winter and in summer.
+name: Backup data
+on:
+  schedule:
+    - cron: "23 2,7,11,16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/backup-data.yml", "tools/backup.py"]
+permissions:
+  contents: write
+  pages: write
+concurrency: backup-data
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install pillow --break-system-packages
+      - name: Collect, build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/backup.py
+          cp backup.json /tmp/backup.json
+          for n in 1 2 3 4; do
+            # Always build on the newest main, so a refresh that landed meanwhile is kept
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/backup.json backup.json
+            python3 build.py
+            git add -A && git commit -q -m "Backup data $(TZ=Europe/London date '+%F %H:%M')"
+            if git push -q origin HEAD:main; then
+              # Pushes made with this token do not start a Pages build by themselves
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Could not push"; exit 1

@@ -4,6 +4,13 @@ A living village guide to Polzeath, Cornwall. `index.html` is the site; `data.js
 
 The `main` branch is protected by a GitHub ruleset: it cannot be deleted or force-pushed. Ordinary pushes, including the daily refresh, still work.
 
+## How it stays up to date
+
+1. **Daily refresh** (Claude, 05:37): updates `data.json` with the Met Office forecast, beach warning, tides, events and news.
+2. **Backup data** (GitHub Actions, four times a day): updates `backup.json` with a second forecast, wave heights and official weather warnings. `build.py` uses its forecast only when the Met Office one is not today's.
+3. **Morning check** (Claude, 08:47): re-runs the refresh if it left anything out of date.
+4. **Freshness alarm** (GitHub Actions, 09:41 UTC): opens an issue, which emails the owner, if the live site or the backup is still out of date.
+
 ## Copyright
 
 © 2026 Polzeath Today. Site design and artwork, including the icon. Please ask before reusing. Forecasts, tide times, event listings and news come from the sources linked on the site and are not covered by this notice.

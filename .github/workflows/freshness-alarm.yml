@@ -47,6 +47,12 @@ jobs:
               except Exception as ex:
                   out.append(f"The site's data could not be read ({type(ex).__name__}: {ex}).")
               try:
+                  b = json.loads(get("/backup.json"))
+                  old = [k for k in ("forecast", "waves", "warnings") if b.get(k, {}).get("date") != today]
+                  if old: out.append(f"The backup data was not collected today: {', '.join(old)} (see the \"Backup data\" workflow).")
+              except Exception as ex:
+                  out.append(f"The backup data could not be read ({type(ex).__name__}: {ex}).")
+              try:
                   if f"Last refreshed {now:%A} {now.day} {now:%B %Y}" not in get("/"): out.append("The home page does not show today's refresh date.")
               except Exception as ex:
                   out.append(f"The home page could not be loaded ({type(ex).__name__}: {ex}).")
