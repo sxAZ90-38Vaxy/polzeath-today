@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Backup data for polzeath.today, collected by GitHub Actions (.github/workflows/backup-data.yml), not by Claude.
-Writes backup.json: a 7-day forecast, today's biggest waves and official Met Office weather warnings for Cornwall.
-build.py uses the forecast only when the Met Office one in data.json is not today's. It never touches data.json.
+Writes backup.json: the Met Office 7-day forecast and beach safety warning, Padstow tides, a second forecast and today's biggest waves
+from Open-Meteo, and official Met Office weather warnings for Cornwall. It never touches data.json.
+build.py uses the forecasts and tides only when those in data.json are not today's, and shows the warnings whenever data.json has none.
 Each source is independent: if one fails, its previous values stay, with their own date, and build.py ignores old ones."""
-import datetime, json, os, re, sys, time, urllib.request
+import datetime, html, json, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,6 +13,9 @@ FORECAST = ("https://api.open-meteo.com/v1/forecast?latitude=50.574&longitude=-4
             "temperature_2m_min,wind_gusts_10m_max&wind_speed_unit=mph&timezone=Europe%2FLondon&forecast_days=7")
 WAVES = "https://marine-api.open-meteo.com/v1/marine?latitude=50.60&longitude=-4.98&daily=wave_height_max&timezone=Europe%2FLondon&past_days=7&forecast_days=2"
 WARNINGS = "https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/sw"
+
+MET = "https://weather.metoffice.gov.uk/forecast/gbux8nu67?new-design=false&date="  # the older design has the beach warning in the page itself
+TIDES = "https://www.tidetimes.co.uk/padstow-tide-times"
 
 def get(url):
     for n in range(3):
@@ -31,6 +35,64 @@ def words(code):
                        ((85, 86), ("Snow showers", "showers")), ((95, 96, 99), ("Thunderstorms", "rain"))):
         if code in codes: return out
     raise ValueError(f"unknown weather code {code}")
+
+def text(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+def met_icon(summary):
+    w = summary.lower()
+    for words_, icon in ((("shower",), "showers"), (("rain", "drizzle", "thunder", "sleet", "hail"), "rain"), (("sunny intervals", "partly"), "partcloud"),
+                         (("sunny", "clear"), "sun"), (("cloud", "overcast", "fog", "mist", "snow"), "cloud")):
+        if any(x in w for x in words_): return icon
+    raise ValueError(f"unknown Met Office summary {summary!r}")
+
+_met = {}
+def met_page(today):
+    """The Met Office page, checked to be today's, split into {date: that day's tab}"""
+    if not _met:
+        page = get(MET + today).decode("utf-8")
+        parts = re.split(r'<li class="day-tab[^"]*" id="dayTab\d+" data-date="(\d{4}-\d\d-\d\d)">', page)
+        tabs = {d: t.split('id="viewport-container"')[0] for d, t in zip(parts[1::2], parts[2::2])}
+        if not tabs or min(tabs) != today: raise ValueError(f"Met Office page starts on {min(tabs, default='no date')}")
+        _met.update(page=page, tabs=tabs)
+    return _met["page"], _met["tabs"]
+
+def met_forecast(today):
+    page, tabs = met_page(today); days = []
+    for i in range(7):
+        date = (datetime.date.fromisoformat(today) + datetime.timedelta(days=i)).isoformat()
+        t = tabs[date]
+        summary = html.unescape(re.search(r'alt="([^"]+?);?" class="tab-icon"', t)[1])
+        summary = re.sub(r" (day|night)$", "", summary).replace("Light shower", "Light showers").replace("Heavy shower", "Heavy showers").replace("showerss", "showers")
+        temp = lambda k: int(re.search(k + r" (?:day|night)time temperature: (-?\d+)", t)[1])
+        sec = re.search(rf'<div id="{date}" class="forecast-table-section">(.*?)(?=<div id="\d{{4}}-\d\d-\d\d" class="forecast-table-section">|<div id="tide-day-0"|\Z)', page, re.S)[1]
+        row = re.search(r'wind-gust-unit.*?</tr>', sec, re.S)
+        gusts = [int(x) for x in re.findall(r'<div class="bold" data-unit="windSpeed" data-mph="(\d+)"', row[0])] if row else []
+        x = {"date": date, "summary": summary, "icon": met_icon(summary), "max": temp("Maximum"), "min": temp("Minimum")}
+        if gusts: x["gust"] = max(gusts)
+        days.append(x)
+    return {"date": today, "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67", "days": days}
+
+def beach(today):
+    """The Met Office "Beach safety today" box. No box counts as "no warning" only if the beach part of the page is there."""
+    _, tabs = met_page(today); t = tabs[today]
+    if 'class="beach-summary-text"' not in t: raise ValueError("beach section not found")
+    m = re.search(r'beach-safety-advice.*?<div class="main-content[^"]*">(.*?)</div>', t, re.S)
+    if not m and "beach-safety" in t: raise ValueError("beach warning layout not recognised")
+    out = {"date": today, "checked": datetime.datetime.now(ZoneInfo("Europe/London")).strftime("%H:%M"), "warning": None}
+    if m:
+        lead = text(re.search(r"<span>(.*?)</span>", m[1], re.S)[1])
+        out["warning"] = ". ".join([lead] + [x[:1].upper() + x[1:] for x in (text(li).lstrip("• ") for li in re.findall(r"<li>(.*?)</li>", m[1], re.S))]) + "."
+    return out
+
+def tides(today):
+    page = get(TIDES).decode("utf-8", "replace"); d = datetime.date.fromisoformat(today)
+    m = re.search(rf"<h2>{d:%A} {d.day}(?:st|nd|rd|th) {d:%B}, {d.year}</h2>(.*?)(?=<h2|\Z)", page, re.S)
+    if not m: raise ValueError("tide page is not today's")
+    ev = [{"type": k.lower(), "time": t, "height": float(h)} for k, t, h in re.findall(
+        r"<dt>(High|Low) Tide:</dt>\s*<dd>(\d\d:\d\d)</dd>\s*<dt>Height:</dt>\s*<dd>([\d.]+)m</dd>", m[1])]
+    if not 3 <= len(ev) <= 5 or [e["time"] for e in ev] != sorted(e["time"] for e in ev) or any(a["type"] == b["type"] for a, b in zip(ev, ev[1:])):
+        raise ValueError(f"tide times look wrong: {ev}")
+    return {"date": today, "source": TIDES, "events": ev}
 
 def forecast(today):
     d = json.loads(get(FORECAST))["daily"]
@@ -66,11 +128,11 @@ def main():
     try: b = json.load(open(FILE))
     except Exception: b = {}
     failed = []
-    for name, fn in (("forecast", forecast), ("waves", waves), ("warnings", warnings)):
+    for name, fn in (("met", met_forecast), ("beach", beach), ("tides", tides), ("forecast", forecast), ("waves", waves), ("warnings", warnings)):
         try: b[name] = fn(today)
         except Exception as ex:
             failed.append(name); print(f"::warning::{name} not updated: {type(ex).__name__}: {ex}")
-    if len(failed) == 3: sys.exit("No source could be read")
+    if len(failed) == 6: sys.exit("No source could be read")
     b["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(b, open(FILE, "w"), indent=1, ensure_ascii=False)
     print(json.dumps(b, indent=1))

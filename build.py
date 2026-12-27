@@ -31,9 +31,12 @@ def forecast_current(f):
     """True if the 7 days start today. A forecast with days cut off the front is an old one."""
     d = [x["date"] for x in f.get("days", [])]
     return bool(d) and d[0] == TODAY and d[-1] >= (NOW.date() + datetime.timedelta(days=6)).isoformat()
-if not forecast_current(D["forecast"]) and forecast_current(BACKUP.get("forecast", {})):
-    D["forecast"] = {"source": BACKUP["forecast"]["source"], "backup": TODAY, "days": BACKUP["forecast"]["days"]}
-FC_BACKUP = bool(D["forecast"].get("backup"))
+for k in ("met", "forecast"):  # the Met Office page read by GitHub, then Open-Meteo
+    if not forecast_current(D["forecast"]) and forecast_current(BACKUP.get(k, {})):
+        D["forecast"] = {"source": BACKUP[k]["source"], "backup": TODAY, "days": BACKUP[k]["days"]}
+if D["tides"]["date"] != TODAY and BACKUP.get("tides"):
+    D["tides"] = {**D["tides"], **BACKUP["tides"]}
+FC_BACKUP = "open-meteo" in D["forecast"]["source"]
 FC_NAME = "Open-Meteo" if FC_BACKUP else "the Met Office"
 MET_URL = "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
 BIG_WAVES = 2.5  # metres offshore: at or above this, the site shows its own caution when there is no Met Office beach warning for today
@@ -293,6 +296,10 @@ def alerts_html():
                                         + (f' <a href="{e(url)}">Details</a>' if url else "") + "</span></div>")
     a = [x for x in D.get("alerts", []) if x["date"] == TODAY]
     out = [tile("Warning today", x["text"]) for x in a]
+    beach = BACKUP.get("beach")
+    if not a and beach and beach["warning"]:
+        a = [{"text": "Met Office beach safety warning: " + beach["warning"][:1].lower() + beach["warning"][1:]}]
+        out.append(tile("Warning today", a[0]["text"], MET_URL))
     if not any("weather warning" in x["text"].lower() for x in a):
         out += [tile("Met Office weather warning", x["title"] + ". " + x["text"], x["url"]) for x in BACKUP.get("warnings", {}).get("items", [])]
     if not a:
@@ -301,7 +308,8 @@ def alerts_html():
             out.append(tile("Large waves today", f"Waves of up to about {w:.1f} m are forecast offshore. Keep well back from the water’s edge and the rocks. This is our automatic check of the wave forecast, not a Met Office warning."))
         # An alert from an earlier day is only left in data.json when the refresh could not check whether it still applies
         old = max((x["date"] for x in D.get("alerts", []) if x["date"] < TODAY), default="")
-        lead = (f"There was a beach safety warning on {nice(old)}, and we haven’t been able to confirm whether it still applies." if old
+        lead = (f"The Met Office showed no beach safety warning for today when we checked at {beach['checked']}, but conditions can change." if beach
+                else f"There was a beach safety warning on {nice(old)}, and we haven’t been able to confirm whether it still applies." if old
                 else "We have no Met Office beach safety warning for today, but that is not an all-clear.")
         out.append(f'<p class="small seacheck">{lead} Check the <a href="{MET_URL}">Met Office</a> before going in the sea.</p>')
     # The empty .oldnote is filled in by app.js if the page is being read on a later day than its data (see "honest when out of date").
