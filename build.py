@@ -534,7 +534,8 @@ parks = f"""<div class="parks">
 <article class="park">{park_head("Polzeath Beach car park", BEACH_P)}<p class="cpLive" hidden></p><p class="small mut">Cornwall Council · on the sand at the top of the beach · PL27 6SS</p>{park_dir("Polzeath Beach car park", BEACH_P)}
 <p><strong>About 260 spaces, depending on the tide.</strong> Open 24 hours. <span data-only="{e(T["date"])}">{e(tide_line)}</span>On the biggest spring tides the sea reaches the car park, so check high water before you leave your car.</p>
 {tariff}<p class="small mut">{other}</p>
-<p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong>. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
+<p>Pay at the machine (coins, card, contactless, Apple Pay and Google Pay) or with the <strong>JustPark</strong> app, location code <strong>8231</strong> (JustPark adds a 10p fee). Blue Badge holders pay the normal price unless their vehicle is on one of the council’s exemption schemes. Motorhomes and campervans can’t park between 11pm and 8am, and there’s no overnight sleeping.</p>
+<p class="small mut">Prices checked December 2026.</p>
 <p class="small mut">Source: <a href="https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/">Cornwall Council</a>.</p></article>
 <article class="park">{park_head("Tristram car park", TRIS_P)}<p class="small mut">On the clifftop as you come down the hill into Polzeath from Trebetherick, next to Tristram touring park · PL27 6TD</p>{park_dir("Tristram car park", TRIS_P)}
 <p><strong>Open 7am to 11pm, no overnight parking.</strong> Away from the tide, with a walk down to the beach.</p>
