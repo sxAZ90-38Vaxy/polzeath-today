@@ -212,20 +212,31 @@ SSSI = [
  ("Trebetherick Point", "South of the village", "A raised beach left by higher seas before the last ice age, with wind-blown sand above it that has hardened into rock. Geologists still argue about how its layer of boulders got there. The grassland on top is protected too."),
  ("Rock Dunes", "Daymer Bay to Rock", "Sand dunes and the grassland of Brea Hill, home to scarce plants such as balm-leaved figwort, with fossil-bearing slates at Daymer Bay."),
 ]
-# (name, where, description, optional list of (label, url) links)
+# (name, where, description, links [(label, url)], place for directions or "", optional (last day to show, notice)). Checked against each place's own site, December 2026.
 EAT = [
- ("Surfside", "On the beach", "Restaurant and Rum Bar right on the sand, known for rum cocktails, sunsets and a year-round programme of live music and DJs."),
- ("Beach Box Café", "Seafront", "Coffee and food by the beach."),
- ("Flo’s Kitchen", "Seafront", "Coffee, cakes and salads among the surf shops."),
+ ("Surfside", "On the beach", "Restaurant and Rum Bar right on the sand, with more than 90 rums, sunset views, a BBQ boat and a year-round programme of live music and DJs.",
+  [("Website", "https://www.surfsidepolzeath.co.uk/"), ("Book a table", "https://www.surfsidepolzeath.co.uk/make-a-booking/")], "Surfside, Polzeath"),
+ ("Beach Box Café", "On the beach", "Open all year for breakfast rolls, smoothie bowls, hot chocolates, cakes and coffee, eaten outdoors. Dogs welcome.",
+  [("Website", "https://www.beachboxcornwall.co.uk/our-cafes/polzeath-beach/"), ("Opening times", "https://www.beachboxcornwall.co.uk/beach-box-cafe-opening-hours/")], "Beach Box Cafe, Polzeath"),
+ ("Flo’s Kitchen", "Dunders Hill, near the seafront", "Family-run deli, bakery and shop: salad pots, deli subs, fresh bread, cakes and coffee. There’s a second Flo’s in Trebetherick, in the old Trebetherick Stores, with groceries and a small café.",
+  [("Website", "https://www.floskitchenpolzeath.co.uk/"), ("Opening times", "https://www.floskitchenpolzeath.co.uk/contact/"), ("Trebetherick shop", "https://www.floskitchenpolzeath.co.uk/locations/flos-kitchen-trebetherick/")], "Flo's Kitchen, Polzeath PL27 6SR"),
  ("YoCoast", "The Parade, seafront", "Café and frozen yoghurt bar with loaded nachos, hot dogs, jacket potatoes, barista coffee and iced drinks, plus beer and wine. There’s more than food: a five-level soft play for younger children (book ahead; under-1s go free) and a walk-in arcade for all ages, with air hockey, dance mats and VR.",
-  [("Website", "https://yocoast.co.uk/"), ("Book soft play", "https://wannabook.online/booking/yocoast")]),
- ("The Atlantic", "Polzeath", "Restaurant with a terrace and live music evenings in summer."),
- ("The Oystercatcher", "Polzeath", "St Austell Brewery pub with rooms, known for Sunday roasts and midweek supper offers (the offers pause over Christmas and New Year)."),
- ("The Waterfront", "Polzeath", "Bar, grill and restaurant overlooking the beach, open daily, family and dog friendly, with a weekly Thai night and takeaway."),
- ("The Cracking Crab", "Polzeath", "Seafood restaurant and café with views over the surf: coffee, cakes and ice cream by day, fish and steaks for lunch and dinner."),
- ("Tubestation", "Polzeath", "Church in a converted chapel with a café and co-working space on Tuesdays (10am–3pm, cakes and barista coffee) and monthly creative gatherings."),
- ("The Mowhay", "Trebetherick", "Arts café a short walk away, with a garden for lunch in spring."),
- ("Village shops", "Seafront", "A convenience store, surf shops for wetsuits, boards and beach kit, and a couple of clothes shops."),
+  [("Website and opening times", "https://yocoast.co.uk/"), ("Book soft play", "https://wannabook.online/booking/yocoast")], "YoCoast, Polzeath PL27 6SR"),
+ ("The Atlantic", "New Polzeath", "Bar and restaurant at Polzeath Beach House, overlooking the sea: Italian-inspired food, 20-inch pizzas and Sunday roasts, with live music on some evenings. Dogs welcome.",
+  [("Website", "https://atlanticbarandkitchen.com/"), ("Opening times", "https://atlanticbarandkitchen.com/contact/"), ("Book a table", "https://atlanticbarandkitchen.com/book-a-table/")], "The Atlantic Bar and Kitchen, New Polzeath PL27 6UG",
+  ("2027-01-27", "Closed Monday 11 to Wednesday 20 January, and Monday 25 to Wednesday 27 January 2027.")),
+ ("The Oystercatcher", "Polzeath", "St Austell Brewery pub with rooms, serving food through the day, with a charity quiz on Wednesdays and midweek supper offers (the offers pause over Christmas and New Year).",
+  [("Website", "https://www.oystercatcherpolzeath.co.uk/"), ("Opening times", "https://www.oystercatcherpolzeath.co.uk/visit-us")], "The Oystercatcher, Polzeath PL27 6TG"),
+ ("The Waterfront", "Polzeath", "Bar, grill and restaurant overlooking the beach, family and dog friendly, with a weekly Thai night and takeaway.",
+  [("Website and opening times", "https://www.waterfrontpolzeath.co.uk/")], "The Waterfront, Beach Road, Polzeath PL27 6SP",
+  ("2027-02-10", "Closing for the winter after Sunday 10 January, and reopening on Thursday 11 February 2027.")),
+ ("The Cracking Crab", "Polzeath", "Seafood restaurant and café with views over the surf: coffee, cakes and ice cream by day, fish and steaks for lunch and dinner.",
+  [("Website and opening times", "https://crackingcrab.co.uk/"), ("Book a table", "https://crackingcrab.co.uk/reservations/")], "The Cracking Crab, Polzeath PL27 6TD"),
+ ("Tubestation", "Polzeath", "Church in a converted chapel with a café and co-working space on Tuesdays (10am–3pm, cakes and barista coffee) and monthly creative gatherings.",
+  [("Website", "http://www.tubestation.org/")], "Tubestation, Polzeath"),
+ ("The Mowhay", "Trebetherick", "Restaurant and art gallery a short way from the village, cooking dishes from around the world with local seafood and meat. It closes for parts of the winter, so check before you go.",
+  [("Website and opening times", "https://www.themowhay.com/"), ("Book a table", "https://www.themowhay.com/bookings")], "The Mowhay, Trebetherick PL27 6SE"),
+ ("Village shops", "Seafront", "A convenience store, surf shops for wetsuits, boards and beach kit, and a couple of clothes shops.", [], ""),
 ]
 ORGS = [
  ("St Minver Highlands Parish Council", "https://stminverhighlands-pc.gov.uk/", "The parish council for Polzeath: meetings, planning applications, and the beach ranger service."),
@@ -632,9 +643,14 @@ pages["walks"] = page("walks", "Walks from Polzeath", "Coastal walks from Polzea
     '</div><h2 style="margin-top:32px">Guided walks with a local</h2><p style="max-width:70ch">Local guide and beach artist Bill Bartlett leads themed walks from Polzeath: short “Famous Footsteps” strolls about the village’s famous visitors, and longer heritage walks on sandlarking, mining history, deep-time geology, sunsets and Betjeman’s Cornwall, including a gentle 3.7-mile circuit to Daymer Bay and St Enodoc. Book by phone or WhatsApp on 07486 461998; see <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks">his walks page</a> for current prices.</p><p class="small mut" style="margin-top:16px">These walks cross <a href="/community/#protected-coast">protected coast</a> with rare plants and nesting birds, so please keep to the paths. Distances are approximate. Paths are steep and exposed in places; check the tide if you plan to cross any beach.</p></div></section>')
 
 # Eat & drink
+def eat_card(name, where, text, links, place, notice=None):
+    ls = [f'<a href="{e(u)}">{e(t)}</a>' for t, u in links] + ([f'<a href="{directions(place)}" aria-label="Directions to {e(name)}">Directions</a>'] if place else [])
+    return (f'<div><h3>{e(name)}</h3><p class="small mut">{e(where)}</p><p>{e(text)}</p>'
+            + (f'<p data-only="{notice[0]}"><strong>{e(notice[1])}</strong></p>' if notice and TODAY <= notice[0] else '')
+            + (f'<p class="eatlinks">{"".join(ls)}</p>' if ls else '') + '</div>')
 pages["eat-drink"] = page("eat-drink", "Eat and drink in Polzeath", "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
-    phead("Eat and drink", "A starting list of places in and around the village. Many close or cut their hours in winter, so check before you go.") +
-    '<section><div class="w"><div class="cols">' + "".join(f'<div><h3>{e(a)}</h3><p class="small mut">{e(b)}</p><p>{e(c)}</p>' + (('<p class="small">' + " · ".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links[0]) + '</p>') if links else '') + '</div>' for a, b, c, *links in EAT) + '</div></div></section>')
+    phead("Eat and drink", "Places to eat and drink in and around the village. Many close or cut their hours in winter, so check their own opening times before you go.") +
+    '<section><div class="w"><div class="cols">' + "".join(eat_card(*x) for x in EAT) + '</div></div></section>')
 
 # Community
 pages["community"] = page("community", "Polzeath community groups and councils", "Who’s who in Polzeath: parish councils, residents association, beach rangers, Marine Conservation Group and RNLI, plus the protected coast (SSSIs).",
