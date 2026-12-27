@@ -694,7 +694,10 @@ pages["community"] = page("community", "Polzeath community groups and councils",
 pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
     phead("A short history of Polzeath", "From a drowned forest and an Iron Age cliff fort to silver mines, Carl Jung and one of Britain’s first surf beaches.") +
     '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div>'
-    '<p class="small mut" style="margin-top:12px">Much more detail, year by year, is in local guide Bill Bartlett’s <a href="https://bill.northcornwallcoastpathwalks.co.uk/walks/the-archive/polzeath-timeline">Polzeath Timeline</a>, which also welcomes your own memories and old photos.</p></div></section>')
+    '<h2 style="margin-top:32px">Find out more</h2><div class="grid">'
+    '<a class="card" href="https://trebetherick.net/"><h3>Trebetherick Museum</h3><p>An online archive of old Trebetherick created by the Oaten family: shipwrecks, wells, farms, mines, houses and St Enodoc Church.</p></a>'
+    '<a class="card" href="https://bill.northcornwallcoastpathwalks.co.uk/walks/the-archive/polzeath-timeline"><h3>Polzeath Timeline</h3><p>The village’s story year by year, from local guide Bill Bartlett, who welcomes your own memories and old photos.</p></a>'
+    '<a class="card" href="https://trebetherick.org.uk/local-history/history-of-trebetherick/"><h3>History of Trebetherick</h3><p>A short history on the Trebetherick Residents’ Association website.</p></a></div></div></section>')
 
 # Polzeath House (the pink house). Deliberately NOT in NAV and not linked from other pages:
 # it is listed only in sitemap.xml, so search engines and AI crawlers can find it.
