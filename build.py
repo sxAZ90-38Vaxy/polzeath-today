@@ -194,8 +194,10 @@ def events_list(limit=None):
         schema.append(s)
     return '<div class="ev">' + "".join(out) + "</div>", schema
 
+NEWS_DAYS = 60  # older stories drop off by themselves
 def news_list(limit=15):
-    n = sorted(D["news"], key=lambda x: x["date"], reverse=True)[:limit]
+    oldest = (NOW.date() - datetime.timedelta(days=NEWS_DAYS)).isoformat()
+    n = sorted([x for x in D["news"] if x["date"] >= oldest], key=lambda x: x["date"], reverse=True)[:limit]
     if not n: return '<p class="mut">No news yet.</p>'
     return '<div class="news">' + "".join(f'<a href="{e(x["url"])}"><time datetime="{e(x["date"])}">{nice(x["date"], "%-d %b %Y")}</time><div><h3>{e(x["title"])}</h3><span>{e(x["source"])}</span></div></a>' for x in n) + "</div>"
 
