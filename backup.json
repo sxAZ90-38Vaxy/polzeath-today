@@ -17,7 +17,7 @@
     "icon": "rain",
     "max": 12,
     "min": 10,
-    "gust": 37
+    "gust": 39
    },
    {
     "date": "2026-12-30",
@@ -25,7 +25,7 @@
     "icon": "rain",
     "max": 11,
     "min": 6,
-    "gust": 34
+    "gust": 38
    },
    {
     "date": "2026-12-31",
@@ -69,7 +69,7 @@
   "date": "2026-12-28",
   "items": []
  },
- "updated": "2026-12-28T12:08:33Z",
+ "updated": "2026-12-28T17:14:46Z",
  "met": {
   "date": "2026-12-28",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
@@ -79,7 +79,7 @@
     "summary": "Cloudy",
     "icon": "cloud",
     "max": 11,
-    "min": 9,
+    "min": 10,
     "gust": 30
    },
    {
@@ -88,15 +88,15 @@
     "icon": "cloud",
     "max": 12,
     "min": 8,
-    "gust": 41
+    "gust": 42
    },
    {
     "date": "2026-12-30",
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 6,
-    "gust": 37
+    "min": 7,
+    "gust": 39
    },
    {
     "date": "2026-12-31",
@@ -104,7 +104,7 @@
     "icon": "partcloud",
     "max": 9,
     "min": 7,
-    "gust": 44
+    "gust": 46
    },
    {
     "date": "2027-01-01",
@@ -112,29 +112,28 @@
     "icon": "rain",
     "max": 11,
     "min": 8,
-    "gust": 42
+    "gust": 47
    },
    {
     "date": "2027-01-02",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 10,
+    "summary": "Cloudy",
+    "icon": "cloud",
+    "max": 9,
     "min": 7,
-    "gust": 33
+    "gust": 34
    },
    {
     "date": "2027-01-03",
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 9,
-    "min": 7,
-    "gust": 30
+    "min": 8
    }
   ]
  },
  "beach": {
   "date": "2026-12-28",
-  "checked": "12:08",
+  "checked": "17:14",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
@@ -165,7 +164,7 @@
  },
  "paths": {
   "date": "2026-12-28",
-  "checked": "12:08",
+  "checked": "17:14",
   "items": []
  }
 }
