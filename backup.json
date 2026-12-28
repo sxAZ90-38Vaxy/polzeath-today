@@ -1,102 +1,94 @@
 {
  "forecast": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "source": "https://open-meteo.com/",
   "days": [
    {
-    "date": "2026-12-27",
-    "summary": "Overcast",
-    "icon": "cloud",
+    "date": "2026-12-28",
+    "summary": "Drizzle",
+    "icon": "rain",
     "max": 12,
     "min": 10,
     "gust": 33
    },
    {
-    "date": "2026-12-28",
-    "summary": "Drizzle",
-    "icon": "rain",
-    "max": 12,
-    "min": 10,
-    "gust": 31
-   },
-   {
     "date": "2026-12-29",
     "summary": "Drizzle",
     "icon": "rain",
     "max": 12,
     "min": 10,
-    "gust": 36
+    "gust": 39
    },
    {
     "date": "2026-12-30",
-    "summary": "Drizzle",
+    "summary": "Light rain",
     "icon": "rain",
     "max": 11,
     "min": 7,
-    "gust": 36
+    "gust": 34
    },
    {
     "date": "2026-12-31",
     "summary": "Light rain",
     "icon": "rain",
     "max": 8,
-    "min": 7,
-    "gust": 37
+    "min": 6,
+    "gust": 36
    },
    {
     "date": "2027-01-01",
-    "summary": "Light rain",
+    "summary": "Rain",
     "icon": "rain",
-    "max": 11,
-    "min": 6,
-    "gust": 38
+    "max": 12,
+    "min": 7,
+    "gust": 45
    },
    {
     "date": "2027-01-02",
     "summary": "Drizzle",
     "icon": "rain",
+    "max": 10,
+    "min": 8,
+    "gust": 46
+   },
+   {
+    "date": "2027-01-03",
+    "summary": "Overcast",
+    "icon": "cloud",
     "max": 8,
-    "min": 3,
-    "gust": 20
+    "min": 2,
+    "gust": 24
    }
   ]
  },
  "waves": {
-  "date": "2026-12-27",
-  "max": 3.4
+  "date": "2026-12-28",
+  "max": 3.0
  },
  "warnings": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "items": []
  },
- "updated": "2026-12-27T16:58:08Z",
+ "updated": "2026-12-28T03:13:17Z",
  "met": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
-   {
-    "date": "2026-12-27",
-    "summary": "Cloudy",
-    "icon": "cloud",
-    "max": 12,
-    "min": 11,
-    "gust": 34
-   },
    {
     "date": "2026-12-28",
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 11,
-    "min": 10,
+    "min": 9,
     "gust": 34
    },
    {
     "date": "2026-12-29",
-    "summary": "Cloudy",
+    "summary": "Overcast",
     "icon": "cloud",
     "max": 12,
     "min": 8,
-    "gust": 41
+    "gust": 42
    },
    {
     "date": "2026-12-30",
@@ -104,68 +96,76 @@
     "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 42
+    "gust": 37
    },
    {
     "date": "2026-12-31",
-    "summary": "Light showers",
-    "icon": "showers",
+    "summary": "Sunny intervals",
+    "icon": "partcloud",
     "max": 9,
     "min": 7,
-    "gust": 41
+    "gust": 42
    },
    {
     "date": "2027-01-01",
     "summary": "Light showers",
     "icon": "showers",
     "max": 11,
-    "min": 8,
-    "gust": 36
+    "min": 9,
+    "gust": 41
    },
    {
     "date": "2027-01-02",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 11,
-    "min": 8,
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 10,
+    "min": 7,
+    "gust": 32
+   },
+   {
+    "date": "2027-01-03",
+    "summary": "Sunny intervals",
+    "icon": "partcloud",
+    "max": 9,
+    "min": 7,
     "gust": 30
    }
   ]
  },
  "beach": {
-  "date": "2026-12-27",
-  "checked": "16:58",
+  "date": "2026-12-28",
+  "checked": "03:13",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "source": "https://www.tidetimes.co.uk/padstow-tide-times",
   "events": [
    {
     "type": "low",
-    "time": "01:35",
-    "height": 0.94
+    "time": "02:21",
+    "height": 1.12
    },
    {
     "type": "high",
-    "time": "07:32",
-    "height": 7.66
+    "time": "08:20",
+    "height": 7.46
    },
    {
     "type": "low",
-    "time": "14:07",
-    "height": 0.86
+    "time": "14:54",
+    "height": 1.12
    },
    {
     "type": "high",
-    "time": "20:00",
-    "height": 7.24
+    "time": "20:46",
+    "height": 6.94
    }
   ]
  },
  "paths": {
-  "date": "2026-12-27",
-  "checked": "16:58",
+  "date": "2026-12-28",
+  "checked": "03:13",
   "items": []
  }
 }
