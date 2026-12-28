@@ -565,4 +565,6 @@ carpark();setInterval(carpark,5*60000);
   if(!want&&kids.length){running=false;kids.forEach(c=>c.g.remove());kids=[]}}
  addEventListener('swimok',update);document.addEventListener('visibilitychange',update);setInterval(update,60000);setTimeout(update,window.SURF_DEMO?700:0);
 })();
+/* shared with pol.js */
+window.PZ={D,esc,ukToday,ukParts,hm,riseSet,dayStart,sunAlt,tidesToday,tideAt,rateSurf,rateSwim,windKind,cmp,dogStatus,toast};
 }

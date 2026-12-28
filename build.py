@@ -2,7 +2,7 @@
 """Build polzeath.today: turns data.json + the content below into static HTML pages.
 Run after every data.json update:  python3 build.py
 """
-import json, html, datetime, math, os, hashlib, urllib.parse
+import json, html, datetime, math, os, re, hashlib, urllib.parse
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +20,7 @@ try:
 except Exception:
     JOBS = []
 NOW = datetime.datetime.now(UK)
-VER = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("site.css", "app.js")}
+VER = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("site.css", "app.js", "pol.js")}
 TODAY = NOW.date().isoformat()
 # Backup data collected on GitHub without Claude (tools/backup.py). Each part counts only if it was collected today.
 try:
@@ -66,6 +66,22 @@ NAV = [("", "Today"), ("surf", "Surf"), ("weather", "Weather"), ("tides", "Tides
        ("dogs", "Dogs"), ("lifeguards", "Lifeguards & safety"), ("getting-here", "Parking & travel"),
        ("walks", "Walks"), ("eat-drink", "Eat & drink"), ("jobs", "Jobs"), ("community", "Community"), ("history", "History"), ("have-your-say", "Have your say"), ("about", "About")]
 
+BUS96 = {"from": "2026-12-09", "checked": "December 2026", "stale_after": "2027-03-31",
+         "to_wadebridge": ["07:51", "09:26", "10:50", "12:52", "14:16", "16:01", "17:20", "19:01"],  # Polzeath Beach, Mon–Fri
+         "from_wadebridge": ["09:46", "12:04", "14:04", "15:44", "18:16"]}  # arrive Polzeath Beach, Mon–Fri
+def sea_warnings():
+    """Today's sea and weather warnings as plain text, from the same places as alerts_html(). Used by pol.js."""
+    out = [x["text"] for x in D.get("alerts", []) if x["date"] == TODAY]
+    b = BACKUP.get("beach") or {}
+    if not out and b.get("warning"): out.append("Met Office beach safety warning: " + b["warning"])
+    w = BACKUP.get("waves", {}).get("max")
+    if not out and w is not None and w >= BIG_WAVES: out.append(f"Large waves are forecast today, up to about {w:.1f} m offshore.")
+    return out
+def pol_data():
+    """What Pol the dolphin (assets/pol.js) needs besides SITE_DATA."""
+    return {"date": TODAY, "warn": sea_warnings(), "v": SEARCH_V, "bus": {"out": BUS96["to_wadebridge"][-1], "stale": TODAY > BUS96["stale_after"], "sunday": BUS96.get("sunday", False)}}
+SEARCH_V = hashlib.md5((TODAY + str(D["updated"])).encode()).hexdigest()[:8]
+
 # ---------- page shell ----------
 def page(slug, title, desc, body, schema=None, head_title=None):
     url = f"{SITE}/{slug + '/' if slug else ''}"
@@ -110,8 +126,8 @@ def page(slug, title, desc, body, schema=None, head_title=None):
 <p>© 2026 Polzeath Today. Site design and artwork. Please ask before reusing.</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE_DATA={data};window.CARPARK={json.dumps(CARPARK)};</script>
-<script src="/assets/app.js?v={VER['app.js']}" defer></script>
+<script>window.SITE_DATA={data};window.CARPARK={json.dumps(CARPARK)};window.POL={json.dumps(pol_data(), ensure_ascii=False).replace("</", "<")};</script>
+<script src="/assets/app.js?v={VER['app.js']}" defer></script><script src="/assets/pol.js?v={VER['pol.js']}" defer></script>
 </body>
 </html>
 """
@@ -390,10 +406,10 @@ cards = [("surf", "Surf forecast", "Swell, wind and sea temperature, updated hou
          ("getting-here", "Parking & travel", "Car parks, buses, trains, taxis and the Padstow ferry."), ("walks", "Walks", "Pentire Point, The Rumps, St Enodoc and more."),
          ("eat-drink", "Eat & drink", "Cafés, bars and restaurants by the beach."), ("community", "Community", "Local groups, looking after the beach, and the protected coast.")]
 home = f"""<header class="hero">{HERO_SVG}<div class="w"><div><h1>Polzeath today</h1>
-<p>Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall: today’s tides and weather, whether dogs are allowed on the beach, lifeguards, parking, events and local news. Refreshed every morning.</p>
-<div class="acts"><button type="button" class="btn cta" id="installBtn" hidden>Get the app</button><button type="button" class="btn" id="cardBtn">Share today’s card</button><button type="button" class="btn share" data-title="Polzeath today">Share</button></div>
-<div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div></div>
-<div><div class="live" id="live" aria-live="polite"></div>{alerts_html()}</div></div></header>
+<div class="glance" id="glance"><a href="/surf/"><small>Surf</small><b data-g="sea">Checking the waves…</b></a><a href="/tides/"><small>Tide</small><b data-g="tide">{e(", ".join(("High " if x["type"] == "high" else "Low ") + x["time"] for x in T["events"])) if tides_ok else "See today’s tides"}</b></a><a href="/whats-on/"><small>On next</small><b data-g="on">See what’s on</b></a></div>{alerts_html()}
+<div class="acts"><button type="button" class="btn cta" data-who>Who’s in?</button><button type="button" class="btn" data-pol>Ask Pol or search</button><button type="button" class="btn" id="installBtn" hidden>Get the app</button><button type="button" class="btn" id="cardBtn">Share today’s card</button></div></div>
+<div><div class="live" id="live" aria-live="polite"></div><div class="quick">{"".join(f'<a href="/{s}/">{t}</a>' for s, t, d in cards)}</div>
+<p style="margin-top:16px">Everything you need for a day at Polzeath, the surf village on Hayle Bay at the mouth of the Camel in north Cornwall. Refreshed every morning. <button type="button" class="linkbtn share" data-title="Polzeath today">Share this site</button></p></div></div></header>
 <section><div class="w"><h2>This week’s weather</h2>{week_html()}<p class="small mut"><a href="/weather/">Full forecast</a></p></div></section>
 <section><div class="w"><h2>Beach webcam</h2>{CAM}</div></section>
 <section class="sandband"><div class="w"><p class="cpLive" hidden></p><h2>Surf now</h2><div id="surfNow" class="surfnow"><p class="mut">Loading the latest wave and wind forecast…</p></div><p class="small mut"><a href="/surf/">Three-day surf forecast</a></p></div></section>
@@ -576,9 +592,6 @@ parks = f"""<div class="parks">
 <p class="small mut">Source: <a href="https://www.nationaltrust.org.uk/visit/cornwall/pentire">National Trust</a>.</p></article>
 </div>"""
 # Bus 96 winter timetable (Transport for Cornwall, from 9 December 2026). Checked 20 December 2026.
-BUS96 = {"from": "2026-12-09", "checked": "December 2026", "stale_after": "2027-03-31",
-         "to_wadebridge": ["07:51", "09:26", "10:50", "12:52", "14:16", "16:01", "17:20", "19:01"],  # Polzeath Beach, Mon–Fri
-         "from_wadebridge": ["09:46", "12:04", "14:04", "15:44", "18:16"]}  # arrive Polzeath Beach, Mon–Fri
 LAST_OUT = BUS96["to_wadebridge"][-1]
 bus_stale = TODAY > BUS96["stale_after"]
 bus_html = (f'<div class="parks"><article class="park"><h3>Last bus</h3>'
@@ -841,7 +854,7 @@ open(os.path.join(ROOT, "404.html"), "w").write(page("404", "Page not found", "T
 
 # Web app: manifest and service worker. The worker saves the main pages for offline use; its cache name changes with every build so phones pick up new content.
 APP_PAGES = ["/", "/tides/", "/lifeguards/", "/getting-here/", "/surf/", "/weather/", "/whats-on/", "/dogs/", "/jobs/", "/eat-drink/", "/walks/"]
-APP_ASSETS = [f"/assets/site.css?v={VER['site.css']}", f"/assets/app.js?v={VER['app.js']}", "/assets/icons/icon-192.png", "/assets/icons/favicon-32.png", "/assets/icons/icon.svg"]
+APP_ASSETS = [f"/assets/site.css?v={VER['site.css']}", f"/assets/app.js?v={VER['app.js']}", f"/assets/pol.js?v={VER['pol.js']}", f"/search.json?v={SEARCH_V}", "/assets/icons/icon-192.png", "/assets/icons/favicon-32.png", "/assets/icons/icon.svg"]
 manifest = {
     "id": "/", "name": "Polzeath today", "short_name": "Polzeath",
     "description": "Tides, surf, weather, safety, travel, jobs and what's on in Polzeath, Cornwall. Updated every day.",
@@ -854,7 +867,22 @@ manifest = {
                   (("Surf", "/surf/"), ("Tides", "/tides/"), ("What's on", "/whats-on/"), ("Lifeguards & safety", "/lifeguards/"))],
 }
 open(os.path.join(ROOT, "manifest.webmanifest"), "w").write(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-sw_ver = hashlib.md5((json.dumps(D, sort_keys=True, default=str) + json.dumps(BACKUP, sort_keys=True) + json.dumps(JOBS) + VER["site.css"] + VER["app.js"]).encode()).hexdigest()[:8]
+def search_index():
+    """Every section of every page in the menu, for Pol's search box. Pages that aren't in the menu are left out on purpose."""
+    txt = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    out, seen = [], set()
+    for slug, label in NAV:
+        if not slug: continue
+        body = re.sub(r"<(script|style|svg|button|select|form|nav)\b.*?</\1>", " ", pages[slug].split("<main>")[1].split("</main>")[0], flags=re.S)
+        parts = re.split(r"<(h1|h2|h3|summary)\b[^>]*>(.*?)</\1>", body, flags=re.S)
+        for i in range(2, len(parts), 3):
+            t, b = txt(parts[i]), txt(parts[i + 1])
+            if not t or (slug, t) in seen or len(b) < 15: continue
+            seen.add((slug, t))
+            out.append({"u": f"/{slug}/" + ("" if parts[i - 1] == "h1" else "#:~:text=" + urllib.parse.quote(t.split(",")[0], safe="")), "t": t if t.lower() == label.lower() else f"{t} ({label})", "b": b[:700]})
+    return out
+open(os.path.join(ROOT, "search.json"), "w").write(json.dumps(search_index(), ensure_ascii=False, separators=(",", ":")))
+sw_ver = hashlib.md5((json.dumps(D, sort_keys=True, default=str) + json.dumps(BACKUP, sort_keys=True) + json.dumps(JOBS) + VER["site.css"] + VER["app.js"] + VER["pol.js"]).encode()).hexdigest()[:8]
 open(os.path.join(ROOT, "sw.js"), "w").write(f"""/* Generated by build.py. Saves the main pages so the site works offline once installed or visited; always tries the network first so content stays fresh. */
 const C='polzeath-{sw_ver}',PRE={json.dumps(APP_PAGES + APP_ASSETS)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{{cache:'reload'}})).catch(()=>{{}})))).then(()=>self.skipWaiting())));

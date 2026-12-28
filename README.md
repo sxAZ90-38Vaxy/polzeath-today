@@ -11,6 +11,10 @@ The `main` branch is protected by a GitHub ruleset: it cannot be deleted or forc
 3. **Morning check** (Claude, 08:47): re-runs the refresh if it left anything out of date.
 4. **Freshness alarm** (GitHub Actions, 09:41 UTC): opens an issue, which emails the owner, if the live site or the backup is still out of date.
 
+## Pol the dolphin
+
+`assets/pol.js` holds Pol (scripted answers plus search of `search.json`), the three lines at the top of the home page and "Who's in?". There is no AI and nothing is stored. Emergencies and today's sea warning always come before jokes: keep it that way when adding answers. Preview with `?pol` or `?whosin`.
+
 ## Copyright
 
 © 2026 Polzeath Today. Site design and artwork, including the icon. Please ask before reusing. Forecasts, tide times, event listings and news come from the sources linked on the site and are not covered by this notice.
