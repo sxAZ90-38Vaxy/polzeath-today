@@ -1,1 +1,89 @@
-[]
+[
+ {
+  "title": "Bar person (part-time)",
+  "business": "Rock & District Sports Bar",
+  "where": "Rock",
+  "pay": "£13.50 an hour",
+  "about": "Serving customers and helping keep things running at a community sports and social bar, including on busy match days. Bar or hospitality experience is preferred.",
+  "url": "https://to.indeed.com/aaj9dvbfg886",
+  "via": "Indeed",
+  "posted": "2026-12-20",
+  "closes": "2027-01-27",
+  "no_closing_date": true
+ },
+ {
+  "title": "Chef de partie (full or part-time)",
+  "business": "The Mariners, part of The Ainsworth Collection",
+  "where": "Rock",
+  "dates": "Starting in the New Year",
+  "pay": "£13 an hour, plus a share of tips",
+  "about": "Working on each section of the kitchen in turn. They’re looking for chefs with experience at a similar level.",
+  "url": "https://to.indeed.com/aap6lywf2q72",
+  "via": "Indeed",
+  "posted": "2026-12-19",
+  "closes": "2027-01-27",
+  "no_closing_date": true
+ },
+ {
+  "title": "Head housekeeper",
+  "business": "Windmill Court care home (Welford Healthcare)",
+  "where": "St Minver",
+  "hours": "40 a week, including alternate weekends",
+  "pay": "£13.50 an hour",
+  "about": "Leading the housekeeping team at a nursing home. Housekeeping or cleaning experience needed. Permanent.",
+  "url": "https://to.indeed.com/aajnsv2kjb6m",
+  "via": "Indeed",
+  "posted": "2026-12-14",
+  "closes": "2027-01-27",
+  "no_closing_date": true
+ },
+ {
+  "title": "Housekeeper",
+  "business": "Windmill Court care home (Welford Healthcare)",
+  "where": "St Minver",
+  "hours": "28 a week, including alternate weekends",
+  "pay": "£12.84 an hour",
+  "about": "Keeping residents’ rooms and shared areas clean and welcoming. Housekeeping or cleaning experience needed. Permanent.",
+  "url": "https://to.indeed.com/aalgs967ndh6",
+  "via": "Indeed",
+  "posted": "2026-12-14",
+  "closes": "2027-01-27",
+  "no_closing_date": true
+ },
+ {
+  "title": "General manager",
+  "business": "Coastal hospitality business (not named), through Cornwall Staff Agency",
+  "where": "Polzeath",
+  "dates": "Start ideally by February half-term",
+  "hours": "Full-time, permanent",
+  "pay": "£45,000–£50,000 a year, plus bonus",
+  "about": "For an experienced manager from a pub, bar or coastal venue. Accommodation isn’t provided and you’ll need your own transport.",
+  "url": "https://cornwallstaffagency.co.uk/job?keyword=&position=&location=&industry=21&sort=&job_id=39257",
+  "via": "the agency’s website",
+  "posted": "2026-12-21",
+  "closes": "2027-01-27",
+  "no_closing_date": true
+ },
+ {
+  "title": "Beach lifeguards, 2027 season",
+  "business": "RNLI",
+  "where": "Beaches from Porthcothan to Trebarwith",
+  "hours": "Variable, usually up to 40 a week",
+  "pay": "£13.45–£15.15 an hour (2026 rate)",
+  "about": "Seasonal and casual work. A beach lifeguard qualification is preferred, or a plan to get one. Some areas may close early, so apply soon.",
+  "url": "https://jobs.rnli.org/vacancy/lifeguards-padstow-porthcothan-to-trebarwith-624270.html",
+  "via": "the RNLI’s website",
+  "closes": "2027-05-31"
+ },
+ {
+  "title": "Groundsperson",
+  "business": "Wadebridge Town Council",
+  "where": "Egloshayle Playing Fields, Wadebridge",
+  "hours": "35 a week in winter, 39 in summer. Permanent",
+  "pay": "£25,583–£26,824 a year",
+  "about": "Practical outdoor work with the council’s parks team. Applications close at midday.",
+  "url": "https://www.wadebridge-tc.gov.uk/council/vacancies",
+  "via": "the council’s website",
+  "closes": "2027-01-15"
+ }
+]

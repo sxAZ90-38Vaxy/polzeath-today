@@ -765,18 +765,23 @@ pages["have-your-say"] = page("have-your-say", "Have your say", "Tell Polzeath t
     'fetch(G.action,{method:"POST",mode:"no-cors",body:d}).then(function(){f.hidden=true;document.getElementById("sayDone").hidden=false;window.scrollTo(0,0);})'
     '.catch(function(){b.disabled=false;b.textContent="Send";err.innerHTML="Sorry, that didn’t send. Check your connection, or <a href=\\""+G.public+"\\">use the Google Form</a>.";err.hidden=false;});});})();</script>')
 
-# Seasonal jobs. Listings live in jobs.json: {title, business, where, dates, hours, pay, about, apply, url, closes (YYYY-MM-DD), posted (YYYY-MM-DD), type}
+# Jobs. Listings live in jobs.json: {title, business, where, dates, hours, pay, about, apply, url, closes (YYYY-MM-DD), posted (YYYY-MM-DD), type}
+# For adverts found elsewhere (not sent in by the employer) add "via": the site the advert is on. If the advert gives no closing date,
+# add "no_closing_date": true and set "closes" to the day it should drop off this page.
 live_jobs = sorted([j for j in JOBS if j.get("closes", "9999") >= TODAY], key=lambda j: j.get("closes", "9999"))
 def job_card(j):
     rows = "".join(f"<p><strong>{lab}:</strong> {e(j[k])}</p>" for lab, k in (("Where", "where"), ("Dates", "dates"), ("Hours", "hours"), ("Pay", "pay")) if j.get(k))
-    apply = e(j.get("apply", "")) + (f' <a href="{e(j["url"])}">Details and how to apply</a>' if j.get("url") else "")
+    on = f' on {e(j["via"])}' if j.get("via") else ""
+    apply = e(j.get("apply", "")) + (f' <a href="{e(j["url"])}">Details and how to apply{on}</a>' if j.get("url") else "")
+    posted = f'Posted {nice(j["posted"], "%-d %B %Y")}. ' if j.get("posted") else ""
+    closing = "No closing date given, so check it’s still open." if j.get("no_closing_date") else f'Closes {nice(j["closes"], "%-d %B %Y")}'
     return (f'<article class="park"><h3>{e(j["title"])}</h3><p class="small mut">{e(j.get("business", ""))}</p>{rows}'
             + (f'<p>{e(j["about"])}</p>' if j.get("about") else "") + f'<p><strong>Apply:</strong> {apply}</p>'
-            + f'<p class="small mut">Closes {nice(j["closes"], "%-d %B %Y")}</p></article>')
+            + f'<p class="small mut">{posted}{closing}</p></article>')
 job_schema = [{"@type": "JobPosting", "title": j["title"], "description": j.get("about") or j["title"], "datePosted": j.get("posted", TODAY), "validThrough": j["closes"] + "T23:59",
                "employmentType": j.get("type", "TEMPORARY"), "hiringOrganization": {"@type": "Organization", "name": j.get("business", "")},
                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "addressRegion": "Cornwall", "addressCountry": "GB"}},
-               **({"url": j["url"]} if j.get("url") else {})} for j in live_jobs]
+               **({"url": j["url"]} if j.get("url") else {})} for j in live_jobs if not j.get("via")]  # only jobs sent in by the employer
 jobs_list = ('<div class="parks">' + "".join(job_card(j) for j in live_jobs) + "</div>") if live_jobs else (
     '<div class="answer"><strong>No jobs listed right now.</strong> Most cafés, bars, surf schools and shops around Polzeath start hiring between February and April for Easter and the summer, so check back then.</div>')
 jq = [("When do places start hiring?", "Most local businesses recruit from February to April for Easter and the summer holidays, with a few late-season jobs in July and August as things get busy.", "From February to April, with a few more in July and August."),
@@ -784,14 +789,17 @@ jq = [("When do places start hiring?", "Most local businesses recruit from Febru
       ("I’m under 18. Can I work?", "Yes, many seasonal jobs take 16 and 17 year olds, but there are legal limits on young people’s hours and breaks, and some jobs (like serving alcohol) have age rules. Check with the employer, and see GOV.UK for the rules on young workers.", "Yes, with limits on hours; check GOV.UK."),
       ("How do I get there without a car?", "The 96 bus runs through Polzeath to Rock and Wadebridge during the day, but the last bus is early in the evening. See Parking & travel for times and local taxis.", "The 96 bus, but the last one is early evening.")]
 jfh, jfs = faq(jq)
-pages["jobs"] = page("jobs", "Seasonal jobs in Polzeath", "Seasonal and summer jobs in Polzeath, Rock and nearby: cafés, bars, surf schools, shops and holiday lets. Employers can list a job free.",
-    phead("Seasonal jobs", "Summer and seasonal work in Polzeath and nearby, for locals and anyone here for the season.") +
+pages["jobs"] = page("jobs", "Jobs in and around Polzeath", "Jobs in Polzeath, Rock, St Minver and Wadebridge, both seasonal and all year round: bars, kitchens, housekeeping, lifeguarding and more. Employers can list a job free.",
+    phead("Jobs in and around Polzeath", "Seasonal and year-round work in Polzeath and nearby, for locals and anyone here for the season.") +
     f'<section><div class="w"><h2>Jobs going</h2>{jobs_list}</div></section>'
+    '<section><div class="w prose"><h2>Places that often hire</h2><p>These Polzeath businesses have a jobs page on their own website. We can’t say what’s open today, so check with them.</p>'
+    '<ul><li><a href="https://www.waterfrontpolzeath.co.uk/careers.html">The Waterfront</a>: front of house and kitchen</li>'
+    '<li><a href="https://www.surfsidepolzeath.co.uk/vacancies/">Surfside</a>: kitchen, bar, serving and cleaning</li></ul></div></section>'
     '<section class="sandband"><div class="w prose"><h2>Hiring? List your job free</h2>'
     '<p>Run a café, bar, surf school, shop, campsite or holiday let in or near Polzeath? Send us your vacancy and we’ll list it here, free. Jobs stay up until the closing date, then drop off automatically.</p>'
     '<p><strong>Please include:</strong> the job title and your business name, where it is, dates (start, and end if seasonal), hours, pay, any age or experience needed, how to apply, and a closing date.</p>'
     '<p><a class="btn cta" href="/have-your-say/?about=job">Send us a job</a></p>'
-    '<p class="small mut">We check each listing before it goes up and may edit it for length. Listing a job here doesn’t mean we endorse the employer: applicants should check details with them directly. Employers must pay at least the <a href="https://www.gov.uk/national-minimum-wage-rates">National Minimum Wage</a>.</p></div></section>'
+    '<p class="small mut">Some jobs here were sent to us and others are public adverts we’ve found, with a link to the original. We check each listing before it goes up and may edit it for length. Listing a job here doesn’t mean we endorse the employer: applicants should check details with them directly. Employers must pay at least the <a href="https://www.gov.uk/national-minimum-wage-rates">National Minimum Wage</a>.</p></div></section>'
     f'<section><div class="w prose"><h2>Looking for work</h2>{jfh}'
     '<p class="small mut">More: <a href="https://www.gov.uk/national-minimum-wage-rates">minimum wage rates</a> · <a href="https://www.gov.uk/child-employment">rules for young workers</a> · <a href="https://rnli.org/what-we-do/lifeguards-and-beaches/become-a-lifeguard">become an RNLI lifeguard</a> · <a href="/getting-here/">buses and taxis</a>.</p></div></section>',
     [jfs] + job_schema)
