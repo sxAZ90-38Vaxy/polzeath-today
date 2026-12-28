@@ -5,8 +5,8 @@
   "days": [
    {
     "date": "2026-12-28",
-    "summary": "Overcast",
-    "icon": "cloud",
+    "summary": "Drizzle",
+    "icon": "rain",
     "max": 12,
     "min": 10,
     "gust": 34
@@ -17,7 +17,7 @@
     "icon": "rain",
     "max": 12,
     "min": 10,
-    "gust": 39
+    "gust": 37
    },
    {
     "date": "2026-12-30",
@@ -25,7 +25,7 @@
     "icon": "rain",
     "max": 11,
     "min": 6,
-    "gust": 31
+    "gust": 34
    },
    {
     "date": "2026-12-31",
@@ -63,24 +63,24 @@
  },
  "waves": {
   "date": "2026-12-28",
-  "max": 3.0
+  "max": 2.9
  },
  "warnings": {
   "date": "2026-12-28",
   "items": []
  },
- "updated": "2026-12-28T08:39:17Z",
+ "updated": "2026-12-28T12:08:33Z",
  "met": {
   "date": "2026-12-28",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
     "date": "2026-12-28",
-    "summary": "Sunny intervals",
-    "icon": "partcloud",
+    "summary": "Cloudy",
+    "icon": "cloud",
     "max": 11,
     "min": 9,
-    "gust": 33
+    "gust": 30
    },
    {
     "date": "2026-12-29",
@@ -88,15 +88,15 @@
     "icon": "cloud",
     "max": 12,
     "min": 8,
-    "gust": 42
+    "gust": 41
    },
    {
     "date": "2026-12-30",
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 7,
-    "gust": 40
+    "min": 6,
+    "gust": 37
    },
    {
     "date": "2026-12-31",
@@ -104,23 +104,23 @@
     "icon": "partcloud",
     "max": 9,
     "min": 7,
-    "gust": 45
+    "gust": 44
    },
    {
     "date": "2027-01-01",
     "summary": "Light rain",
     "icon": "rain",
     "max": 11,
-    "min": 9,
-    "gust": 44
+    "min": 8,
+    "gust": 42
    },
    {
     "date": "2027-01-02",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Light showers",
+    "icon": "showers",
     "max": 10,
     "min": 7,
-    "gust": 32
+    "gust": 33
    },
    {
     "date": "2027-01-03",
@@ -134,7 +134,7 @@
  },
  "beach": {
   "date": "2026-12-28",
-  "checked": "08:39",
+  "checked": "12:08",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
@@ -165,7 +165,7 @@
  },
  "paths": {
   "date": "2026-12-28",
-  "checked": "08:39",
+  "checked": "12:08",
   "items": []
  }
 }
