@@ -290,7 +290,6 @@ HISTORY = [
  ("Roman times", "A hoard of Roman bronze coins found in New Polzeath in 2025 suggests this side of the estuary was part of a busy trading route."),
  ("1337", "The Duchy of Cornwall granted the right to run the Black Tor ferry between Padstow and Rock, the same crossing that runs today."),
  ("1580s–1856", "Lead and silver were mined at Pentire and Pentireglaze, with ore loaded onto sailing barges straight off the beach at high tide. Rising pumping costs and falling prices closed the mines in 1856; their old adits can still be seen."),
- ("The name", "First written down as Polsegh in 1311, the name became Bulsath Bay (1584), Pulsath Baye (about 1605), Polseath (1732) and Polzeath by 1748. Old property deeds held at Kresen Kernow also spell it Polceath. In Cornish it is Pollsygh: poll, a pool or harbour, and sygh, dry, which suits a bay that empties to sand at low tide."),
  ("1796", "A whale some 65 feet long washed up on Polzeath beach."),
  ("The pink house", "Polzeath House, on the rocks at the south-west side of the beach, was built by a local mine captain as a place to entertain, and was first called The Pleasure House."),
  ("1914", "Laurence Binyon wrote “For the Fallen”, with its lines read at Remembrance services ever since, on the cliffs at Pentire. A plaque marks the spot."),
@@ -706,7 +705,8 @@ pages["community"] = page("community", "Polzeath community groups and councils",
 # History
 pages["history"] = page("history", "History of Polzeath", "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
     phead("A short history of Polzeath", "From a drowned forest and an Iron Age cliff fort to silver mines, Carl Jung and one of Britain’s first surf beaches.") +
-    '<section class="band"><div class="w"><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div>'
+    '<section class="band"><div class="w"><h2>The name</h2><p style="max-width:70ch">The name Polzeath has been spelt several ways over the centuries, reflecting its Cornish roots. The earliest recorded form is Polsegh (1311), followed by Bulsath Bay (1584), Pulsath Baye (about 1605), Polseath (1732) and Polzeath (1748). The spelling Polceath also appears in old property deeds held at Kresen Kernow. In modern standard Cornish the name is written Pollsygh, from poll, meaning pool or harbour, and sygh, meaning dry: a fitting description of the vast sandy bay exposed at low tide.</p>'
+    '<h2 style="margin-top:32px">Timeline</h2><div class="tl">' + "".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in HISTORY) + '</div>'
     '<h2 style="margin-top:32px">Find out more</h2><div class="grid">'
     '<a class="card" href="https://trebetherick.net/"><h3>Trebetherick Museum</h3><p>An online archive of old Trebetherick created by the Oaten family: shipwrecks, wells, farms, mines, houses and St Enodoc Church.</p></a>'
     '<a class="card" href="https://bill.northcornwallcoastpathwalks.co.uk/walks/the-archive/polzeath-timeline"><h3>Polzeath Timeline</h3><p>The village’s story year by year, from local guide Bill Bartlett, who welcomes your own memories and old photos.</p></a>'
