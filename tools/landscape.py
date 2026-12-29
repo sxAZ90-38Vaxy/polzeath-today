@@ -52,6 +52,7 @@ PEERS = [
  ("CornishStuff: Polzeath", "https://cornishstuff.com/polzeath/"),
 ]
 NEWS = ['Polzeath', '"Trebetherick" OR "Daymer Bay" OR "St Minver" OR "Pentire Point"', '"Rock" Cornwall Camel estuary']
+NEWS_PLACES = re.compile(r"\b(Polzeath|Trebetherick|Daymer|St Minver|Pentire|Rock|Port Isaac|Port Quin|St Endellion|Padstow|Wadebridge|Camel)\b")  # the headline must name somewhere local
 NEWS_DAYS = 14
 SKIP_LINKS = re.compile(r"^https?://(www\.google\.com/maps|maps\.google\.|fonts\.g|www\.facebook\.com|forms\.gle|docs\.google\.com|www\.youtube(-nocookie)?\.com/embed)")
 # Moves that are known and fine: old site -> new site. Anything else that lands on a different site is reported.
@@ -285,7 +286,7 @@ def news():
             title = it.findtext("title") or ""; src = it.findtext("source") or ""
             try: when = datetime.datetime.strptime(it.findtext("pubDate"), "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=datetime.timezone.utc)
             except Exception: continue
-            if when < cutoff: continue
+            if when < cutoff or not NEWS_PLACES.search(title): continue
             plain = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
             seen.setdefault(plain.lower(), {"date": when.date().isoformat(), "title": plain, "source": src, "link": it.findtext("link"), "search": q})
     items = sorted(seen.values(), key=lambda x: x["date"], reverse=True)
@@ -367,9 +368,12 @@ def automation():
         return json.loads(urllib.request.urlopen(req, timeout=30).read())
     since = (TODAY - datetime.timedelta(days=7)).isoformat(); runs = {}
     for r in api(f"actions/runs?created=%3E%3D{since}&per_page=100")["workflow_runs"]:
-        w = runs.setdefault(r["name"], {"runs": 0, "failed": 0}); w["runs"] += 1; w["failed"] += r.get("conclusion") not in ("success", "skipped", None)
+        w = runs.setdefault(r["name"], {"runs": 0, "failed": 0, "cancelled": 0}); w["runs"] += 1
+        w["cancelled"] += r.get("conclusion") == "cancelled"  # usually a newer run replacing it, not a fault
+        w["failed"] += r.get("conclusion") not in ("success", "skipped", "cancelled", None)
     commits = api(f"commits?since={since}T00:00:00Z&per_page=100")
-    refresh_days = sorted({c["commit"]["message"][-10:] for c in commits if c["commit"]["message"].startswith("Daily data refresh")})
+    last7 = {(TODAY - datetime.timedelta(days=n)).isoformat() for n in range(7)}
+    refresh_days = sorted({m[1] for m in (re.match(r"Daily data refresh (\d{4}-\d\d-\d\d)", c["commit"]["message"]) for c in commits) if m} & last7)
     issues = [i for i in api(f"issues?state=all&since={since}T00:00:00Z&per_page=50") if "pull_request" not in i]
     return {"last_7_days": {"workflows": runs, "daily_refresh_commits": len(refresh_days), "days_with_a_refresh": refresh_days,
                             "issues": [{"title": i["title"], "state": i["state"], "opened": i["created_at"][:10]} for i in issues]}}
@@ -422,7 +426,7 @@ def summary(f):
     a = f.get("automation")
     if a:
         x = a["last_7_days"]; L += ["## The site's automation, last 7 days", f"- Daily refresh: {x['daily_refresh_commits']} of 7 days."]
-        L += [f"- {name}: {w['runs']} runs, {w['failed']} failed." for name, w in x["workflows"].items()] + [f"- Issue: {i['title']} ({i['state']}, {i['opened']})" for i in x["issues"]]
+        L += [f"- {name}: {w['runs']} runs, {w['failed']} failed" + (f", {w['cancelled']} cancelled" if w.get("cancelled") else "") + "." for name, w in x["workflows"].items()] + [f"- Issue: {i['title']} ({i['state']}, {i['opened']})" for i in x["issues"]]
     return "\n".join(L) + "\n"
 
 def needs_attention(f):
