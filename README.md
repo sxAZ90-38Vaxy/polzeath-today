@@ -10,6 +10,8 @@ The `main` branch is protected by a GitHub ruleset: it cannot be deleted or forc
 2. **Backup data** (GitHub Actions, four times a day): updates `backup.json` with the Met Office forecast and beach warning, tides, a second forecast (Open-Meteo), wave heights, official weather warnings and coast path closures. `build.py` uses these to fill any gap the daily refresh leaves.
 3. **Morning check** (Claude, 08:47): re-runs the refresh if it left anything out of date.
 4. **Freshness alarm** (GitHub Actions, 09:41 UTC): opens an issue, which emails the owner, if the live site or the backup is still out of date.
+5. **Landscape check** (GitHub Actions, Mondays 03:17 UTC): `tools/landscape.py` checks every outside link, the pages the site quotes facts from, other Polzeath pages, local headlines, the map and the dates in `build.py`, and saves the facts on the `landscape` branch. It never changes the site. It opens an issue only for a link that has been wrong two weeks running or a date about to pass.
+6. **Landscape report** (Claude, Mondays): reads those facts and writes the owner a report with suggestions.
 
 ## Pol the dolphin
 
