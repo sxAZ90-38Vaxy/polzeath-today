@@ -290,7 +290,7 @@ HISTORY = [
  ("Roman times", "A hoard of Roman bronze coins found in New Polzeath in 2025 suggests this side of the estuary was part of a busy trading route."),
  ("1337", "The Duchy of Cornwall granted the right to run the Black Tor ferry between Padstow and Rock, the same crossing that runs today."),
  ("1580s–1856", "Lead and silver were mined at Pentire and Pentireglaze, with ore loaded onto sailing barges straight off the beach at high tide. Rising pumping costs and falling prices closed the mines in 1856; their old adits can still be seen."),
- ("The name", "First written down as Polsegh in 1311, the name became Bulsath Bay (1584), Pulsath Baye (about 1605), Polseath (1732) and Polzeath by 1748. In Cornish it is Pollsygh: poll, a pool or harbour, and sygh, dry, which suits a bay that empties to sand at low tide."),
+ ("The name", "First written down as Polsegh in 1311, the name became Bulsath Bay (1584), Pulsath Baye (about 1605), Polseath (1732) and Polzeath by 1748. Old property deeds held at Kresen Kernow also spell it Polceath. In Cornish it is Pollsygh: poll, a pool or harbour, and sygh, dry, which suits a bay that empties to sand at low tide."),
  ("1796", "A whale some 65 feet long washed up on Polzeath beach."),
  ("The pink house", "Polzeath House, on the rocks at the south-west side of the beach, was built by a local mine captain as a place to entertain, and was first called The Pleasure House."),
  ("1914", "Laurence Binyon wrote “For the Fallen”, with its lines read at Remembrance services ever since, on the cliffs at Pentire. A plaque marks the spot."),
