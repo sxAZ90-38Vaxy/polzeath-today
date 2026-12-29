@@ -21,23 +21,20 @@ Facts only, collected automatically. The report with suggestions is written sepa
 ## Other Polzeath pages that changed
 - Cornish Horizons beach guide: could not read (the site answered 403)
 - Latitude50: Polzeath: could not read (the site answered 403)
-- 9 page(s) unchanged or seen for the first time.
+- Surf-forecast: Polzeath: only numbers changed, e.g. Tuesday, 29 December 2026, 07:53 Local Time
+- 8 page(s) unchanged or seen for the first time.
 
 ## New pages about the area on other sites
 - None found.
 - Sitemaps read for 6 of 10 sites.
 
 ## Headlines in the last 14 days
-- 2026-12-29 Bude Summerleaze Surf Report, Surf Forecast and Surf Cam (Surfline)
-- 2026-12-29 Bude Crooklets Surf Report, Surf Forecast and Surf Cam (Surfline)
 - 2026-12-28 Gentle boxing class for seniors starts at St Minver Community Hub (CornishStuff)
 - 2026-12-24 Beach Guardian’s 85th beach clean of 2026 at Greenaway, near Polzeath (CornishStuff) [may already be on the site]
 - 2026-12-23 Polzeath Christmas Day swim: Rock RNLI warns of 2m waves (CornishStuff)
-- 2026-12-22 Pan Pacific London partners with Skin Rocks by Caroline Hirons (European Spa Magazine)
 - 2026-12-21 “I absolutely love Cornwall, it’s just the Cornish I can’t stand,” said Gordon Ramsay, who paid £4.4 million for a 1920s house in Rock in 2015 and demolished it for a modern villa one objector called Legoland (British Heritage Travel)
 - 2026-12-20 Doom Bar brewer closes for good Rock Padstow beer (BBC)
 - 2026-12-18 Man Dies After Falling From A39 Bridge Near Wadebridge (BeritaJejaring.co.id)
-- 2026-12-17 Estuary Grill by Paul Ainsworth (MICHELIN Guide)
 
 ## On the map (OpenStreetMap): 31 named places
 - Named on the map but not mentioned on the site: Ann’s Cottage (shop: clothes), Aspiga (shop: clothes), Cafe India (cafe), Fusion Wardrobe (shop: clothes), Galleon beach cafe (cafe), Lundynant (caravan_site), Point at Polzeath Restaurant (restaurant), Polzeath Beach Holiday Park (caravan_site), Salon Deco (shop: hairdresser), TJs Surf Shop, Kitchen and Bar (cafe), The Point at Polzeath (sports_centre), Tristram Caravan Park (caravan_site), Valley Caravan Park (camp_site), Valley Caravan Park (caravan_site), Vanilla (shop: ice_cream), Whitewater Contemporary (gallery), Wild Garlic Studio (shop: art)
@@ -61,9 +58,9 @@ Facts only, collected automatically. The report with suggestions is written sepa
 - 12 of 17 pages have nothing to note.
 
 ## The site's automation, last 7 days
-- Daily refresh: 10 of 7 days.
-- Landscape check: 1 runs, 0 failed.
-- pages build and deployment: 69 runs, 13 failed.
+- Daily refresh: 7 of 7 days.
+- Landscape check: 2 runs, 0 failed.
+- pages build and deployment: 70 runs, 0 failed, 13 cancelled.
 - Backup data: 10 runs, 0 failed.
 - Freshness alarm: 10 runs, 0 failed.
 - Issue: TEST: polzeath.today alarm (closed, 2026-12-27)
