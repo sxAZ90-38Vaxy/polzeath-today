@@ -1,0 +1,1103 @@
+{
+ "date": "2026-12-29",
+ "collected": "2026-12-29T07:49:26Z",
+ "previous_run": null,
+ "failed": {},
+ "dated": {
+  "deadlines": [
+   {
+    "what": "RNLI lifeguard dates (RNLI_SEASON is for 2026)",
+    "date": "2027-03-01",
+    "days_left": 62,
+    "note": "the 2027 dates are needed once the RNLI publishes them; the RNLI Polzeath page is the source"
+   },
+   {
+    "what": "Weekly event: Charity quiz night",
+    "date": "2027-03-22",
+    "days_left": 83,
+    "note": "drops off the site after this date unless the venue has published later dates"
+   },
+   {
+    "what": "BUS96 timetable in build.py",
+    "date": "2027-03-31",
+    "days_left": 92,
+    "note": "after this date the page tells visitors the times may have changed; re-check and update before then"
+   },
+   {
+    "what": "RAIL timetable in build.py",
+    "date": "2027-05-15",
+    "days_left": 137,
+    "note": "after this date the page tells visitors the times may have changed; re-check and update before then"
+   }
+  ],
+  "events": {
+   "listed": 20,
+   "next_14_days": 13,
+   "next_30_days": 14,
+   "next_60_days": 15,
+   "furthest": "2027-07-29",
+   "by_venue": {
+    "Pentire orchard": 1,
+    "Surfside, Polzeath beach": 3,
+    "The Oystercatcher, Polzeath": 3,
+    "St Moritz Hotel, Trebetherick": 1,
+    "The Atlantic, New Polzeath": 1,
+    "Polzeath Marine Centre": 1,
+    "St Endellion Church, near Port Isaac": 3,
+    "Pentire (National Trust)": 1,
+    "Polzeath beach": 1,
+    "St Minver Community Hub": 2,
+    "Padstow": 1,
+    "Royal Cornwall Events Centre, Wadebridge": 1,
+    "Dinham House, St Minver": 1
+   }
+  },
+  "news": {
+   "items": 5,
+   "newest": "2026-12-24",
+   "days_since_newest": 5
+  },
+  "jobs": {
+   "listed": 4
+  }
+ },
+ "pages": [
+  {
+   "url": "https://polzeath.today/",
+   "title": "Polzeath today: tides, weather, beach rules and what’s on",
+   "description": "Today in Polzeath, Cornwall: tide times, the Met Office forecast, whether dogs are allowed on the beach, lifeguards, parking, events and village news. Updated every morning.",
+   "words": 675,
+   "live": {
+    "status": 200,
+    "seconds": 0.21,
+    "bytes": 44157
+   },
+   "notes": [
+    "description is 173 characters (search results show about 120 to 160)"
+   ]
+  },
+  {
+   "url": "https://polzeath.today/surf/",
+   "title": "Polzeath surf forecast, bellyboarding and swimming | Polzeath today",
+   "description": "Polzeath surf forecast: swell, wind and sea temperature for the next three days, updated hourly, with a verdict for surfers and for swimmers and bellyboarders. Surf schools and hire.",
+   "words": 767,
+   "live": {
+    "status": 200,
+    "seconds": 0.26,
+    "bytes": 20140
+   },
+   "notes": [
+    "title is 67 characters (search results show about 50 to 60)",
+    "description is 182 characters (search results show about 120 to 160)"
+   ]
+  },
+  {
+   "url": "https://polzeath.today/weather/",
+   "title": "Polzeath weather forecast | Polzeath today",
+   "description": "Met Office 7-day weather forecast for Polzeath, Cornwall, with wind gusts and any beach safety warnings. Updated daily.",
+   "words": 333,
+   "live": {
+    "status": 200,
+    "seconds": 0.4,
+    "bytes": 17273
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/tides/",
+   "title": "Polzeath tide times today | Polzeath today",
+   "description": "Polzeath tide times for today: high and low water with heights and a live tide chart, from Padstow predictions. Updated every morning.",
+   "words": 300,
+   "live": {
+    "status": 200,
+    "seconds": 0.25,
+    "bytes": 20757
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/whats-on/",
+   "title": "What’s on in Polzeath | Polzeath today",
+   "description": "Events in and around Polzeath, Cornwall: National Trust Pentire, beach cleans, rock pool rambles, festive swims and more. Updated daily.",
+   "words": 960,
+   "live": {
+    "status": 200,
+    "seconds": 0.3,
+    "bytes": 39467
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/news/",
+   "title": "Polzeath news | Polzeath today",
+   "description": "Recent news about Polzeath, Cornwall from the parish councils, RNLI, National Trust, Met Office and local press, with links to each source.",
+   "words": 236,
+   "live": {
+    "status": 200,
+    "seconds": 0.31,
+    "bytes": 15083
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/dogs/",
+   "title": "Dogs on Polzeath beach: rules and times | Polzeath today",
+   "description": "Can you take a dog on Polzeath beach? Dogs are banned 10am–6pm from 15 May to 30 September and welcome at all other times. Live status and dog-friendly alternatives.",
+   "words": 350,
+   "live": {
+    "status": 200,
+    "seconds": 0.27,
+    "bytes": 16597
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/lifeguards/",
+   "title": "Polzeath beach safety, lifeguards and emergencies | Polzeath today",
+   "description": "Polzeath beach safety: what to do in an emergency, lifeguard dates, beach flags, rip currents, Float to Live, tides and cliffs, weever fish, defibrillators and the nearest minor injuries unit and A&E.",
+   "words": 1557,
+   "live": {
+    "status": 200,
+    "seconds": 0.27,
+    "bytes": 27200
+   },
+   "notes": [
+    "title is 66 characters (search results show about 50 to 60)",
+    "description is 200 characters (search results show about 120 to 160)"
+   ]
+  },
+  {
+   "url": "https://polzeath.today/getting-here/",
+   "title": "Parking in Polzeath: car parks, prices and tides | Polzeath today",
+   "description": "Getting to and from Polzeath: car parks and prices, the 96 bus and the last bus home, trains from Bodmin Parkway, local taxi numbers, and the Padstow ferry.",
+   "words": 1531,
+   "live": {
+    "status": 200,
+    "seconds": 0.2,
+    "bytes": 29293
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/walks/",
+   "title": "Walks from Polzeath | Polzeath today",
+   "description": "Coastal walks from Polzeath: Pentire Point and The Rumps, Daymer Bay and St Enodoc Church, Lundy Bay and Port Quin, and over the dunes to Rock.",
+   "words": 598,
+   "live": {
+    "status": 200,
+    "seconds": 0.4,
+    "bytes": 17908
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/eat-drink/",
+   "title": "Eat and drink in Polzeath | Polzeath today",
+   "description": "Cafés, bars and restaurants in and near Polzeath, Cornwall, from beachside coffee to sunset cocktails.",
+   "words": 663,
+   "live": {
+    "status": 200,
+    "seconds": 0.43,
+    "bytes": 20981
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/community/",
+   "title": "Polzeath community groups and councils | Polzeath today",
+   "description": "Who’s who in Polzeath: parish councils, residents association, beach rangers, Marine Conservation Group and RNLI, plus the protected coast (SSSIs).",
+   "words": 866,
+   "live": {
+    "status": 200,
+    "seconds": 0.34,
+    "bytes": 20513
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/history/",
+   "title": "History of Polzeath | Polzeath today",
+   "description": "A short history of Polzeath, Cornwall: the Iron Age fort on The Rumps, the Cornish name, John Betjeman, surfing and marine conservation.",
+   "words": 635,
+   "live": {
+    "status": 200,
+    "seconds": 0.42,
+    "bytes": 17304
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/polzeath-house/",
+   "title": "Polzeath House, the pink house on Polzeath beach | Polzeath today",
+   "description": "Polzeath House is the historic pink house on the rocks on the south-west side of Polzeath beach. Not to be confused with Polzeath Beach House or the McLean Quinlan project.",
+   "words": 214,
+   "live": {
+    "status": 200,
+    "seconds": 0.28,
+    "bytes": 15276
+   },
+   "notes": [
+    "description is 172 characters (search results show about 120 to 160)"
+   ]
+  },
+  {
+   "url": "https://polzeath.today/have-your-say/",
+   "title": "Have your say | Polzeath today",
+   "description": "Tell Polzeath today about an event or gig, a job going, something we’ve got wrong, a taxi or business to add, or anything you’d like the site to cover.",
+   "words": 253,
+   "live": {
+    "status": 200,
+    "seconds": 0.3,
+    "bytes": 17726
+   },
+   "notes": []
+  },
+  {
+   "url": "https://polzeath.today/jobs/",
+   "title": "Jobs in and around Polzeath | Polzeath today",
+   "description": "Jobs in Polzeath, Rock, St Minver and Wadebridge, both seasonal and all year round: bars, kitchens, housekeeping, lifeguarding and more. Employers can list a job free.",
+   "words": 762,
+   "live": {
+    "status": 200,
+    "seconds": 0.41,
+    "bytes": 20260
+   },
+   "notes": [
+    "description is 167 characters (search results show about 120 to 160)"
+   ]
+  },
+  {
+   "url": "https://polzeath.today/about/",
+   "title": "About Polzeath today | Polzeath today",
+   "description": "About polzeath.today: an independent, daily-updated guide to Polzeath, Cornwall, and how its information is gathered and checked.",
+   "words": 421,
+   "live": {
+    "status": 200,
+    "seconds": 0.26,
+    "bytes": 15562
+   },
+   "notes": []
+  }
+ ],
+ "links": {
+  "checked": 135,
+  "ok": 99,
+  "not_checked": 28,
+  "problems": [
+   {
+    "url": "https://crackingcrab.co.uk/reservations/",
+    "on_pages": [
+     "/eat-drink"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://hmcoastguard.uk/news/video-rope-teams-rescue-boys-cut-cliff",
+    "on_pages": [
+     "/lifeguards"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach",
+    "on_pages": [
+     "/community",
+     "/lifeguards"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://rnli.org/safety/float",
+    "on_pages": [
+     "/lifeguards"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://rnli.org/safety/know-the-risks",
+    "on_pages": [
+     "/lifeguards"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://rnli.org/water-safety/beach-safety/flags-and-signs",
+    "on_pages": [
+     "/lifeguards"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://rnli.org/what-we-do/lifeguards-and-beaches/become-a-lifeguard",
+    "on_pages": [
+     "/jobs"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   },
+   {
+    "url": "https://www.transportforcornwall.co.uk/services/TFCN/96",
+    "on_pages": [
+     "/getting-here"
+    ],
+    "result": "could not check",
+    "detail": "the site answered 403 (often just refusing automated visits)",
+    "weeks": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "RNLI: Polzeath beach",
+   "url": "https://rnli.org/find-my-nearest/lifeguarded-beaches/polzeath-beach",
+   "result": "could not read",
+   "detail": "the site answered 403"
+  },
+  {
+   "name": "Bus 96",
+   "url": "https://www.transportforcornwall.co.uk/services/TFCN/96",
+   "result": "could not read",
+   "detail": "the site answered 403"
+  },
+  {
+   "name": "Bus 57",
+   "url": "https://bustimes.org/services/57-liskeard-bodmin-padstow",
+   "result": "read",
+   "words": 3196,
+   "why": "station bus times (RAIL in build.py)",
+   "years_mentioned": [
+    "2026",
+    "2027"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Beach car park",
+   "url": "https://www.cornwall.gov.uk/transport-parking-and-streets/parking/cornwall-council-car-parks/polzeath-beach-pl27-6ss/",
+   "result": "read",
+   "words": 1075,
+   "why": "car park charges and hours",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Tristram car park",
+   "url": "https://polzeathcamping.co.uk/tristram/arrival",
+   "result": "read",
+   "words": 6,
+   "why": "parking details",
+   "years_mentioned": [],
+   "change": "first time seen"
+  },
+  {
+   "name": "JustPark listing",
+   "url": "https://www.justpark.com/uk/parking/wadebridge/s/bishop-s-hill-rd-wadebridge-pl27-6ug/",
+   "result": "read",
+   "words": 771,
+   "why": "parking details",
+   "years_mentioned": [
+    "2025",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "National Trust: Pentire",
+   "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire",
+   "result": "read",
+   "words": 2744,
+   "why": "car park, cafe and opening times",
+   "years_mentioned": [
+    "2026",
+    "2027"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Rock to Padstow ferry",
+   "url": "https://padstow-harbour.co.uk/ferry/",
+   "result": "read",
+   "words": 290,
+   "why": "ferry times and fares",
+   "years_mentioned": [
+    "2022"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Dogs on beaches",
+   "url": "https://www.cornwall.gov.uk/council-news/environment-culture-and-planning/dog-owners-urged-to-check-rules-as-restrictions-come-into-force-on-some-cornish-beaches/",
+   "result": "read",
+   "words": 763,
+   "why": "dog ban dates on the Dogs page",
+   "years_mentioned": [
+    "2024",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Minor injury units",
+   "url": "https://www.cornwallft.nhs.uk/miu-waiting-times",
+   "result": "read",
+   "words": 1052,
+   "why": "opening hours on the Lifeguards page",
+   "years_mentioned": [
+    "2023",
+    "2024",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Coast path changes",
+   "url": "https://www.southwestcoastpath.org.uk/walk-coast-path/south-west-coast-path-national-trail/route-changes/",
+   "result": "read",
+   "words": 2308,
+   "why": "path closures",
+   "years_mentioned": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Polzeath Together",
+   "url": "https://www.pztogether.co.uk/",
+   "result": "read",
+   "words": 479,
+   "why": "beach rules quoted on the Community page",
+   "years_mentioned": [
+    "2021"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Polzeath Marine Conservation Group",
+   "url": "https://www.polzeathmarineconservation.com/",
+   "result": "read",
+   "words": 203,
+   "why": "events and Marine Centre opening",
+   "years_mentioned": [
+    "2023"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "St Minver Highlands Parish Council",
+   "url": "https://stminverhighlands-pc.gov.uk/",
+   "result": "read",
+   "words": 953,
+   "why": "beach rangers, meetings, consultations",
+   "years_mentioned": [
+    "2022",
+    "2026",
+    "2027"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "St Minver Lowlands Parish Council",
+   "url": "https://www.stminverlowlands-pc.gov.uk/",
+   "result": "read",
+   "words": 881,
+   "why": "meetings, consultations",
+   "years_mentioned": [
+    "2025",
+    "2026",
+    "2027"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Making Space for Sand: Polzeath",
+   "url": "https://www.makingspaceforsand.co.uk/locations/polzeath/",
+   "result": "read",
+   "words": 3393,
+   "why": "dune and coast project (link only on the site)",
+   "years_mentioned": [
+    "2023",
+    "2025",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Surfside",
+   "url": "https://www.surfsidepolzeath.co.uk/",
+   "result": "read",
+   "words": 631,
+   "why": "opening",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Beach Box",
+   "url": "https://www.beachboxcornwall.co.uk/beach-box-cafe-opening-hours/",
+   "result": "read",
+   "words": 224,
+   "why": "opening times",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Flo's Kitchen",
+   "url": "https://www.floskitchenpolzeath.co.uk/contact/",
+   "result": "read",
+   "words": 375,
+   "why": "opening times",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "YoCoast",
+   "url": "https://yocoast.co.uk/",
+   "result": "read",
+   "words": 818,
+   "why": "opening times",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Atlantic",
+   "url": "https://atlanticbarandkitchen.com/contact/",
+   "result": "read",
+   "words": 132,
+   "why": "opening times",
+   "years_mentioned": [],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Oystercatcher",
+   "url": "https://www.oystercatcherpolzeath.co.uk/visit-us",
+   "result": "read",
+   "words": 894,
+   "why": "opening times",
+   "years_mentioned": [],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Waterfront",
+   "url": "https://www.waterfrontpolzeath.co.uk/",
+   "result": "read",
+   "words": 405,
+   "why": "opening times",
+   "years_mentioned": [
+    "2026",
+    "2027"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Cracking Crab",
+   "url": "https://crackingcrab.co.uk/",
+   "result": "read",
+   "words": 570,
+   "why": "opening times",
+   "years_mentioned": [],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Mowhay",
+   "url": "https://www.themowhay.com/",
+   "result": "read",
+   "words": 229,
+   "why": "opening times",
+   "years_mentioned": [],
+   "change": "first time seen"
+  },
+  {
+   "name": "Tubestation",
+   "url": "http://www.tubestation.org/",
+   "result": "read",
+   "words": 161,
+   "why": "cafe and events",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "The Point at Polzeath",
+   "url": "https://www.thepointatpolzeath.co.uk/",
+   "result": "read",
+   "words": 2287,
+   "why": "what's on",
+   "years_mentioned": [
+    "2025",
+    "2027"
+   ],
+   "change": "first time seen"
+  }
+ ],
+ "peers": [
+  {
+   "name": "Polzeath Village CIC",
+   "url": "https://www.polzeathvillage.co.uk/",
+   "result": "read",
+   "words": 308,
+   "title": "Polzeath Village CIC - Polzeath Village CIC",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Visit Cornwall: Polzeath",
+   "url": "https://www.visitcornwall.com/destinations/polzeath",
+   "result": "read",
+   "words": 512,
+   "title": "Catch a Wave At Polzeath - Cornwall's Seaside Resort",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Cornish Secrets guide",
+   "url": "https://www.cornishsecrets.co.uk/guide/polzeath/",
+   "result": "read",
+   "words": 3167,
+   "title": "Polzeath Holiday Guide & Full Visitor info | From Cornish Secrets",
+   "years_mentioned": [
+    "2023",
+    "2024",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Cornish Horizons beach guide",
+   "url": "https://www.cornishhorizons.co.uk/guides/polzeath-beach-guide",
+   "result": "could not read",
+   "detail": "the site answered 403"
+  },
+  {
+   "name": "Latitude50: Polzeath",
+   "url": "https://www.latitude50.co.uk/explore-cornwall/polzeath",
+   "result": "could not read",
+   "detail": "the site answered 403"
+  },
+  {
+   "name": "The Beach Guide",
+   "url": "https://www.thebeachguide.co.uk/south-west-england/cornwall/polzeath.htm",
+   "result": "read",
+   "words": 769,
+   "title": "Polzeath Beach, Cornwall | Parking, Dogs, Facilities & Photos",
+   "years_mentioned": [
+    "2023",
+    "2024",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Surf-forecast: Polzeath",
+   "url": "https://www.surf-forecast.com/breaks/Polzeath",
+   "result": "read",
+   "words": 1443,
+   "title": "Surf-Forecast | Polzeath Surf Guide",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Wikipedia: Polzeath",
+   "url": "https://en.wikipedia.org/wiki/Polzeath",
+   "result": "read",
+   "words": 2001,
+   "title": "Polzeath - Wikipedia",
+   "years_mentioned": [
+    "2023",
+    "2025",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "St Minver Link",
+   "url": "https://www.stminverlink.org/",
+   "result": "read",
+   "words": 970,
+   "title": "St Minver Link Magazine - St Minver Link",
+   "years_mentioned": [
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "Trebetherick Residents' Association",
+   "url": "https://trebetherick.org.uk/",
+   "result": "read",
+   "words": 137,
+   "title": "Trebetherick Residents' Association",
+   "years_mentioned": [
+    "2021",
+    "2026"
+   ],
+   "change": "first time seen"
+  },
+  {
+   "name": "CornishStuff: Polzeath",
+   "url": "https://cornishstuff.com/polzeath/",
+   "result": "read",
+   "words": 1648,
+   "title": "Polzeath News | CornishStuff",
+   "years_mentioned": [
+    "2024",
+    "2026"
+   ],
+   "change": "first time seen"
+  }
+ ],
+ "sitemaps": [
+  {
+   "site": "https://cornishstuff.com",
+   "result": "read",
+   "pages": 10000,
+   "about_polzeath": 82,
+   "new_about_polzeath": "first time seen"
+  },
+  {
+   "site": "https://trebetherick.org.uk",
+   "result": "read",
+   "pages": 50,
+   "about_polzeath": 50,
+   "new_about_polzeath": "first time seen"
+  },
+  {
+   "site": "https://www.cornishhorizons.co.uk",
+   "result": "no sitemap found"
+  },
+  {
+   "site": "https://www.cornishsecrets.co.uk",
+   "result": "read",
+   "pages": 716,
+   "about_polzeath": 21,
+   "new_about_polzeath": "first time seen"
+  },
+  {
+   "site": "https://www.latitude50.co.uk",
+   "result": "no sitemap found"
+  },
+  {
+   "site": "https://www.polzeathvillage.co.uk",
+   "result": "read",
+   "pages": 8,
+   "about_polzeath": 8,
+   "new_about_polzeath": "first time seen"
+  },
+  {
+   "site": "https://www.stminverlink.org",
+   "result": "read",
+   "pages": 12,
+   "about_polzeath": 12,
+   "new_about_polzeath": "first time seen"
+  },
+  {
+   "site": "https://www.surf-forecast.com",
+   "result": "no sitemap found"
+  },
+  {
+   "site": "https://www.thebeachguide.co.uk",
+   "result": "no sitemap found"
+  },
+  {
+   "site": "https://www.visitcornwall.com",
+   "result": "read",
+   "pages": 1224,
+   "about_polzeath": 37,
+   "new_about_polzeath": "first time seen"
+  }
+ ],
+ "news": {
+  "days": 14,
+  "note": "headlines only, from Google News; the links go through Google. The site's own news rules still apply.",
+  "items": [
+   {
+    "date": "2026-12-29",
+    "title": "Bude Summerleaze Surf Report, Surf Forecast and Surf Cam",
+    "source": "Surfline",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUEYyQlRFWTRtQkV0cHBDYXRMOXEza014UV9jc2c4ZTVyckxmbjBaSTZTWDV3OXBTeFVSQXNTZFhabXA2dDc2Q01zQTdOYTdmRWd2XzZ5LXZjcVFSazQ0LXFGdHlfeVB0eGt3RXZqQ1U0cnUtLXpWeHBJajE5RnozSEVyNUZRTndHWUpWTW90ZER0RUg2SWZN?oc=5",
+    "search": "Polzeath",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-29",
+    "title": "Bude Crooklets Surf Report, Surf Forecast and Surf Cam",
+    "source": "Surfline",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPc25yYnFNNzU0ajF4R3lGSFJoTWxydzR0Vy1oWS1ySVhjUUNxbTlzN1F4MkM2bDFHNjdGUkRwWjJqaUI1dlVSWjk2bFljUTVQYTFxRVF6WURscUR4NG1tdDJhQlhsQnZYdWYwVXgteUVZZEFOXy1yLTRVRUs4VWZQUUhSVzhKdw?oc=5",
+    "search": "\"Trebetherick\" OR \"Daymer Bay\" OR \"St Minver\" OR \"Pentire Point\"",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-28",
+    "title": "Gentle boxing class for seniors starts at St Minver Community Hub",
+    "source": "CornishStuff",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbVRtbXRiUXMtUDhCRWcwN0JkTEJuWGJRY2pzaFJjYW45VXQwalNjV3hiRll1S0doRzNqTkt0SGZ6TEp6dXhmMmVhdko5Y2lGTjlJQnpDdjFvX2Q5YW0wSExlamxTUTU4NEl1Tnp4X2dXYjNmbUJ4REVfQkhXS3RfRENRVGRaY0ZVU3Y4VWlzaGYtZWlCRmdySV9aMEVmSHRaYWY4?oc=5",
+    "search": "\"Trebetherick\" OR \"Daymer Bay\" OR \"St Minver\" OR \"Pentire Point\"",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Beach Guardian’s 85th beach clean of 2026 at Greenaway, near Polzeath",
+    "source": "CornishStuff",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcGc4WVZQZV80eVpzZzR2bE1DemM1d25jSXZQeUJPQjNYNS1MbTRRZVRMMS0tVll6MnQ1dkZ0R09QOEtCeGhneXVBbERSMGVUTEhXYWowUU1memN4aTllTlRrWEVSTzVCQXVxcWtsejgwN3B5OXB2aXNFeWt0d0JwNTVPTzhxTU84QnZEbjg1cVZUZ0Y2SmFnQjdFZ2lNaDdGSGUyMFE0YmE?oc=5",
+    "search": "Polzeath",
+    "maybe_already_on_site": true
+   },
+   {
+    "date": "2026-12-23",
+    "title": "Polzeath Christmas Day swim: Rock RNLI warns of 2m waves",
+    "source": "CornishStuff",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQLVFUTlRSQloteEUxd2ozTUtjUjZ1NTVCY1BhbXM3VkJKZE1uZ1ZPcjMwSk9aeXVEY1lDN1ZTTmVfR29aaWpOdjRnLVJWc3BNRVg4aHlrWlUwbjRnc0RqUTNzODluS3hKelYweWptQnBjYkExb3NMZjJhMDdYRUdnb2MzNGhzZ2ZzdklwSFJHbzJ0aFZj?oc=5",
+    "search": "Polzeath",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-22",
+    "title": "Pan Pacific London partners with Skin Rocks by Caroline Hirons",
+    "source": "European Spa Magazine",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPM2Rya2FMQTJ1TlduQVpHU2c4cFRCY3lqa3MxeHM2T0VRVF9sdUhienVOdDNybjg2em1jdVRVd2U5V3lBVVptOExnNm5XSjItUlhsMTZiLXJnX3JRVzgxY1FzZ2ZNLUdacS16ZTdKWi1aZk45dFVuMWczdlZ2NWpmSVJMdjZ3bzRPd29zZVZzci1MSE0?oc=5",
+    "search": "\"Rock\" Cornwall Camel estuary",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-21",
+    "title": "“I absolutely love Cornwall, it’s just the Cornish I can’t stand,” said Gordon Ramsay, who paid £4.4 million for a 1920s house in Rock in 2015 and demolished it for a modern villa one objector called Legoland",
+    "source": "British Heritage Travel",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VRTEwanpwTEhZVlp0RnR4MmZVUWdJcTU1RG9mREtGUFBtWkJTSnlKbUhVRGVWR0lnMDctaVBNUlZ3QVJXS2hkTGxMcmV2N2ZEY1BJTDdmd3VpOGRDeEQ0YTBxUklFaXNHOUFUUXJGNXloUjh4ZG5TVlhxUzdOdmc?oc=5",
+    "search": "\"Rock\" Cornwall Camel estuary",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-20",
+    "title": "Doom Bar brewer closes for good Rock Padstow beer",
+    "source": "BBC",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00eXhXRDFjd0ZHdDd1RlZPbmtuNlZCSDlmQWYyRWF2bDhudzUyY1h3NDZPdFVSdXFPQ2FhZmhqV3o1MTgtTk15bU5CUTdmVGZ1eVBMb2ZzanVGTXc?oc=5",
+    "search": "\"Rock\" Cornwall Camel estuary",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-18",
+    "title": "Man Dies After Falling From A39 Bridge Near Wadebridge",
+    "source": "BeritaJejaring.co.id",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBqekFCSklPaGw2NF9PQU90QldzbmN0dHFEOXVIbGM2UHFGMGtPbG43MUhJdWF5SEVnd1VXZXUxR2NENnNBZnNwbi0zdXVsT1JJVk1MaFNuQlpicEFST2ZhT2ZHMkRITldRNC1hWTY1cw?oc=5",
+    "search": "\"Rock\" Cornwall Camel estuary",
+    "maybe_already_on_site": false
+   },
+   {
+    "date": "2026-12-17",
+    "title": "Estuary Grill by Paul Ainsworth",
+    "source": "MICHELIN Guide",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTndVLWFnTGZpWEdTT2hXMGY2X3lyV3ctTnpzWV9FcEdsWEN1ME9VUmJVaV9OVW8yQWZoQ1Nrb09yeWp0OG1zN0xPczc5eGppYU43SXY5VjZmVEMtRnBaOXJPVllyUTA0T2tOYjBzLXpJaTl4WURYVTRGeHo2RWVzUmY1cVM5cTY2bUxzU2J5dXhKZzA?oc=5",
+    "search": "\"Rock\" Cornwall Camel estuary",
+    "maybe_already_on_site": false
+   }
+  ]
+ },
+ "wikipedia": {
+  "Polzeath": {
+   "views_last_28_days": 391,
+   "previous_28_days": 500,
+   "same_28_days_last_year": 501
+  },
+  "Daymer_Bay": {
+   "views_last_28_days": 88,
+   "previous_28_days": 86,
+   "same_28_days_last_year": 117
+  },
+  "Rock,_Cornwall": {
+   "views_last_28_days": 581,
+   "previous_28_days": 1002,
+   "same_28_days_last_year": 874
+  },
+  "Pentire_Head": {
+   "views_last_28_days": 73,
+   "previous_28_days": 70,
+   "same_28_days_last_year": 54
+  },
+  "polzeath_article_edits": [
+   {
+    "date": "2026-12-12",
+    "comment": "/* External links */ England",
+    "size": 14650
+   }
+  ]
+ },
+ "osm": {
+  "things": 74,
+  "named": 31,
+  "by_kind": {
+   "parking": 18,
+   "shop: supermarket": 1,
+   "toilets": 6,
+   "restaurant": 2,
+   "place_of_worship": 1,
+   "cafe": 6,
+   "shop: clothes": 3,
+   "shop: surf": 1,
+   "shop: ice_cream": 1,
+   "gallery": 1,
+   "hotel": 2,
+   "camp_site": 5,
+   "sports_centre": 1,
+   "information": 1,
+   "defibrillator": 1,
+   "ice_cream": 2,
+   "drinking_water": 1,
+   "shop: vacant": 2,
+   "pitch": 12,
+   "pub": 1,
+   "caravan_site": 4,
+   "shop: hairdresser": 1,
+   "shop: art": 1
+  },
+  "named_but_not_mentioned_on_site": [
+   {
+    "name": "Ann’s Cottage",
+    "kind": "shop: clothes"
+   },
+   {
+    "name": "Aspiga",
+    "kind": "shop: clothes"
+   },
+   {
+    "name": "Cafe India",
+    "kind": "cafe"
+   },
+   {
+    "name": "Fusion Wardrobe",
+    "kind": "shop: clothes"
+   },
+   {
+    "name": "Galleon beach cafe",
+    "kind": "cafe"
+   },
+   {
+    "name": "Lundynant",
+    "kind": "caravan_site"
+   },
+   {
+    "name": "Point at Polzeath Restaurant",
+    "kind": "restaurant"
+   },
+   {
+    "name": "Polzeath Beach Holiday Park",
+    "kind": "caravan_site"
+   },
+   {
+    "name": "Salon Deco",
+    "kind": "shop: hairdresser"
+   },
+   {
+    "name": "TJs Surf Shop, Kitchen and Bar",
+    "kind": "cafe"
+   },
+   {
+    "name": "The Point at Polzeath",
+    "kind": "sports_centre"
+   },
+   {
+    "name": "Tristram Caravan Park",
+    "kind": "caravan_site"
+   },
+   {
+    "name": "Valley Caravan Park",
+    "kind": "camp_site"
+   },
+   {
+    "name": "Valley Caravan Park",
+    "kind": "caravan_site"
+   },
+   {
+    "name": "Vanilla",
+    "kind": "shop: ice_cream"
+   },
+   {
+    "name": "Whitewater Contemporary",
+    "kind": "gallery"
+   },
+   {
+    "name": "Wild Garlic Studio",
+    "kind": "shop: art"
+   }
+  ],
+  "change": "first time seen"
+ },
+ "pagespeed": {
+  "/": {
+   "error": "Google answered 429 (too many requests without a key; a free PAGESPEED_KEY secret fixes this)"
+  },
+  "/whats-on/": {
+   "error": "Google answered 429 (too many requests without a key; a free PAGESPEED_KEY secret fixes this)"
+  }
+ },
+ "automation": {
+  "last_7_days": {
+   "workflows": {
+    "Landscape check": {
+     "runs": 1,
+     "failed": 0
+    },
+    "pages build and deployment": {
+     "runs": 69,
+     "failed": 13
+    },
+    "Backup data": {
+     "runs": 10,
+     "failed": 0
+    },
+    "Freshness alarm": {
+     "runs": 10,
+     "failed": 0
+    }
+   },
+   "daily_refresh_commits": 10,
+   "days_with_a_refresh": [
+    "2d7KTUE7RW",
+    "6xVxwtsEjt",
+    "HJrgDX7S5i",
+    "HrgZ4b39B7",
+    "PCwBho3wPV",
+    "Pzz37d9uM5",
+    "QdwPZNEqEX",
+    "cNnrihzs53",
+    "nfX5Kk4q9r",
+    "vx1Wqa7yG5"
+   ],
+   "issues": [
+    {
+     "title": "TEST: polzeath.today alarm",
+     "state": "closed",
+     "opened": "2026-12-27"
+    }
+   ]
+  }
+ }
+}
