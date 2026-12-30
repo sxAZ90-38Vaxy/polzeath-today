@@ -9,55 +9,55 @@
     "icon": "rain",
     "max": 11,
     "min": 6,
-    "gust": 38
+    "gust": 51
    },
    {
     "date": "2026-12-31",
-    "summary": "Drizzle",
+    "summary": "Light rain",
     "icon": "rain",
-    "max": 8,
+    "max": 9,
     "min": 5,
-    "gust": 52
+    "gust": 49
    },
    {
     "date": "2027-01-01",
     "summary": "Rain",
     "icon": "rain",
-    "max": 9,
-    "min": 4,
-    "gust": 52
+    "max": 10,
+    "min": 6,
+    "gust": 45
    },
    {
     "date": "2027-01-02",
-    "summary": "Light rain",
+    "summary": "Drizzle",
     "icon": "rain",
     "max": 8,
-    "min": -2,
-    "gust": 23
+    "min": 6,
+    "gust": 26
    },
    {
     "date": "2027-01-03",
-    "summary": "Rain",
-    "icon": "rain",
-    "max": 8,
-    "min": -2,
-    "gust": 49
+    "summary": "Overcast",
+    "icon": "cloud",
+    "max": 7,
+    "min": 2,
+    "gust": 17
    },
    {
     "date": "2027-01-04",
-    "summary": "Rain",
+    "summary": "Drizzle",
     "icon": "rain",
-    "max": 9,
-    "min": 5,
-    "gust": 48
+    "max": 11,
+    "min": 7,
+    "gust": 39
    },
    {
     "date": "2027-01-05",
     "summary": "Drizzle",
     "icon": "rain",
     "max": 10,
-    "min": 7,
-    "gust": 50
+    "min": 9,
+    "gust": 36
    }
   ]
  },
@@ -69,7 +69,7 @@
   "date": "2026-12-30",
   "items": []
  },
- "updated": "2026-12-30T03:14:13Z",
+ "updated": "2026-12-30T08:25:05Z",
  "met": {
   "date": "2026-12-30",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
@@ -79,7 +79,7 @@
     "summary": "Light showers",
     "icon": "showers",
     "max": 9,
-    "min": 6,
+    "min": 7,
     "gust": 42
    },
    {
@@ -88,21 +88,21 @@
     "icon": "showers",
     "max": 9,
     "min": 6,
-    "gust": 50
+    "gust": 48
    },
    {
     "date": "2027-01-01",
     "summary": "Heavy rain",
     "icon": "rain",
     "max": 9,
-    "min": 6,
-    "gust": 40
+    "min": 7,
+    "gust": 39
    },
    {
     "date": "2027-01-02",
     "summary": "Sunny intervals",
     "icon": "partcloud",
-    "max": 8,
+    "max": 9,
     "min": 6
    },
    {
@@ -117,7 +117,7 @@
     "summary": "Light rain",
     "icon": "rain",
     "max": 11,
-    "min": 9,
+    "min": 8,
     "gust": 37
    },
    {
@@ -132,7 +132,7 @@
  },
  "beach": {
   "date": "2026-12-30",
-  "checked": "03:14",
+  "checked": "08:25",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
@@ -163,7 +163,7 @@
  },
  "paths": {
   "date": "2026-12-30",
-  "checked": "03:14",
+  "checked": "08:25",
   "items": []
  }
 }
