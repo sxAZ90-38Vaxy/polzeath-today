@@ -1,23 +1,15 @@
 {
  "forecast": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source": "https://open-meteo.com/",
   "days": [
-   {
-    "date": "2026-12-30",
-    "summary": "Drizzle",
-    "icon": "rain",
-    "max": 11,
-    "min": 7,
-    "gust": 44
-   },
    {
     "date": "2026-12-31",
     "summary": "Drizzle",
     "icon": "rain",
     "max": 9,
     "min": 6,
-    "gust": 50
+    "gust": 61
    },
    {
     "date": "2027-01-01",
@@ -25,48 +17,56 @@
     "icon": "rain",
     "max": 11,
     "min": 6,
-    "gust": 54
+    "gust": 57
    },
    {
     "date": "2027-01-02",
     "summary": "Drizzle",
     "icon": "rain",
     "max": 8,
-    "min": 6,
-    "gust": 26
+    "min": 7,
+    "gust": 35
    },
    {
     "date": "2027-01-03",
-    "summary": "Overcast",
-    "icon": "cloud",
-    "max": 7,
-    "min": 2,
-    "gust": 17
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 9,
+    "min": 3,
+    "gust": 21
    },
    {
     "date": "2027-01-04",
     "summary": "Drizzle",
     "icon": "rain",
-    "max": 11,
-    "min": 7,
-    "gust": 39
+    "max": 10,
+    "min": 5,
+    "gust": 35
    },
    {
     "date": "2027-01-05",
     "summary": "Drizzle",
     "icon": "rain",
-    "max": 10,
+    "max": 11,
     "min": 9,
-    "gust": 36
+    "gust": 51
+   },
+   {
+    "date": "2027-01-06",
+    "summary": "Drizzle",
+    "icon": "rain",
+    "max": 12,
+    "min": 8,
+    "gust": 54
    }
   ]
  },
  "waves": {
-  "date": "2026-12-30",
-  "max": 3.6
+  "date": "2026-12-31",
+  "max": 4.5
  },
  "warnings": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "items": [
    {
     "title": "Yellow warning of wind affecting South West England",
@@ -75,19 +75,11 @@
    }
   ]
  },
- "updated": "2026-12-30T17:09:19Z",
+ "updated": "2026-12-31T03:14:33Z",
  "met": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
-   {
-    "date": "2026-12-30",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 9,
-    "min": 7,
-    "gust": 37
-   },
    {
     "date": "2026-12-31",
     "summary": "Sunny intervals",
@@ -102,7 +94,7 @@
     "icon": "showers",
     "max": 9,
     "min": 7,
-    "gust": 49
+    "gust": 50
    },
    {
     "date": "2027-01-02",
@@ -121,56 +113,64 @@
    },
    {
     "date": "2027-01-04",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Cloudy",
+    "icon": "cloud",
     "max": 11,
     "min": 9,
-    "gust": 41
+    "gust": 35
    },
    {
     "date": "2027-01-05",
-    "summary": "Sunny intervals",
-    "icon": "partcloud",
+    "summary": "Light rain",
+    "icon": "rain",
     "max": 11,
-    "min": 9,
-    "gust": 44
+    "min": 10,
+    "gust": 40
+   },
+   {
+    "date": "2027-01-06",
+    "summary": "Heavy rain",
+    "icon": "rain",
+    "max": 12,
+    "min": 11,
+    "gust": 34
    }
   ]
  },
  "beach": {
-  "date": "2026-12-30",
-  "checked": "17:09",
+  "date": "2026-12-31",
+  "checked": "03:14",
   "warning": "Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea."
  },
  "tides": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source": "https://www.tidetimes.co.uk/padstow-tide-times",
   "events": [
    {
     "type": "low",
-    "time": "03:54",
-    "height": 1.79
+    "time": "04:46",
+    "height": 2.18
    },
    {
     "type": "high",
-    "time": "09:56",
-    "height": 6.76
+    "time": "10:50",
+    "height": 6.35
    },
    {
     "type": "low",
-    "time": "16:30",
-    "height": 1.91
+    "time": "17:24",
+    "height": 2.3
    },
    {
     "type": "high",
-    "time": "22:24",
-    "height": 6.22
+    "time": "23:20",
+    "height": 5.91
    }
   ]
  },
  "paths": {
-  "date": "2026-12-30",
-  "checked": "17:09",
+  "date": "2026-12-31",
+  "checked": "03:14",
   "items": []
  }
 }
