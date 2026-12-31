@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-30T05:47:58Z",
+ "updated": "2026-12-31T05:47:43Z",
  "tides": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
   "source": "https://www.tidetimes.co.uk/padstow-tide-times",
   "events": [
    {
     "type": "low",
-    "time": "03:54",
-    "height": 1.79
+    "time": "04:46",
+    "height": 2.18
    },
    {
     "type": "high",
-    "time": "09:56",
-    "height": 6.76
+    "time": "10:50",
+    "height": 6.35
    },
    {
     "type": "low",
-    "time": "16:30",
-    "height": 1.91
+    "time": "17:24",
+    "height": 2.3
    },
    {
     "type": "high",
-    "time": "22:24",
-    "height": 6.22
+    "time": "23:20",
+    "height": 5.91
    }
   ]
  },
@@ -31,35 +31,28 @@
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
-    "date": "2026-12-30",
-    "summary": "Light showers",
-    "icon": "showers",
-    "max": 9,
-    "min": 6,
-    "gust": 41
-   },
-   {
     "date": "2026-12-31",
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 9,
-    "min": 6,
-    "gust": 49
+    "min": 7,
+    "gust": 48
    },
    {
     "date": "2027-01-01",
-    "summary": "Heavy rain",
-    "icon": "rain",
+    "summary": "Light showers",
+    "icon": "showers",
     "max": 9,
-    "min": 7,
-    "gust": 41
+    "min": 6,
+    "gust": 52
    },
    {
     "date": "2027-01-02",
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 9,
-    "min": 5
+    "min": 5,
+    "gust": 37
    },
    {
     "date": "2027-01-03",
@@ -70,25 +63,33 @@
    },
    {
     "date": "2027-01-04",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Cloudy",
+    "icon": "cloud",
     "max": 11,
-    "min": 8,
-    "gust": 37
+    "min": 9,
+    "gust": 35
    },
    {
     "date": "2027-01-05",
-    "summary": "Light showers",
-    "icon": "showers",
+    "summary": "Light rain",
+    "icon": "rain",
     "max": 11,
-    "min": 10,
-    "gust": 39
+    "min": 9,
+    "gust": 40
+   },
+   {
+    "date": "2027-01-06",
+    "summary": "Heavy rain",
+    "icon": "rain",
+    "max": 12,
+    "min": 11,
+    "gust": 34
    }
   ]
  },
  "alerts": [
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "level": "warn",
    "text": "Met Office beach safety warning: Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
@@ -103,22 +104,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "17:00",
-   "title": "DJ Caro",
-   "where": "Surfside, Polzeath beach",
-   "text": "DJ set.",
-   "url": "https://www.surfsidepolzeath.co.uk/events/dj-caro-6/"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "20:00",
-   "title": "Big Fat Quiz of the Year",
-   "where": "The Oystercatcher, Polzeath",
-   "text": "A quiz looking back at 2026, with a charity raffle and silent auction.",
-   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
   },
   {
    "date": "2026-12-31",
