@@ -14,7 +14,8 @@ FORECAST = ("https://api.open-meteo.com/v1/forecast?latitude=50.574&longitude=-4
 WAVES = "https://marine-api.open-meteo.com/v1/marine?latitude=50.60&longitude=-4.98&daily=wave_height_max&timezone=Europe%2FLondon&past_days=7&forecast_days=2"
 WARNINGS = "https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/sw"
 
-MET = "https://weather.metoffice.gov.uk/forecast/gbux8nu67?new-design=false&date="  # the older design has the beach warning in the page itself
+MET = "https://weather.metoffice.gov.uk/forecast/gbux8nu67?new-design=false&date="  # the older design, used for the forecast
+MET_NEW = "https://weather.metoffice.gov.uk/forecast/gbux8nu67"  # the current design, used for the beach safety advice
 PATHS = "https://www.southwestcoastpath.org.uk/walk-coast-path/south-west-coast-path-national-trail/route-changes/"
 TIDES = "https://www.tidetimes.co.uk/padstow-tide-times"
 
@@ -73,17 +74,27 @@ def met_forecast(today):
         days.append(x)
     return {"date": today, "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67", "days": days}
 
-def beach(today):
-    """The Met Office "Beach safety today" box. No box counts as "no warning" only if the beach part of the page is there."""
-    _, tabs = met_page(today); t = tabs[today]
-    if 'class="beach-summary-text"' not in t: raise ValueError("beach section not found")
-    m = re.search(r'beach-safety-advice.*?<div class="main-content[^"]*">(.*?)</div>', t, re.S)
-    if not m and "beach-safety" in t: raise ValueError("beach warning layout not recognised")
-    out = {"date": today, "checked": datetime.datetime.now(ZoneInfo("Europe/London")).strftime("%H:%M"), "warning": None}
-    if m:
-        lead = text(re.search(r"<span>(.*?)</span>", m[1], re.S)[1])
-        out["warning"] = ". ".join([lead] + [x[:1].upper() + x[1:] for x in (text(li).lstrip("• ") for li in re.findall(r"<li>(.*?)</li>", m[1], re.S))]) + "."
+# The Sea and Wind panels always say something. These openings are everyday advice or "nothing to say", not warnings.
+# Anything else, including wording not seen before, counts as a warning, so that a new phrase is never mistaken for an all-clear.
+MILD = ("enjoy the sea safely", "no wave safety advice", "no wind safety advice", "the wind may affect your control", "the wind and waves may affect your control")
+
+def beach_advice(page, today):
+    """Today's (sea, wind) safety advice from the current Met Office design, in the Met Office's words"""
+    parts = re.split(r'<div id="overview-container-(\d{4}-\d\d-\d\d)"', page)
+    if len(parts) < 3 or parts[1] != today: raise ValueError(f"Met Office beach page starts on {parts[1] if len(parts) > 1 else 'no date'}")
+    out = []
+    for kind in ("sea", "wind"):
+        card = re.search(rf'<a class="card {kind}-card".*?</a>', parts[2], re.S)
+        advice = card and re.search(r'<div class="card-text-body[^"]*">(.*?)</div>', card[0], re.S)
+        if not advice or not text(advice[1]): raise ValueError(f"{kind} safety advice not found")
+        if f"No {'wave' if kind == 'sea' else 'wind'} data" in card[0]: raise ValueError(f"no {kind} data for today")
+        out.append(text(advice[1]))
     return out
+
+def beach(today):
+    """The Met Office beach safety warning for today, or None when it gives only everyday advice. Anything unreadable is an error, never "no warning"."""
+    found = [x for x in beach_advice(get(MET_NEW).decode("utf-8"), today) if not x.lower().startswith(MILD)]
+    return {"date": today, "checked": datetime.datetime.now(ZoneInfo("Europe/London")).strftime("%H:%M"), "warning": " ".join(found) or None}
 
 # Places on the coast path between Port Isaac and the Rock ferry. (Newquay has its own West and East Pentire.)
 NEAR = re.compile(r"\b(Port Isaac|Port Quin|Portquin|Porteath|Lundy Bay|Epphaven|(?<!West )(?<!East )Pentire|Pentireglaze|The Rumps|Polzeath|Trebetherick|Greenaway|Daymer|St Enodoc|Brea Hill|Rock)\b")
