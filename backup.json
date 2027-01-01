@@ -16,8 +16,8 @@
     "summary": "Drizzle",
     "icon": "rain",
     "max": 8,
-    "min": 5,
-    "gust": 37
+    "min": 6,
+    "gust": 35
    },
    {
     "date": "2027-01-03",
@@ -25,7 +25,7 @@
     "icon": "rain",
     "max": 8,
     "min": 2,
-    "gust": 30
+    "gust": 31
    },
    {
     "date": "2027-01-04",
@@ -63,16 +63,11 @@
  },
  "waves": {
   "date": "2027-01-01",
-  "max": 4.4
+  "max": 4.7
  },
  "warnings": {
   "date": "2027-01-01",
   "items": [
-   {
-    "title": "Yellow warning of wind affecting South West England",
-    "text": "Yellow warning of wind affecting South West England: Cornwall, Devon, Isles of Scilly, Plymouth valid from 0300 Fri 01 Jan to 1200 Fri 01 Jan",
-    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2027-01-01&id=32076008-fe2f-4cf5-8474-fc1f445a140d&referrer=rss"
-   },
    {
     "title": "Yellow warning of ice affecting South West England",
     "text": "Yellow warning of ice affecting South West England: Bath and North East Somerset, Bournemouth Christchurch and Poole, Bristol, Cornwall, Devon, Dorset, Gloucestershire, North Somerset, Plymouth, Somerset, South Gloucestershire, Swindon, Torbay, Wiltshire valid from 1700 Fri 01 Jan to 1100 Sat 02 Jan",
@@ -80,7 +75,7 @@
    }
   ]
  },
- "updated": "2027-01-01T11:59:43Z",
+ "updated": "2027-01-01T17:05:49Z",
  "met": {
   "date": "2027-01-01",
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
@@ -90,8 +85,8 @@
     "summary": "Light showers",
     "icon": "showers",
     "max": 8,
-    "min": 7,
-    "gust": 46
+    "min": 6,
+    "gust": 31
    },
    {
     "date": "2027-01-02",
@@ -99,36 +94,36 @@
     "icon": "showers",
     "max": 8,
     "min": 3,
-    "gust": 34
+    "gust": 35
    },
    {
     "date": "2027-01-03",
     "summary": "Light showers",
     "icon": "showers",
-    "max": 9,
+    "max": 8,
     "min": 4,
-    "gust": 29
+    "gust": 31
    },
    {
     "date": "2027-01-04",
     "summary": "Cloudy",
     "icon": "cloud",
     "max": 9,
-    "min": 9,
-    "gust": 33
+    "min": 8,
+    "gust": 32
    },
    {
     "date": "2027-01-05",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Overcast",
+    "icon": "cloud",
     "max": 12,
-    "min": 10,
-    "gust": 33
+    "min": 11,
+    "gust": 32
    },
    {
     "date": "2027-01-06",
-    "summary": "Overcast",
-    "icon": "cloud",
+    "summary": "Light rain",
+    "icon": "rain",
     "max": 12,
     "min": 9,
     "gust": 33
@@ -139,13 +134,13 @@
     "icon": "rain",
     "max": 11,
     "min": 8,
-    "gust": 34
+    "gust": 35
    }
   ]
  },
  "beach": {
   "date": "2027-01-01",
-  "checked": "11:59",
+  "checked": "17:05",
   "warning": "Very large, powerful waves. Very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance."
  },
  "tides": {
@@ -171,7 +166,7 @@
  },
  "paths": {
   "date": "2027-01-01",
-  "checked": "11:59",
+  "checked": "17:05",
   "items": []
  }
 }
