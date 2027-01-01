@@ -1,29 +1,24 @@
 {
- "updated": "2026-12-31T05:47:43Z",
+ "updated": "2027-01-01T05:51:50Z",
  "tides": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
   "source": "https://www.tidetimes.co.uk/padstow-tide-times",
   "events": [
    {
     "type": "low",
-    "time": "04:46",
-    "height": 2.18
+    "time": "05:45",
+    "height": 2.51
    },
    {
     "type": "high",
-    "time": "10:50",
-    "height": 6.35
+    "time": "11:49",
+    "height": 6.01
    },
    {
     "type": "low",
-    "time": "17:24",
-    "height": 2.3
-   },
-   {
-    "type": "high",
-    "time": "23:20",
-    "height": 5.91
+    "time": "18:27",
+    "height": 2.58
    }
   ]
  },
@@ -31,18 +26,10 @@
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
-    "date": "2026-12-31",
-    "summary": "Sunny intervals",
-    "icon": "partcloud",
-    "max": 9,
-    "min": 7,
-    "gust": 48
-   },
-   {
     "date": "2027-01-01",
     "summary": "Light showers",
     "icon": "showers",
-    "max": 9,
+    "max": 8,
     "min": 6,
     "gust": 52
    },
@@ -50,7 +37,7 @@
     "date": "2027-01-02",
     "summary": "Sunny intervals",
     "icon": "partcloud",
-    "max": 9,
+    "max": 8,
     "min": 5,
     "gust": 37
    },
@@ -59,40 +46,55 @@
     "summary": "Sunny intervals",
     "icon": "partcloud",
     "max": 9,
-    "min": 7
+    "min": 6,
+    "gust": 26
    },
    {
     "date": "2027-01-04",
     "summary": "Cloudy",
     "icon": "cloud",
-    "max": 11,
-    "min": 9,
-    "gust": 35
+    "max": 9,
+    "min": 8,
+    "gust": 29
    },
    {
     "date": "2027-01-05",
+    "summary": "Overcast",
+    "icon": "cloud",
+    "max": 12,
+    "min": 10,
+    "gust": 31
+   },
+   {
+    "date": "2027-01-06",
+    "summary": "Light rain",
+    "icon": "rain",
+    "max": 12,
+    "min": 9,
+    "gust": 31
+   },
+   {
+    "date": "2027-01-07",
     "summary": "Light rain",
     "icon": "rain",
     "max": 11,
     "min": 9,
-    "gust": 40
-   },
-   {
-    "date": "2027-01-06",
-    "summary": "Heavy rain",
-    "icon": "rain",
-    "max": 12,
-    "min": 11,
     "gust": 34
    }
   ]
  },
  "alerts": [
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "level": "warn",
-   "text": "Met Office beach safety warning: Very large, powerful waves and strong wind. Very high likelihood of injury in or near the sea.",
+   "text": "Met Office beach safety warning: Very large, powerful waves. Very high likelihood of injury in or near the sea. Stay clear of edges.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
+  },
+  {
+   "date": "2027-01-01",
+   "level": "warn",
+   "text": "Met Office yellow weather warning: wind, across Cornwall until midday today.",
+   "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
   }
  ],
  "events": [
@@ -104,38 +106,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "17:30",
-   "title": "New Year’s Eve dinner",
-   "where": "St Moritz Hotel, Trebetherick",
-   "text": "Three-course dinner at £75 a head, with sittings at 5.30pm and 8.30pm, then the bar until midnight. Book ahead on 01208 862242.",
-   "url": "https://stmoritzhotel.co.uk/christmas-in-cornwall/"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "19:30",
-   "title": "New Year’s Eve party",
-   "where": "The Oystercatcher, Polzeath",
-   "text": "Live music from Mike Fox until 9.30pm, then Sharknado from 10pm until late, with a midnight countdown.",
-   "url": "https://www.oystercatcherpolzeath.co.uk/whats-on"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "21:15",
-   "title": "New Year’s Eve party: Electric Bandits",
-   "where": "The Atlantic, New Polzeath",
-   "text": "Live band from 9.15pm, with cocktails in the Lounge through the evening. Tables for dinner are very limited, so get in touch to book.",
-   "url": "https://atlanticbarandkitchen.com/new-years-eve-party/"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "See listing",
-   "title": "New Year’s Eve: Budgie Smugglers with Matt Howes",
-   "where": "Surfside, Polzeath beach",
-   "text": "Full band set from Budgie Smugglers, with DJ Matt Howes before and after.",
-   "url": "https://www.surfsidepolzeath.co.uk/events/budgie-smugglers-3/"
   },
   {
    "date": "2027-01-01",
