@@ -308,12 +308,12 @@ PLACE = {"@type": ["TouristAttraction", "Beach"], "@id": SITE + "/#beach", "name
          "address": {"@type": "PostalAddress", "addressLocality": "Polzeath", "postalCode": "PL27 6SS", "addressRegion": "Cornwall", "addressCountry": "GB"},
          "isAccessibleForFree": True, "publicAccess": True}
 
-HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illustrated view of Hayle Bay, Polzeath, with Stepper Point to the left and Pentire Point and Newland to the right; the sun, moon and tide line follow the real time">
+HERO_SVG = """<svg id="scene" viewBox="0 0 1200 460" role="img" aria-label="Illustrated view of Hayle Bay, Polzeath, with Stepper Point to the left and Pentire Point and Newland to the right; the sun, moon, stars and tide line follow the real time">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7fc4dc"/><stop id="s2" offset="1" stop-color="#f6d9a8"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#127189"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient></defs>
 <rect width="1200" height="460" fill="url(#sky)"/><g id="stars" opacity="0"></g>
 <circle id="sun" r="30" fill="#ffd36b" cx="600" cy="120"/>
-<g id="moon" opacity="0" transform="translate(880 90)"><circle r="22" fill="#f4f1e6"/><circle id="moonShade" r="22" cx="10" cy="-4" fill="#0e2a3a"/></g>
+<g id="moon" opacity="0"></g>
 <g id="birds"></g>
 <g id="stepper"><path d="M0 226 L38 224 Q52 223 62 219 Q86 210 112 207 Q126 206 138 209 Q150 213 160 213 L200 211.5 Q214 211 224 211.5 Q232 213 240 220 Q252 231 262 241 L270 248 L0 248Z" fill="#2e5a53"/><path d="M0 244 L30 242 L48 243 L70 240 L84 236 L96 238 L118 241 L150 240 L176 241 L200 239 L222 240 L236 234 L246 236 L256 240 L264 243 L270 248 L0 248Z" fill="#1f3d38"/><path d="M62 241 L68 233 L74 228 L80 226 L84 222 L90 221 L95 224 L99 222 L104 226 L106 231 L110 234 L114 241Z" fill="#203f39"/><path d="M226 240 L232 232 L238 228 L243 232 L249 236 L256 240Z" fill="#203f39"/><path d="M196 236 Q210 226 222 214" stroke="#a9b98a" stroke-width=".8" fill="none" opacity=".55"/><path d="M221.6 211.8 L222.4 201.5 L224.6 201.5 L225.4 211.8Z" fill="#6b6a63"/><rect x="222" y="200.6" width="2.9" height="1.2" fill="#55544e"/></g>
 <text x="66" y="196" fill="#fff" font-size="15" opacity=".9">Stepper Point</text>

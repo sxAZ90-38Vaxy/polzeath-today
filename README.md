@@ -17,6 +17,10 @@ The `main` branch is protected by a GitHub ruleset: it cannot be deleted or forc
 
 `assets/pol.js` holds Pol (scripted answers plus search of `search.json`), the three lines at the top of the home page and "Who's in?". There is no AI and nothing is stored. Emergencies and today's sea warning always come before jokes: keep it that way when adding answers. Preview with `?pol` or `?whosin`.
 
+## The night sky in the home page picture
+
+`assets/app.js` draws the real stars (to magnitude 4.5) and bright planets for the time and for Polzeath, looking from Stepper Point (south-west) round to beyond Pentire (north). The Moon is always kept in the picture, by day too: in its true place when it is over this view, otherwise at the nearest edge. Preview with `?demo=night` (10pm).
+
 ## Copyright
 
 © 2026 Polzeath Today. Site design and artwork, including the icon. Please ask before reusing. Forecasts, tide times, event listings and news come from the sources linked on the site and are not covered by this notice.

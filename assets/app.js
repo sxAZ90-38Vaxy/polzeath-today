@@ -26,7 +26,52 @@ function dayStart(d){const o=ukParts(d);const b=new Date(Date.UTC(+o.year,+o.mon
 function riseSet(d){const s=dayStart(d);let rise=null,set=null,prev=sunAlt(s);
  for(let m=1;m<=1440;m++){const t=new Date(+s+m*60000),a=sunAlt(t);if(prev<-0.833&&a>=-0.833)rise=t;if(prev>=-0.833&&a<-0.833)set=t;prev=a}
  return {rise,set,start:s}}
-const moonPhase=d=>{const l=29.530588853;let p=((d-Date.UTC(2000,0,6,18,14))/86400000)%l;if(p<0)p+=l;return p/l};
+
+/* ---------- the real night sky over Polzeath. Stars to magnitude 4.5 from the Hipparcos catalogue (packed from d3-celestial, (c) 2015 Olaf Frohn, BSD licence), positions for 2030.
+   Nine characters a star, brightest first, base 36: right ascension x100 (3), declination+90 x100 (3), (magnitude+2) x10 (2), then colour 0 blue-white, 1 white, 2 orange ---------- */
+const STARS='7ua5nh060gj78ew0k2lkd9xt0k065hahv0l163g6bb0m08w27cb0o16vs7il0o2mzy7mv0s05ct8810t2fk962k0u0j4d4we0v290f93n0w2qlu4o60w0nytag30w0brl7uu0y083j4pf0z08t19ee100kd342w1006ax7fp1006bx95j1006ij6up1106lp6sn110eyfb901203zeast121lc64aj120cu7bp31228ac4wk121fziaqk1206z7aev1307pe87h1303pedub1417ep5k3140az769l1422hi8rk142bzo8gp1420vb5ki142lxo4x2140gd844l15206x97a1501dl9pe1526qi676150h6icnn152kdk7wu1503o1a431502fca7z152dph82115014obn4160i1z8zy160fj4b65160nlja231610tcbbi162ks5ax11626fn6x816007hbis171ik556y170jiv4am172csvba6170h3h90v182p6p7pt182dstb2p180jwq5q8180qpz94g1828l84og180ooebs7181o299ko192qqo84p1903jo79p192j9m64h190d188ik1a0ino5es1a06fz5kk1a0e825kt1a0m2t4n51a0hpy67n1a0i8s7fl1a228s8k71a06km4be1a06z89td1a0ekz54k1a11ozblr1b0g4n8cp1b15rm9i91b2kb442c1b08gb42t1b2l9x4n71b2mws7rp1b2itq6nj1b2izmbop1b1eq06tj1b16hz6hn1c0fh643l1c0h7u5p41c0kjk7ao1c25yt6jz1c0j4k8lj1c1jzg81w1c2k9yaz81c26cu5ce1c1jc59dn1c1j8w4rg1c0leq4zg1c20aa84n1c09fh5291c14jx9et1c14f88t81c0f487s01c1p8t5pl1c0mvkafk1d07f78oi1d2m7p5br1d18nn7kv1d0ezw9w01d0ij54x81d04mla1d1d0iyn4yq1d1oy06iw1d13lvb2y1d1qbi9ae1d1ehu5no1d0plr6xj1e24ma5wq1e26jq8ks1e0bc18rn1e1kzd4li1e2ffy5571e1m4e80n1e02j79nl1e0cy8ad61e2hrech91e0jk44061e0pdp42m1e04cban01e07cx4mg1e086n53o1e0e4456p1e25v7abu1e1gug9w21e0mlu93u1e2nl35t81e17ts8vq1f2c1fa4v1f2m8ec631f2l7o43x1f2acx7e71f2ck65ol1f26sg46o1f2afwan41f0jzn8ux1f0auw9l61f2jzi9s61g2b38ax61g1juic0g1g0lr04v41g05yca4n1g05me7hh1g15x057z1g2jnp7nx1g2kod4331g2okv9ab1g2rejcy41g2iwi6ks1g2l9w6q01g1ov6ced1g0ne96vz1g0gcy4vi1g2hh24zg1g2lzq9gx1g00sf9c71h2k4w50h1h0qjq5qi1h06295p31h0husbhi1h279l8oi1h23ly9y81h2e7qbbz1h0kuh66v1h2m5s4ta1h2d1b84f1h092s50q1h228zbva1i06ae6rf1i07um7xq1i19w3bme1i1mif76u1i1a6x7fj1i1fqu6vx1i06hw7pn1i0ezo7701i2poxbg31i257r86a1i04ob7wx1i0o17bq31i1qai7sj1i027q98l1i1ik53z41i0klf92z1i1bxf8qn1i1m546kl1i0bxta8s1i00zcbf21j11co6661j2hom9i91j236i77c1j0bqw8861j0jd69xz1j121a5q51j185p4sa1j2d4a9hh1j2hf5a1v1j27xe4fm1j08iw8mw1j1qfxc2c1j2n5e8ge1j2qge8us1j14c16751j1b8p7p31j1ltk9is1j0lzc5bi1j2pot7fn1j057r8fg1j29ly7n91j2dea4h21j1ick6o81j0kfn5r71j14zw4cb1k06pw5sv1k0l87ck31k10ek69y1k2d4t5si1k2jkf4091k08zs8tk1k1aiyako1k0guc9a01k2hth44z1k28hf87s1k0nj15zf1k11xcapi1k265l6f31k06o357o1k1dqm72g1k11ne6bp1k28019k81k0i3z4rl1k23ba9221k03zd7nd1k1bt15za1k21sn8521k24ge8t21k08zu40c1k2qona811k0nwe82u1k151m85m1k2b2ibst1k1ia184l1k0q1r6yd1k1hx796k1l1i554n11l0gaybwf1l05nc7dp1l0a4g4di1l0mxi8dp1l2qu05bn1l20qvb461l05vja481l2dnfam91l2p405o31l13vh59v1l2kt99791l1qzb77l1l15pf74x1l06wg5un1l1idc7a71l0l037ol1l0n347g11l144v6801l14df8t91l06zeb4s1l2of7acd1l24107pc1l0h4i72x1l0kpvbbz1l2qia6de1l226g65p1l2iyt8f01l1om49w11l1kmn75i1m06sv5c11m27j16ef1m0m4659r1m2mkuaxv1m0q39au41m03c3b9m1m24dta8j1m153t8ax1m26ka6qt1m0nxu86i1m0oup5841m2pmi8wt1m18mu9321m2bfwbhm1m1h0x7zs1m0o3k67y1m03p0aex1m2cmu9kl1m2d439d51m13q94ps1m18vi4vd1m0i267r01m1mc1b2e1m2nfgak31m25c64la1m2i7k8ys1m0rdgaji1m22du7631m0ate9rv1m0dddca51m2j5773c1m0kgcahr1m0c3t5mt1m24d39fy1m057p86j1m2c8k7nf1m0l0295x1m0l4t5bj1m0mx1cde1m17e44d31m1ek5cbe1m0ih685a1m1lbc8mj1m2ljl6b61m214l9xe1n05e55uf1n26er47j1n2ks49th1n2pws6uk1n04e28ty1n0h2c6hy1n1iht4om1n0n167101n12808g01n0bgu8xu1n23fj69m1n280g52q1n2aq27431n0eaw6vp1n0n3k9no1n2b7r6ug1n24pz7ev1n09s76mv1n0i2u5sn1n2ix0aig1n0jpc9bs1n0mfx5kl1n0on17cx1n13eib0w1n15cy6ov1n0iom5cd1n0kvi7651n08xb67a1n28yx4pd1n0a5k8c41n2o9ta4o1n02fkcjk1o07oe5gg1o24u7amr1o0agta5q1o1ngqamt1o2r3e5em1o25454bp1o26tj9yr1o2a2047m1o1idq4cc1o0qdz8rw1o24nb9pn1o0ozeah11o12cb5bv1o279c6gj1o2fk0b6b1o0d817qs1o1is85fq1o021bav81o05jb6p41o087r8j01o18et4vh1o0h1s40o1o0ikebgg1o1nqm9an1o1a9b4sq1o2e2x50u1o1m0d83z1o2m1y6i71o22om9ke1o05wlbm01o1a7195l1o2kyu74y1o1nte7tp1o000l7hj1o14vx6f81o1dn97fo1o2gpkaxo1o1q6a6y41o03osas51o1d637ea1o0g1185h1o2gmw40e1o0qg75wp1o25r07zo1p28tw90j1p2d8o5kf1p0h2y47y1p2gjk6gy1p1q1pbgp1p10xz8tv1p233u6za1p03jl54p1p080m60g1p2cr75iq1p2lx2ac71p2ogb5mh1p0orb8hd1p26j47nv1p2ibs8c51p21wga5g1p137gar31p18785qg1p0bfr5sd1p1m7o40v1p04ykaoo1p170t7os1p0e0p7lt1p2o6k4vk1p269z6ce1p17jd8i31p0ifk5na1p2o2l5041p1rf57e31p143l7y81p24ef8ss1p0a0l7dk1p0i0q9cu1p0ihv90f1p2p6y8xm1p1pso9va1p28cz6wi1q0k5i9t41q0rffadm1q07258qm1q18p89e41q1imu6271q1k7x52s1q10o4bta1q04g445p1q1ptg6ct1q2ghf6531q2gjiahn1q0j9b47x1q2prvbcv1q1qa24vb1q0g1849w1q2lqm8j61q16eu7el1q09825681q1c589rj1q1j71a7q1q0qe57w91q1qko4g21q242wbks1q155j8o41q0jcjd9q1q1nq8bta1q03bs9ws1q14eg55o1q1iom43k1q0j2n5ik1q0l84cg71q0lrv6kx1q2lwl9sm1q2o1x9bn1q2onx9zs1q0qxd6hn1q28z29611q2fax9301q1fym4dt1q1g9j71w1q0ipfaem1q0m5j4371q1p5vbho1q2p8aard1q01f1dm21q236z5vv1q0ekga4f1q1j5u49f1q0kia5y71q0qyg6981q24stau31q05cl7qe1q05dla4s1q25zp69s1q09qma9p1q2gqfcrw1q2p76bo61q11dhalo1r022b7nv1r145e5a71r05qac2f1r0af37um1r0kf53yn1r2kvx8m01r1pjwbxx1r118t7kd1r237o7qg1r14yl7mx1r05ec7wx1r05h98px1r0o2p8741r2r6t7g61r25678pk1r1b7kd7j1r2c4h4ja1r2k8o4mz1r1nf4bbe1r0orm5nl1r1poj9il1r147o6ze1r166w5xh1r0ds54bc1r0i6wcxu1r0j5i5no1r1pm95vw1r0q3q4gl1r0rduaan1r015p4ow1r02w07lv1r04dn8u81r04fj41r1r055l8bz1r06ziahm1r2a4g7751r0cof8ub1r0dh26v91r2ejd5ok1r1nir5zj1r1hut9tj1r1ip15bt1r1nx16v81r147uao51r05fo5fi1r26fx8dp1r27a097x1r2a6j5w21r1b288pf1r2f9n8a91r1g2v4dy1r0k3z5y91r08od7mm1r2k0a4w11r1l8j9q81r20qq9k41r00rw97w1r11enb7n1r07l054w1r0k7s79g1r2lpt9uk1r0lrl8cm1r0p6w8al1r2q22amy1r23qa8h41s25my7mv1s083lbg61s1a837dx1s0efr9421s2hqo4ly1s2k44dmg1s0mbr9w31s2p7g4en1s02lh7mz1s143qanm1s24r68nk1s25of6iz1s162h5y51s06x14801s081x5mi1s09gd6ph1s2mq96um1s002f6hr1s27a948d1s28hj50j1s0l0z8ju1s0n6i4891s0f9o6i61s0narcy41s0r5j5d41s2rac41f1s04hcc0a1s26ho7of1s06vc8ic1s17fm7aq1s09c07491s2br97pd1s2hg373i1s2jl67q41s0k465ba1s1msg8c81s1mt48ar1s214u8ri1s191x4xr1s09gj5gb1s08cq99v1s2kaj8yh1s2ktr99v1s1oob9na1s0qshcrv1s1qzv68y1s0r0j4g31s274g8301s07p85j91s28ef4wn1s0ct28hm1s0h7i4s01s2iaa7i61s1kwa71n1s0pxvazi1s2r508rh1s14e160n1s24ya6cy1s15s5b3g1s0m9x9yw1s0n8g4ta1s2nmq9fp1s2o0i8461s1o3l6kc1s20b85hv1s20yw7jj1s27dhbhw1s08s757w1s19n043x1s0mkh8up1s21zj7do1s23ab4gc1s261u6141s077h81g1s0a1c76z1s2d2z6ne1s0j685a71s0ma2clx1s2mod7ip1s22xac5l1t04jr6q11t162o7611t2ammax01t1czg5651t0qib4f41t037m5ir1t13we9701t25sf72w1t27ic4fg1t07lz7ib1t0axc8yd1t2b4may81t0gwb9891t1hc56ll1t1om27q51t10w8aol1t056585k1t17wc74m1t2br96wk1t0j0n5e61t2qq37921t0qs354i1t12egcfd1t05ar4nh1t27tq7yo1t294z3xu1t0br29ni1t0h0l8791t0mpjatp1t1oh650w1t2p6l9681t1rgm73f1t0rh35u21t06kn79i1t0doq8hp1t1fzi8a31t1nh593j1t2oit62r1t1ow559t1t1pnp4es1t0pr7a0q1t2q9qadf1t2';
+const jd2k=d=>d/86400000+2440587.5-2451545,sind=a=>Math.sin(a*rad),cosd=a=>Math.cos(a*rad),atand=(y,x)=>Math.atan2(y,x)/rad,mod=a=>(a%360+360)%360;
+/* right ascension and declination to height above the horizon and compass bearing, all in degrees */
+function altAz(ra,dec,d){const h=280.46061837+360.98564736629*jd2k(d)+LON-ra;
+ return {alt:Math.asin(sind(LAT)*sind(dec)+cosd(LAT)*cosd(dec)*cosd(h))/rad,az:mod(atand(-cosd(dec)*sind(h),cosd(LAT)*sind(dec)-sind(LAT)*cosd(dec)*cosd(h))),h}}
+function eclEq(l,b,n){const e=23.439-4e-7*n;return {ra:mod(atand(sind(l)*cosd(e)-Math.tan(b*rad)*sind(e),cosd(l))),dec:Math.asin(sind(b)*cosd(e)+cosd(b)*sind(e)*sind(l))/rad}}
+const sunLon=n=>{const g=357.528+.9856003*n;return mod(280.46+.9856474*n+1.915*sind(g)+.02*sind(2*g))};
+function moonLonLat(n){const L=218.3164+13.17639648*n,D=297.8502+12.19074912*n,S=357.5291+.98560028*n,M=134.9634+13.06499295*n,F=93.2721+13.22935024*n;
+ return {l:mod(L+6.289*sind(M)+1.274*sind(2*D-M)+.658*sind(2*D)+.214*sind(2*M)-.185*sind(S)-.114*sind(2*F)+.059*sind(2*D-2*M)+.057*sind(2*D-S-M)+.053*sind(2*D+M)+.046*sind(2*D-S)-.041*sind(S-M)-.035*sind(D)-.03*sind(S+M)),
+  b:5.128*sind(F)+.281*sind(M+F)+.278*sind(M-F)+.173*sind(2*D-F)+.055*sind(2*D-M+F)+.046*sind(2*D-M-F)+.033*sind(2*D+F)}}
+function moonAt(d){const n=jd2k(d),m=moonLonLat(n),q=eclEq(m.l,m.b,n),p=altAz(q.ra,q.dec,d);return {...p,dec:q.dec,alt:p.alt-.95*cosd(p.alt)}} /* the last part allows for the Moon being close to us */
+const moonPhase=d=>{const n=jd2k(d);return mod(moonLonLat(n).l-sunLon(n))/360};
+/* "in the south-west now", or when it next rises */
+function moonWhere(t){const m=moonAt(t);if(m.alt>-.3)return 'in the '+['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(m.az/45)%8]+' now';
+ for(let i=5;i<1560;i+=5){const x=new Date(+t+i*60000);if(moonAt(x).alt>-.3)return 'rises '+hm(x)}return 'not up'}
+/* the bright planets, from JPL's approximate orbits: distance, eccentricity, tilt, mean longitude, its daily motion, perihelion, node, brightness */
+const PLANETS=[[.72333566,.00677672,3.39467605,181.9790995,1.602130345,131.60246718,76.67984255,-4.4,1],[1.52371034,.0933941,1.84969142,-4.55343205,.524020682,-23.94362959,49.55953891,-1.5,2],[5.202887,.04838624,1.30439695,34.39644051,.083086767,14.72847983,100.47390909,-9.4,1],[9.53667594,.05386179,2.48599187,49.95424423,.033470583,92.59887831,113.66242448,-8.9,1]];
+function helio(a,e,i,L,w,o){const M=mod(L-w);let E=M;for(let k=0;k<8;k++)E=M+e/rad*sind(E);
+ const x=a*(cosd(E)-e),y=a*Math.sqrt(1-e*e)*sind(E),u=atand(y,x)+w-o,r=Math.hypot(x,y);return {x:r*(cosd(o)*cosd(u)-sind(o)*sind(u)*cosd(i)),y:r*(sind(o)*cosd(u)+cosd(o)*sind(u)*cosd(i)),z:r*sind(u)*sind(i),r}}
+function planetsAt(d){const n=jd2k(d),E=helio(1.00000261,.01671123,0,100.46457166+.985609101*n,102.93768193,0);
+ return PLANETS.map(([a,e,i,L,v,w,o,H,c])=>{const p=helio(a,e,i,L+v*n,w,o),x=p.x-E.x,y=p.y-E.y,z=p.z-E.z,q=eclEq(atand(y,x)+n*3.825e-5,atand(z,Math.hypot(x,y)),n);return [q.ra,q.dec,H+5*Math.log10(p.r*Math.hypot(x,y,z)),c]})}
+/* where a point of the sky falls in the picture. It uses the same bearings as the sunsets (Stepper Point south-west, Newland north-west), so stars set where they really do; shapes stay true */
+const PX=540/79,skyXY=(alt,az)=>({x:150+(mod(az-117)-114)*PX,y:245-Math.log(Math.tan((45+alt/2)*rad))/rad*PX});
+function drawStars(t,sun){const lim=Math.min(4.6,(-sun-4)*.55);let s='';
+ const put=(ra,dec,mag,c)=>{if(mag>lim)return;const p=altAz(ra,dec,t);if(p.alt<.3)return;const {x,y}=skyXY(p.alt,p.az);if(x<-3||x>1203||y<-3)return;
+  const r=Math.max(.8,Math.min(4.2,3-.52*mag)),o=Math.min(1,1.15-.13*mag)*Math.min(1,.35+p.alt/12);
+  s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${o.toFixed(2)}" fill="${['#dbe7ff','#fffdf4','#ffd9ae'][c]}"/>`};
+ if(lim>-4.6){planetsAt(t).forEach(p=>put(...p));
+  for(let i=0;i<STARS.length;i+=9){const n=(a,b)=>parseInt(STARS.slice(i+a,i+b),36),mag=n(6,8)/10-2;if(mag>lim)break;put(n(0,3)/100,n(3,6)/100-90,mag,n(8,9))}}
+ $('stars').innerHTML=s}
+/* The Moon is always in the picture: in its true place when it is over this view, otherwise held at the nearest edge (the Moon tile says where it really is). Its phase and tilt are always the real ones */
+function drawMoon(t,day,sunXY){const m=moonAt(t),p=moonPhase(t),n=jd2k(t),q=eclEq(sunLon(n),0,n),s=altAz(q.ra,q.dec,t),R=22;let {x,y}=skyXY(Math.min(m.alt,60),m.az);
+ x=Math.max(40,Math.min(1160,x));
+ const fl=[[0,150],[190,150],[260,172],[740,172],[820,115],[1200,115]],i=fl.findIndex(k=>k[0]>=x),a=fl[i-1],b=fl[i]; /* lowest it may sit: clear of the headlands and their names */
+ y=Math.max(40,Math.min(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]),y));
+ if(sunXY&&Math.hypot(x-sunXY[0],y-sunXY[1])<66)x=sunXY[0]+(sunXY[0]>600?-66:66);
+ const da=s.az-m.az,tilt=-atand(cosd(m.alt)*sind(s.alt)-sind(m.alt)*cosd(s.alt)*cosd(da),cosd(s.alt)*sind(da)), /* towards the Sun */
+  face=atand(sind(m.h),Math.tan(LAT*rad)*cosd(m.dec)-sind(m.dec)*cosd(m.h)),k=Math.cos(2*Math.PI*p),
+  lit=`M0 ${-R}A${R} ${R} 0 0 1 0 ${R}A${(Math.abs(k)*R).toFixed(2)} ${R} 0 0 ${k>0?0:1} 0 ${-R}Z`;
+ $('moon').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.25)`);$('moon').setAttribute('opacity',day?.9:1);
+ $('moon').innerHTML=`<clipPath id="moonLit"><path d="${lit}" transform="rotate(${tilt.toFixed(1)})"/></clipPath>`+
+  (day?`<circle r="${R}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/>`:`<circle r="${R+9}" fill="#f4f1e6" opacity="${(.12*(1-k)/2).toFixed(3)}"/><circle r="${R}" fill="#22324a" stroke="#8fa0b5" stroke-opacity=".5" stroke-width=".8"/>`)+
+  `<g clip-path="url(#moonLit)"><circle r="${R}" fill="${day?'#fdfcf6':'#f4f1e6'}"/><g transform="rotate(${face.toFixed(1)})" fill="#a9a797" opacity="${day?.3:.45}"><ellipse cx="-7" cy="-9" rx="6.5" ry="5"/><ellipse cx="4.5" cy="-7.5" rx="4" ry="3.6"/><ellipse cx="9" cy="-2.5" rx="4.6" ry="3.6"/><ellipse cx="16" cy="-6" rx="2.4" ry="3"/><ellipse cx="-13" cy="1" rx="5" ry="8"/><ellipse cx="-5" cy="8" rx="4.5" ry="3.4"/><ellipse cx="14" cy="3.5" rx="2.6" ry="3.6"/></g></g>`}
 const phaseName=p=>['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'][Math.round(p*8)%8];
 function tideAt(t,ev,start){
  const pts=ev.map(e=>{const [h,m]=e.time.split(':').map(Number);return {t:+start+(h*60+m)*60000,h:+e.height}});
@@ -50,14 +95,13 @@ function scene(){
  if(!$('scene'))return;const t=new Date(),rs=riseSet(t),alt=sunAlt(t),day=alt>-0.833,tw=alt>-8&&!day;
  const sky=day?(alt<8?['#f2a679','#ffd9a0']:['#79c0db','#e7f1f0']):tw?['#2b3f6b','#d9877a']:['#0a1630','#1d3550'];
  $('s1').setAttribute('stop-color',sky[0]);$('s2').setAttribute('stop-color',sky[1]);
- $('stars').setAttribute('opacity',day?0:tw?.3:1);
+ $('stars').setAttribute('opacity',day?0:1);if(!day)drawStars(t,alt);let sunXY=null;
  if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);
   /* the sun rises behind the viewer (enters from the right) and sets over the sea: behind Stepper Point in midwinter, just touching Newland at midsummer */
   const doy=(t-new Date(t.getFullYear(),0,0))/864e5,dec=23.44*Math.sin(2*Math.PI*(284+doy)/365),setX=150+(dec+23.44)/46.88*(690-150);
   const x=1180+f*(setX-1180),y=(200+f*40)-Math.sin(Math.PI*f)*150;
-  $('sun').setAttribute('cx',x.toFixed(1));$('sun').setAttribute('cy',y.toFixed(1));$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
- const mp=moonPhase(t),hr=+ukParts(t).hour,up=Math.abs(mp-.5)<.1||(mp<.5?hr>=12:hr<12);
- $('moon').setAttribute('opacity',day||!up?0:1);$('moonShade').setAttribute('cx',(mp<.5?1:-1)*44*(1-Math.abs(mp-.5)*2));$('moonShade').setAttribute('fill',sky[0]);
+  sunXY=[x,y];$('sun').setAttribute('cx',x.toFixed(1));$('sun').setAttribute('cy',y.toFixed(1));$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
+ drawMoon(t,day,sunXY);
  $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
  let level=4,rising=null,f=.5;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising;
   const hs=T.events.map(x=>+x.height),lo=Math.min(...hs),hi=Math.max(...hs);f=hi>lo?Math.min(1,Math.max(0,(level-lo)/(hi-lo))):.5}}
@@ -68,8 +112,7 @@ function scene(){
  sandGreeting();
  $('tideLbl').textContent=rising===null?'':`Tide ${rising?'rising':'falling'} · about ${level.toFixed(1)} m`;
 }
-(()=>{if(!$('stars'))return;let s='';for(let i=0;i<60;i++)s+=`<circle cx="${(i*197)%1200}" cy="${(i*73)%200+8}" r="${i%3?1:1.6}" fill="#fff"/>`;$('stars').innerHTML=s;
- let w='';for(let r=0;r<6;r++)w+=`<path d="M${-40+r*30} ${262+r*24} q 30 -8 60 0${' t 60 0'.repeat(21)}"/>`;$('waves').innerHTML=w})();
+(()=>{if(!$('stars'))return;let w='';for(let r=0;r<6;r++)w+=`<path d="M${-40+r*30} ${262+r*24} q 30 -8 60 0${' t 60 0'.repeat(21)}"/>`;$('waves').innerHTML=w})();
 
 /* ---------- "Merry Christmas" written in the sand, 24 to 26 December every year. It stays put on the beach, so the tide washes over it and uncovers it again ---------- */
 function sandGreeting(){const o=ukParts(new Date()),on=o.month==='12'&&+o.day>=24&&+o.day<=26;let g=$('xmasSand');
@@ -92,7 +135,7 @@ function tiles(){
   ['Dogs on the beach',dg.banned?'Not now':'Allowed',dg.banned?'Banned 10am–6pm until 30 September':dg.season?'Ban applies 10am–6pm, 15 May–30 September':'No restrictions until 15 May'],
   ['Lifeguards',lg?'In season':'Off season',lg?'Usually 10am–6pm: swim between the red and yellow flags':'No patrols; extra cover at Easter and October half-term'],
   ['Today',fc?`${fc.max}° / ${fc.min}°`:'–',fc?(wxOld()?`${fc.summary} · from an older forecast`:fc.summary+(fc.gust?` · gusts ${fc.gust} mph`:'')):'Forecast not updated'],
-  ['Moon',phaseName(mp),`${Math.round((1-Math.cos(2*Math.PI*mp))/2*100)}% lit`]];
+  ['Moon',phaseName(mp),`${Math.round((1-Math.cos(2*Math.PI*mp))/2*100)}% lit, ${moonWhere(t)}`]];
  el.innerHTML=list.map(([a,b,c])=>`<div class="tile"><small>${a}</small><strong>${esc(b)}</strong><span>${esc(c)}</span></div>`).join('');
 }
 
