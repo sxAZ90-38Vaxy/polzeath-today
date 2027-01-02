@@ -19,7 +19,7 @@ The `main` branch is protected by a GitHub ruleset: it cannot be deleted or forc
 
 ## The night sky in the home page picture
 
-`assets/app.js` draws the real stars (to magnitude 4.5) and bright planets for the time and for Polzeath, looking from Stepper Point (south-west) round to beyond Pentire (north). The Moon is always kept in the picture, by day too: in its true place when it is over this view, otherwise at the nearest edge. Preview with `?demo=night` (10pm).
+`assets/app.js` draws the real stars (to magnitude 4.5) and bright planets for the time and for Polzeath, looking from Stepper Point (south-west) round to beyond Pentire (north). The Moon is always kept in the picture, by day too: in its true place when it is over this view, otherwise at the nearest edge. Preview with `?demo=night` (10pm). Tapping the sky shows the constellation lines and names for 20 seconds; it is meant to be a secret, so don't mention it on the site.
 
 ## Copyright
 

@@ -52,13 +52,37 @@ function planetsAt(d){const n=jd2k(d),E=helio(1.00000261,.01671123,0,100.4645716
  return PLANETS.map(([a,e,i,L,v,w,o,H,c])=>{const p=helio(a,e,i,L+v*n,w,o),x=p.x-E.x,y=p.y-E.y,z=p.z-E.z,q=eclEq(atand(y,x)+n*3.825e-5,atand(z,Math.hypot(x,y)),n);return [q.ra,q.dec,H+5*Math.log10(p.r*Math.hypot(x,y,z)),c]})}
 /* where a point of the sky falls in the picture. It uses the same bearings as the sunsets (Stepper Point south-west, Newland north-west), so stars set where they really do; shapes stay true */
 const PX=540/79,skyXY=(alt,az)=>({x:150+(mod(az-117)-114)*PX,y:245-Math.log(Math.tan((45+alt/2)*rad))/rad*PX});
-function drawStars(t,sun){const lim=Math.min(4.6,(-sun-4)*.55);let s='';
+function drawStars(t,sun){const lim=skyOn?4.6:Math.min(4.6,(-sun-4)*.55);let s='';
  const put=(ra,dec,mag,c)=>{if(mag>lim)return;const p=altAz(ra,dec,t);if(p.alt<.3)return;const {x,y}=skyXY(p.alt,p.az);if(x<-3||x>1203||y<-3)return;
   const r=Math.max(.8,Math.min(4.2,3-.52*mag)),o=Math.min(1,1.15-.13*mag)*Math.min(1,.35+p.alt/12);
   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${o.toFixed(2)}" fill="${['#dbe7ff','#fffdf4','#ffd9ae'][c]}"/>`};
  if(lim>-4.6){planetsAt(t).forEach(p=>put(...p));
   for(let i=0;i<STARS.length;i+=9){const n=(a,b)=>parseInt(STARS.slice(i+a,i+b),36),mag=n(6,8)/10-2;if(mag>lim)break;put(n(0,3)/100,n(3,6)/100-90,mag,n(8,9))}}
  $('stars').innerHTML=s}
+/* A secret, so nothing on the page mentions it: tap the sky and the constellations join up and say their names for 20 seconds, by day too. Tap again to hide them.
+   Best known first, as a name is left out if there is no room for it. Lines are packed like the stars: six characters a point */
+const FIGS='Orion:74g8306vc8ic71z8hx77h81g70t7os6vs7il6ax7fp5py7qc,5sf72w5pf74x5nc7dp5me7hh5my7mv5py7qc5r07zo5wp84w60985f,63g6bb6ae6rf6fn6x86ax7fp6hw7pn6vs7il6lp6sn6qi676,6lp6sn6ij6up6fn6x8|The Plough:e7qbbzcu7bp3csvba6dstb2pe7qbbzeyfb90fj4b65fziaqk|Cassiopeia:28zbva1ozblr14obn40tcbbi07hbis|The Swan:okv9abo299konlja23mvkafkmkuaxvmc1b2e,nytag3nlja23n3k9nomlu93u|Leo:brl7uubqw886bzo8gpd188ikdph821d1b84fbrl7uu,bzo8gpbxf8qnbgu8xubc18rn|Gemini:79l8oi7f78oi7ts8vq8cq99v8t19ee90f93n8tw90j8iw8mw87r8j07pe87h7um7xq,8iw8mw8hf87s|Taurus:6jq8ks5ct88157r86a51m85m53t8ax57r8fg6bx95j,51m85m4ob7wx4107pc4pz7ev,4107pc3zd7nd47o6ze|Pegasus:poj9ilqbi9aeqpz94g06x97a0aa84nqqo84pqe57w9qai7sjpot7fnp6p7pt,qqo84pqpz94gqge8usqdz8rwpmi8wtp6y8xm|Scorpius:ij54x8ik556yino5es,ik556yiyn4yqj4d4wej8w4rgjiv4amjk4406jm23o7jya3ltkfr3mjkmu3uikja3xkkd342w|Lyra:lpt9uklpia05lkd9xtlpt9uklwl9smlzq9gxltk9islpt9uk|The Eagle:mws7rpmzy7mvn347g1ne96vzn16710mif76um4e80nmzy7mvmif76um546kl|The Great Dog:7ep5k37ua5nh86n53o8ac4wk85p4sa83j4pf7cx4mg,8l84og8ac4wk,7ua5nh81x5mi8785qg80m60g81x5mi|The Herdsman:fzi8a3g4n8cpgj78ewguc9a0gug9w2hf5a1vhom9i9h3h90vgj78ewh0x7zs,gug9w2gjiahnghfaxhgpkaxogjiahn|The Little Bear:i6wcxuiu9cs8hrech9h6icnni6wcxujcjd9qk44dmg3pedub|The Charioteer:6z7aev65hahv5yca4n5rm9i96bx95j6z89td6z7aev6zeb4s65hahv5v7abu5vja48|Perseus:4d39fy4jx9et4nb9pn4mla1d4dta8j4cban047uao53zeast3lvb2y3c3b9m3eib0w3osas53p0aex3o1a433q7a0c3ly9y83hha0i3i4a4b3o1a43,4stau34ykaoo4u7amr4cban0,3osas537gar321bav8|Andromeda:2fca7z1dl9pe0sf9c706x97a,14u8ri0xz8tv0rw97w0sf9c70qq9k4rduaanqona81,rduaanrffadmrdgaji,1dl9pe14l9xe0zra4k1dhalo1xcapi,rffadmrjcajf|Virgo:dn97fodqm72geaw6vpeq06tjf9o6i6fk962kgjk6gyh2c6hy,f487s0ezo770eq06tj,f9o6i6fqu6vxg9j71wh4i72x|Sagittarius:l7o43xlc64ajl9x4n7leq4zgl4t5bj,mgw3iomhp3tcm2t4n5lr04v4leq4zg,n3h3pxn6i489n3q4x6mqf513mih523mbq500lxo4x2lr04v4l9x4n7kzd4lilc64ajm2t4n5m5s4talxo4x2m4659rm7p5brmd55himfx5klmfy5pu,m4659rlzc5bilwv56xlxo4x2|The Dragon:kpvbbzks5ax1k9yaz8kb5b77kpvbbzm8ec63l84cg7juic0gizmbopikebgghusbhigaybwfek5cbedddca5,l84cg7l87ck3,m8ec63mx1cde|Hercules:iyt8f0j4k8ljjc59dnjd69xzj71a7qix0aigipfaemieaa7o,jc59dnjpc9bs,jd69xzjzi9s6,ks49thk5i9t4jzi9s6jpc9bsjzn8uxklf92zkt9979l0295x,jzg81wj4k8lj|The Dolphin:nte7tpnwe82unxu86io2p874o0i846nwe82u|The Northern Crown:i0q9cuhx796ki1z8zyi7k8ysicb8y6ihv90fiki98p|Cepheus:nq8btao17bq3ooebs7p5vbhoprvbcvpoxbg3q1pbgpqfxc2crejcy4ov6cedooebs7,ov6cedqfxc2c|Aries:3ba9222hi8rk28s8k72808g0|Libra:hh24zgh7u5p4hpy67ni2u5sni3z4rli554n1,h7u5p4i2u5sn|Capricorn:nir5zjnl35t8nqk5kto2l504o6k4vkoup584p8t5plp405o3orm5nlogb5mhnir5zj|Aquarius:o3k67yo7169doy06iwplr6xjpws6ukq1r6ydq6a6y4qia6deqzv68yqu05bn,oy06iwpm95vw,plr6xjptg6ct,q1r6ydpza729,r3e5emqzv68yrgf5kz|Pisces:1gd8uq1ex9a11kc9261gd8uq1er8kv1sn85222b7nv2du76327y7791zj7do1rq7fi1ga7jh18t7kd0yw7jj00l7hjrf57e3r6t7g6r1j7dfqzb77lr6471yrgm73frjm785rf57e3,qzb77lqq3792|The Whale:36i77c31c7dw2w07lv37o7qg3hx7n33jo79p36i77c33u6za2pu6q426g65p21a5q50vb5ki0ek69y1co6661ne6bp26g65p|Ophiuchus:kuh66vkmn75ikjk7aokdk7wujnp7nxj5773citq6njiwi6ksj9m64hjwq5q8,jnp7nxj9m64hj5i5noj2n5ikj0n5e6j1p54p,kjk7aojwq5q8k4w50hk8o4mz|The Crow:e2x50ue4456pe825ktehu5noekz54ke4456p|The Little Dog:8w27cb8nn7kv|The Hare:7385si6wg5un6pw5sv6fz5kk6295p35x057z6cu5ce6o357o6sv5c1,62h5y56295p366w5xh|Cancer:af37uma5k8c4a4m8lca7095l,a5k8c49ly7n9';
+let skyOn=false,skyOff=0;
+function drawFigs(t){const svg=$('scene'),moon=($('moon').getAttribute('transform')||'').match(/[\d.]+/g)||[0,0],fs=Math.max(15,Math.min(29,10*1200/(svg.getBoundingClientRect().width||1200)));
+ const taken=[[60,178,104,24],[592,198,70,24],[854,142,96,24],[moon[0]-32,moon[1]-32,64,64]],land=x=>x<265?200:x>770?166:238;let lines='',names='';
+ const free=b=>b[0]>4&&b[0]+b[2]<1196&&b[1]>2&&b[1]+b[3]<land(b[0])&&b[1]+b[3]<land(b[0]+b[2])&&taken.every(k=>b[0]>k[0]+k[2]||b[0]+b[2]<k[0]||b[1]>k[1]+k[3]||b[1]+b[3]<k[1]);
+ const name=(txt,spots)=>{const w=txt.length*fs*.56,h=fs*1.15;for(const [x,y] of spots){const b=[Math.max(6,Math.min(1194-w,x-w/2)),y-h/2,w,h];if(free(b)){taken.push(b);names+=`<text x="${(b[0]+w/2).toFixed(1)}" y="${(y+fs*.35).toFixed(1)}">${txt}</text>`;return true}}};
+ planetsAt(t).forEach((q,i)=>{const p=altAz(q[0],q[1],t);if(p.alt<1)return;const {x,y}=skyXY(p.alt,p.az);if(x>0&&x<1200&&y>0&&y<land(x))name(['Venus','Mars','Jupiter','Saturn'][i],[[x,y-fs],[x,y+fs]])});
+ const figs=[];FIGS.split('|').forEach(f=>{const [nm,ls]=f.split(':'),seen=[],mids=[];let all=0,d='';
+  ls.split(',').forEach(l=>{let pr=null;for(let i=0;i<l.length;i+=6){all++;const p=altAz(parseInt(l.slice(i,i+3),36)/100,parseInt(l.slice(i+3,i+6),36)/100-90,t);if(p.alt<-4||p.alt>80){pr=null;continue}
+   const q=skyXY(p.alt,p.az);d+=(pr&&Math.abs(pr.x-q.x)<400?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);const old=pr;pr=q;if(q.x>0&&q.x<1200&&q.y>0&&q.y<land(q.x))seen.push(q);if(old&&Math.abs(old.x-q.x)<400)mids.push({x:(old.x+q.x)/2,y:(old.y+q.y)/2})}});
+  if(seen.length<2)return;lines+=`<path d="${d}"/>`;figs.push({nm,seen,pts:[...seen,...mids],named:seen.length>=all*.4})});
+ const near=(f,x,y)=>Math.min(...f.pts.map(q=>Math.hypot(q.x-x,q.y-y)));
+ figs.filter(f=>f.named).forEach(f=>{const {nm,seen}=f,xs=seen.map(q=>q.x),ys=seen.map(q=>q.y),cx=(Math.min(...xs)+Math.max(...xs))/2,lo=Math.max(...ys),hi=Math.min(...ys),my=(lo+hi)/2;
+  const spots=[[cx,lo+fs],[cx,hi-fs],[cx,my],...[...seen].sort((a,b)=>Math.hypot(a.x-cx,a.y-my)-Math.hypot(b.x-cx,b.y-my)).flatMap(q=>[[q.x,q.y+fs],[q.x,q.y-fs]])];
+  name(nm,spots.filter(([x,y])=>{const own=near(f,x,y);return own<70&&figs.every(o=>o===f||near(o,x,y)>own)}))}); /* a name must sit nearest its own stars */
+ const g=$('figs')||$('stars').parentNode.insertBefore(document.createElementNS('http://www.w3.org/2000/svg','g'),$('moon'));g.id='figs';
+ g.innerHTML=`<clipPath id="skyClip"><rect width="1200" height="245"/></clipPath><g clip-path="url(#skyClip)"><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${(fs/13).toFixed(1)}" stroke-linejoin="round">${lines}</g><g fill="#fff" stroke="#0e2a3a" stroke-opacity=".55" stroke-width="${(fs/6).toFixed(1)}" paint-order="stroke" font-size="${fs.toFixed(1)}" font-weight="600" text-anchor="middle">${names}</g></g>`}
+function showSky(on){skyOn=on;clearTimeout(skyOff);if(on)skyOff=setTimeout(()=>showSky(false),20000);scene();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&on&&$('figs').animate)$('figs').animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-out'})}
+(()=>{const svg=$('scene');if(!svg)return;svg.style.webkitTapHighlightColor='transparent';
+ svg.addEventListener('click',e=>{const m=svg.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  if(p.y>0&&p.y<(p.x<265?205:p.x>770?170:240))showSky(!skyOn)})})();
 /* The Moon is always in the picture: in its true place when it is over this view, otherwise held at the nearest edge (the Moon tile says where it really is). Its phase and tilt are always the real ones */
 function drawMoon(t,day,sunXY){const m=moonAt(t),p=moonPhase(t),n=jd2k(t),q=eclEq(sunLon(n),0,n),s=altAz(q.ra,q.dec,t),R=22;let {x,y}=skyXY(Math.min(m.alt,60),m.az);
  x=Math.max(40,Math.min(1160,x));
@@ -95,13 +119,13 @@ function scene(){
  if(!$('scene'))return;const t=new Date(),rs=riseSet(t),alt=sunAlt(t),day=alt>-0.833,tw=alt>-8&&!day;
  const sky=day?(alt<8?['#f2a679','#ffd9a0']:['#79c0db','#e7f1f0']):tw?['#2b3f6b','#d9877a']:['#0a1630','#1d3550'];
  $('s1').setAttribute('stop-color',sky[0]);$('s2').setAttribute('stop-color',sky[1]);
- $('stars').setAttribute('opacity',day?0:1);if(!day)drawStars(t,alt);let sunXY=null;
+ $('stars').setAttribute('opacity',day&&!skyOn?0:1);if(!day||skyOn)drawStars(t,alt);let sunXY=null;
  if(rs.rise&&rs.set&&day){const f=(t-rs.rise)/(rs.set-rs.rise);
   /* the sun rises behind the viewer (enters from the right) and sets over the sea: behind Stepper Point in midwinter, just touching Newland at midsummer */
   const doy=(t-new Date(t.getFullYear(),0,0))/864e5,dec=23.44*Math.sin(2*Math.PI*(284+doy)/365),setX=150+(dec+23.44)/46.88*(690-150);
   const x=1180+f*(setX-1180),y=(200+f*40)-Math.sin(Math.PI*f)*150;
   sunXY=[x,y];$('sun').setAttribute('cx',x.toFixed(1));$('sun').setAttribute('cy',y.toFixed(1));$('sun').setAttribute('opacity',1)}else $('sun').setAttribute('opacity',0);
- drawMoon(t,day,sunXY);
+ drawMoon(t,day,sunXY);if(skyOn)drawFigs(t);else if($('figs'))$('figs').remove();
  $('pinkHouse').querySelectorAll('.win').forEach(w=>w.setAttribute('fill',day?'#fff6e8':'#ffd36b'));
  let level=4,rising=null,f=.5;const T=tidesToday();if(T){const r=tideAt(+t,T.events,rs.start);if(r){level=r.h;rising=r.rising;
   const hs=T.events.map(x=>+x.height),lo=Math.min(...hs),hi=Math.max(...hs);f=hi>lo?Math.min(1,Math.max(0,(level-lo)/(hi-lo))):.5}}
