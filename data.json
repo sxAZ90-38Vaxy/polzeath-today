@@ -1,24 +1,29 @@
 {
- "updated": "2027-01-01T05:51:50Z",
+ "updated": "2027-01-02T05:49:32Z",
  "tides": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "port": "Padstow (nearest standard port, a few minutes off Polzeath)",
   "source": "https://www.tidetimes.co.uk/padstow-tide-times",
   "events": [
    {
+    "type": "high",
+    "time": "00:25",
+    "height": 5.73
+   },
+   {
     "type": "low",
-    "time": "05:45",
-    "height": 2.51
+    "time": "06:55",
+    "height": 2.7
    },
    {
     "type": "high",
-    "time": "11:49",
-    "height": 6.01
+    "time": "12:56",
+    "height": 5.81
    },
    {
     "type": "low",
-    "time": "18:27",
-    "height": 2.58
+    "time": "19:38",
+    "height": 2.68
    }
   ]
  },
@@ -26,28 +31,20 @@
   "source": "https://weather.metoffice.gov.uk/forecast/gbux8nu67",
   "days": [
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "summary": "Light showers",
     "icon": "showers",
     "max": 8,
-    "min": 6,
-    "gust": 52
-   },
-   {
-    "date": "2027-01-02",
-    "summary": "Sunny intervals",
-    "icon": "partcloud",
-    "max": 8,
-    "min": 5,
-    "gust": 37
+    "min": 2,
+    "gust": 34
    },
    {
     "date": "2027-01-03",
-    "summary": "Sunny intervals",
-    "icon": "partcloud",
-    "max": 9,
-    "min": 6,
-    "gust": 26
+    "summary": "Light showers",
+    "icon": "showers",
+    "max": 8,
+    "min": 5,
+    "gust": 28
    },
    {
     "date": "2027-01-04",
@@ -55,46 +52,48 @@
     "icon": "cloud",
     "max": 9,
     "min": 8,
-    "gust": 29
+    "gust": 32
    },
    {
     "date": "2027-01-05",
-    "summary": "Overcast",
+    "summary": "Cloudy",
     "icon": "cloud",
-    "max": 12,
+    "max": 11,
     "min": 10,
-    "gust": 31
+    "gust": 32
    },
    {
     "date": "2027-01-06",
-    "summary": "Light rain",
-    "icon": "rain",
+    "summary": "Overcast",
+    "icon": "cloud",
     "max": 12,
     "min": 9,
-    "gust": 31
+    "gust": 32
    },
    {
     "date": "2027-01-07",
     "summary": "Light rain",
     "icon": "rain",
     "max": 11,
-    "min": 9,
-    "gust": 34
+    "min": 8,
+    "gust": 35
+   },
+   {
+    "date": "2027-01-08",
+    "summary": "Cloudy",
+    "icon": "cloud",
+    "max": 10,
+    "min": 8,
+    "gust": 32
    }
   ]
  },
  "alerts": [
   {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "level": "warn",
-   "text": "Met Office beach safety warning: Very large, powerful waves. Very high likelihood of injury in or near the sea. Stay clear of edges.",
+   "text": "Met Office beach safety warning: Very large, powerful waves. Very high likelihood of injury in or near the sea. Strong winds may blow you off course or affect your balance.",
    "url": "https://weather.metoffice.gov.uk/forecast/gbux8nu67"
-  },
-  {
-   "date": "2027-01-01",
-   "level": "warn",
-   "text": "Met Office yellow weather warning: wind, across Cornwall until midday today.",
-   "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
   }
  ],
  "events": [
@@ -106,14 +105,6 @@
    "where": "Pentire orchard",
    "text": "Free family trail.",
    "url": "https://www.nationaltrust.org.uk/visit/cornwall/pentire/christmas-at-pentire"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "14:00",
-   "title": "Beach clean",
-   "where": "Polzeath Marine Centre",
-   "text": "Volunteer beach clean with the Polzeath Marine Conservation Group; RSVP on their site.",
-   "url": "https://www.polzeathmarineconservation.com/event-details/beach-clean-2027-01-01-14-00"
   },
   {
    "date": "2027-01-02",
